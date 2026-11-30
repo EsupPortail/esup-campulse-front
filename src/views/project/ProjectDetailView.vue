@@ -150,6 +150,9 @@ watch(() => route.params.projectId, async () => {
         <section>
           <dl class="flex-column">
             <div>
+              <GlobalDefinition :title="t('project.id')">
+                {{ projectStore.project?.manualIdentifier }}
+              </GlobalDefinition>
               <GlobalDefinition
                 v-if="projectStore.project?.association"
                 :title="t('association')"
