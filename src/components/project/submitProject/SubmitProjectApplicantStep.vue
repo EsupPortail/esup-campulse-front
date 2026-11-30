@@ -13,7 +13,8 @@ const associationId = defineModel<number | null>('associationId', {required: tru
 const props = defineProps<{
   associationOptions: SelectLabel[],
   associationUserLabels: SelectLabel[],
-  canChooseApplicant: boolean
+  canChooseApplicant: boolean,
+  cannotSubmitForAssociation: boolean
 }>()
 
 const emit = defineEmits<{
@@ -84,10 +85,20 @@ const emit = defineEmits<{
           lazy-rules
           map-options
         />
+        <div
+          v-if="cannotSubmitForAssociation"
+          class="info-panel info-panel-warning association-presidency-info"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-exclamation"
+          ></i>
+          <p>{{ t('project.must-have-president-status') }}</p>
+        </div>
         <QSelect
           v-if="associationId !== null"
           v-model="projectInfos.associationUser"
-          :disable="!canChooseApplicant"
+          :disable="!canChooseApplicant || props.cannotSubmitForAssociation"
           :label="t('project.association-user') + ' *'"
           :options="associationUserLabels"
           :rules="[val => val !== null || t('forms.required-project-association-user')]"
@@ -103,7 +114,7 @@ const emit = defineEmits<{
 
       <QInput
         v-model="projectInfos.name"
-        :disable="!props.canChooseApplicant"
+        :disable="!props.canChooseApplicant || props.cannotSubmitForAssociation"
         :label="t('project.name') + ' *'"
         :rules="[val => val && val.length > 0 || t('forms.required-project-name'),
                  val => val && val.length < 100 || t('forms.project-name-under-100')]"
@@ -121,7 +132,8 @@ const emit = defineEmits<{
           || (applicant === 'association'
             && (associationId === null
               || !props.associationOptions.length
-              || projectInfos.associationUser === null))"
+              || projectInfos.associationUser === null
+              || props.cannotSubmitForAssociation))"
         :label="t('continue')"
         class="btn-lg"
         color="commission"
@@ -134,4 +146,8 @@ const emit = defineEmits<{
 
 <style lang="scss" scoped>
 @import "@/assets/styles/forms";
+
+.association-presidency-info {
+  margin: -1rem 0 1rem 0;
+}
 </style>
