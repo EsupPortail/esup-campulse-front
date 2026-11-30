@@ -61,6 +61,7 @@ const emit = defineEmits<{
       </QField>
 
       <QField
+        v-if="projectCommission !== null"
         :label="t('project.commission-funds-choice') + ' *'"
         :model-value="projectCommissionFunds"
         :rules="[val => val.length || t('forms.select-project-commission-member')]"
@@ -72,7 +73,7 @@ const emit = defineEmits<{
         <QOptionGroup
           v-model="projectCommissionFunds"
           :aria-label="t('project.commission-funds-choice')"
-          :disable="projectCommission === null"
+          :disable="!fundOptions.length"
           :options="fundOptions"
           color="commission"
           name="projectCommissionFunds"
@@ -94,7 +95,9 @@ const emit = defineEmits<{
         @click="emit('back')"
       />
       <QBtn
-        :disable="!commissionOptions.length"
+        :disable="!commissionOptions.length
+          || projectCommission === null
+          || !projectCommissionFunds.length"
         :label="t('continue')"
         class="btn-lg"
         color="commission"

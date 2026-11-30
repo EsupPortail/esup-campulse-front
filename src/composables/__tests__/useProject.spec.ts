@@ -357,6 +357,7 @@ describe('useProject', () => {
 
       expect(projectCommissionFundsDetail.value).toEqual(commissionFunds)
       expect(projectCommissionFundsDetail.value).not.toBe(commissionFunds)
+      expect(projectCommissionFundsDetail.value[0]).not.toBe(commissionFunds[0])
     })
   })
 
@@ -656,6 +657,16 @@ describe('useProject', () => {
       projectCommissionFundsDetail.value = [makeCommissionFund({isFirstEdition: false, amountAsked: 250})]
 
       await updateProjectCommissionFunds(false)
+
+      expect(projectService.updateProjectCommissionFund).toHaveBeenCalledWith(1, 1, {amountAsked: 250})
+    })
+
+    it('doit patcher les montants saisis après initialisation du budget', async () => {
+      projectStore.projectCommissionFunds = [makeCommissionFund({amountAsked: 0})]
+      initProjectBudget()
+      projectCommissionFundsDetail.value[0].amountAsked = 250
+
+      await updateProjectCommissionFunds(true)
 
       expect(projectService.updateProjectCommissionFund).toHaveBeenCalledWith(1, 1, {amountAsked: 250})
     })

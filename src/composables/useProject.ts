@@ -155,7 +155,8 @@ export default function useProject() {
   }
 
   const initProjectBudget = () => {
-    projectCommissionFundsDetail.value = [...projectStore.projectCommissionFunds]
+    projectCommissionFundsDetail.value = projectStore.projectCommissionFunds
+      .map(projectCommissionFund => ({...projectCommissionFund}))
     projectBudget.value.targetAudience = projectStore.project?.targetAudience
     projectBudget.value.amountStudentsAudience = projectStore.project?.amountStudentsAudience
     projectBudget.value.amountAllAudience = projectStore.project?.amountAllAudience

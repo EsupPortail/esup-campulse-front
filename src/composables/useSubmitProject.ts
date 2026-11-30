@@ -108,14 +108,11 @@ export default function useSubmitProject() {
     disable: !isSite.value && !commission.funds?.some(fund => !fund.isSite)
   })))
 
-  const fundOptions = computed<SelectableLabel[]>(() => funds.value.map(fund => {
-    const commissionFund = selectableCommissionFunds.value.find(obj => obj.fund === fund.id)
-    return {
-      value: commissionFund?.value ?? -fund.id,
-      label: fund.acronym,
-      disable: commissionFund === undefined
-    }
-  }))
+  const fundOptions = computed<SelectableLabel[]>(() => selectableCommissionFunds.value
+    .map(commissionFund => ({
+      value: commissionFund.value,
+      label: funds.value.find(fund => fund.id === commissionFund.fund)?.acronym ?? ''
+    })))
 
   const associationUserLabels = computed(() => associationStore.associationUserLabels)
 
