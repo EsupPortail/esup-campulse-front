@@ -18,8 +18,8 @@ DEST_PATH="/var/www/static/plan_a/"
 TEST_HOSTS=("root@django-test2.di.unistra.fr")
 TEST_NGINX_CONF="plana-test.app.unistra.fr"
 
-PREPROD_HOSTS=("root@rp-dip-pprd-public.di.unistra.fr")
-PREPROD_NGINX_CONF="plana-pprd.app.unistra.fr"
+PPRD_HOSTS=("root@rp-dip-pprd-public.di.unistra.fr")
+PPRD_NGINX_CONF="plana-pprd.app.unistra.fr"
 
 PROD_HOSTS=("root@rp-dip-public-m.di.unistra.fr" "root@rp-dip-public-s.di.unistra.fr")
 PROD_NGINX_CONF="etu-campulse.fr"
@@ -57,9 +57,9 @@ case "$ENVIRONMENT" in
         TARGET_NGINX_CONF="$HOST.conf"
         SOURCE_ENV_FILE=".env.deploy_test"
 	;;
-    preprod)
-        TARGET=("${PREPROD_HOSTS[@]}")
-        HOST="$PREPROD_NGINX_CONF"
+    pprd)
+        TARGET=("${PPRD_HOSTS[@]}")
+        HOST="$PPRD_NGINX_CONF"
         TARGET_NGINX_CONF="$HOST.conf"
         SOURCE_ENV_FILE=".env.deploy_pprd"
 	;;
