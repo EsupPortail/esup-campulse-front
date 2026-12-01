@@ -20,8 +20,9 @@ const projectStore = useProjectStore()
 const commissionStore = useCommissionStore()
 const fundStore = useFundStore()
 
-defineProps<{
-  view: 'projectRecap' | 'submitProjectReview' | 'projectReviewRecap'
+const props = defineProps<{
+  view: 'projectRecap' | 'submitProjectReview' | 'projectReviewRecap',
+  recap?: boolean
 }>()
 
 const projectCommissionLabel = computed(() => {
@@ -38,6 +39,22 @@ watch(() => projectStore.project, async () => {
 })
 
 async function onGetProjectCommissions() {
+  if (props.recap) {
+    if (commissionStore.commissions === undefined) {
+      try {
+        await commissionStore.getCommissions()
+      } catch (error) {
+        if (axios.isAxiosError(error) && error.response) {
+          notify({
+            type: 'negative',
+            message: await catchHTTPError(error.response)
+          })
+        }
+      }
+    }
+    return
+  }
+  if (!projectStore.project) return
   if (projectStore.project) {
     loading.show()
     try {

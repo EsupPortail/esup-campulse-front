@@ -1,12 +1,18 @@
 <script lang="ts" setup>
 import {useI18n} from 'vue-i18n'
+import {useProjectStore} from '@/stores/useProjectStore'
+import useUtil from '@/composables/useUtil'
+import GlobalDefinition from '@/components/global/GlobalDefinition.vue'
 import ProjectRecapCommissions from '@/components/project/ProjectRecapCommissions.vue'
 import ProjectBudget from '@/components/project/projectDetail/ProjectBudget.vue'
 import ProjectGoals from '@/components/project/projectDetail/ProjectGoals.vue'
+import ProjectCategories from '@/components/project/projectDetail/ProjectCategories.vue'
 import ProcessDocumentList from '@/components/documents/ProcessDocumentList.vue'
 import InfoVerifyDocuments from '@/components/documents/InfoVerifyDocuments.vue'
 
 const {t} = useI18n()
+const {formatDate, reverseDate} = useUtil()
+const projectStore = useProjectStore()
 
 defineProps<{
   view: 'submitProject' | 'projectDetail'
@@ -40,8 +46,47 @@ const emit = defineEmits(['submitProject', 'changeStep', 'getFile'])
           class="btn-lg"
           color="commission"
           icon="bi-pencil"
-          @click="emit('changeStep', 3)"
+          @click="emit('changeStep', 1)"
         />
+      </div>
+      <div class="grid">
+        <GlobalDefinition
+          v-if="projectStore.project?.association"
+          :title="t('association')"
+        >
+          {{
+            `${projectStore.project.association.name} (${projectStore.project.associationUser.user.firstName} ${projectStore.project.associationUser.user.lastName})`
+          }}
+        </GlobalDefinition>
+        <GlobalDefinition
+          v-else
+          :title="t('project.applicant')"
+        >
+          {{ projectStore.project?.user?.firstName + ' ' + projectStore.project?.user?.lastName }}
+        </GlobalDefinition>
+        <GlobalDefinition
+          v-if="projectStore.project?.partnerAssociation"
+          :title="t('project.partner-association')"
+        >
+          {{ projectStore.project.partnerAssociation }}
+        </GlobalDefinition>
+        <GlobalDefinition :title="t('project.name')">
+          {{ projectStore.project?.name }}
+        </GlobalDefinition>
+      </div>
+      <div class="grid">
+        <GlobalDefinition :title="t('project.planned-start-date')">
+          {{ reverseDate(formatDate(projectStore.project?.plannedStartDate)) }}
+        </GlobalDefinition>
+        <GlobalDefinition :title="t('project.planned-end-date')">
+          {{ reverseDate(formatDate(projectStore.project?.plannedEndDate)) }}
+        </GlobalDefinition>
+        <GlobalDefinition :title="t('project.planned-location')">
+          {{ projectStore.project?.plannedLocation }}
+        </GlobalDefinition>
+        <GlobalDefinition :title="t('project.category', (projectStore.project?.categories.length ?? 0) + 1)">
+          <ProjectCategories/>
+        </GlobalDefinition>
       </div>
 
       <!-- COMMISSION CHOICE -->
@@ -58,7 +103,10 @@ const emit = defineEmits(['submitProject', 'changeStep', 'getFile'])
           @click="emit('changeStep', 2)"
         />
       </div>
-      <ProjectRecapCommissions view="projectRecap"/>
+      <ProjectRecapCommissions
+        :recap="true"
+        view="projectRecap"
+      />
 
       <!-- BUDGET -->
       <div
@@ -74,7 +122,7 @@ const emit = defineEmits(['submitProject', 'changeStep', 'getFile'])
           @click="emit('changeStep', 4)"
         />
       </div>
-      <ProjectBudget :load-data="false"/>
+      <ProjectBudget :recap="true"/>
 
       <!-- GOALS -->
       <div
@@ -142,4 +190,10 @@ const emit = defineEmits(['submitProject', 'changeStep', 'getFile'])
 @import "@/assets/styles/forms.scss";
 @import "@/assets/styles/dashboard.scss";
 @import '@/assets/_variables.scss';
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 2rem;
+}
 </style>

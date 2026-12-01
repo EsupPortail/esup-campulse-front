@@ -12,7 +12,7 @@ import {useQuasar} from 'quasar'
 import useError from '@/composables/useError'
 
 const {t} = useI18n()
-const {projectBudget} = useProject()
+const {projectBudget, projectCommissionFundsDetail} = useProject()
 const {commissionFundLabel} = useCommissionFund()
 const {CURRENCY} = useUtil()
 const projectStore = useProjectStore()
@@ -20,9 +20,20 @@ const route = useRoute()
 const {notify, loading} = useQuasar()
 const {catchHTTPError} = useError()
 
+const props = defineProps<{
+  recap?: boolean
+}>()
+
 const projectReEdition = computed<boolean>(() => {
-  return projectStore.project?.projectCommissionFunds.some(obj => !obj.isFirstEdition)
+  const commissionFunds = props.recap
+    ? projectCommissionFundsDetail.value
+    : projectStore.project?.projectCommissionFunds ?? []
+  return commissionFunds.some(obj => !obj.isFirstEdition)
 })
+
+const commissionFundDetails = computed(() => props.recap
+  ? projectCommissionFundsDetail.value
+  : projectStore.projectCommissionFunds)
 
 const projectId = computed<number>(() => {
   return parseInt(route.params.projectId as string)
@@ -45,6 +56,7 @@ async function onGetData() {
 }
 
 onMounted(async () => {
+  if (props.recap) return
   loading.show()
   await onGetData()
   loading.hide()
@@ -89,11 +101,18 @@ onMounted(async () => {
 
 
     <div
-      v-for="projectCommissionFund in projectStore.projectCommissionFunds"
+      v-for="projectCommissionFund in commissionFundDetails"
       :key="projectCommissionFund.id"
       class="flex-column padding-top"
     >
       <h3>{{ commissionFundLabel(projectCommissionFund.commissionFund) }}</h3>
+
+      <GlobalDefinition
+        v-if="props.recap"
+        :title="t('project.amount-asked')"
+      >
+        {{ projectCommissionFund.amountAsked + CURRENCY }}
+      </GlobalDefinition>
 
       <div
         v-if="projectReEdition"
