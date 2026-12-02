@@ -100,33 +100,25 @@ onMounted(async () => {
     </div>
 
 
-    <div
-      v-for="projectCommissionFund in commissionFundDetails"
-      :key="projectCommissionFund.id"
-      class="flex-column padding-top"
-    >
-      <h3>{{ commissionFundLabel(projectCommissionFund.commissionFund) }}</h3>
-
-      <GlobalDefinition
-        v-if="props.recap"
-        :title="t('project.amount-asked')"
-      >
-        {{ projectCommissionFund.amountAsked + CURRENCY }}
-      </GlobalDefinition>
-
+    <template v-if="projectReEdition">
       <div
-        v-if="projectReEdition"
-        class="flex-row"
+        v-for="projectCommissionFund in commissionFundDetails"
+        :key="projectCommissionFund.id"
+        class="flex-column padding-top"
       >
-        <GlobalDefinition :title="t('project.previous-asked')">
-          {{ projectCommissionFund.amountAskedPreviousEdition + CURRENCY }}
-        </GlobalDefinition>
+        <h3>{{ commissionFundLabel(projectCommissionFund.commissionFund) }}</h3>
 
-        <GlobalDefinition :title="t('project.previous-earned')">
-          {{ projectCommissionFund.amountEarnedPreviousEdition + CURRENCY }}
-        </GlobalDefinition>
+        <div class="flex-row">
+          <GlobalDefinition :title="t('project.previous-asked')">
+            {{ projectCommissionFund.amountAskedPreviousEdition + CURRENCY }}
+          </GlobalDefinition>
+
+          <GlobalDefinition :title="t('project.previous-earned')">
+            {{ projectCommissionFund.amountEarnedPreviousEdition + CURRENCY }}
+          </GlobalDefinition>
+        </div>
       </div>
-    </div>
+    </template>
   </div>
 </template>
 

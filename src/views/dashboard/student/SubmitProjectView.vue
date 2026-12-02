@@ -54,22 +54,24 @@ const {
   submitGoals,
   submitDocuments,
   submitProjectForValidation,
-  downloadUploadedDocument,
   goToStep,
   resetForm
 } = useSubmitProject()
 
-onMounted(async () => {
-  await init(Number.parseInt(route.params.projectId as string))
-})
-
-watch(step, async nextStep => {
+async function loadStepData(nextStep: number): Promise<void> {
   await nextTick()
   document.getElementById('stepper')?.scrollIntoView(true)
-  if (nextStep === 2) await loadCommissionData()
-  if (nextStep === 4) await loadProjectBudget()
-  if (nextStep === 5) loadProjectGoals()
+  if (nextStep === 2 || nextStep === 7) await loadCommissionData()
+  if (nextStep === 4 || nextStep === 7) await loadProjectBudget()
+  if (nextStep === 5 || nextStep === 7) loadProjectGoals()
+}
+
+onMounted(async () => {
+  await init(Number.parseInt(route.params.projectId as string))
+  if (step.value !== 1 && projectStore.project?.id) await loadStepData(step.value)
 })
+
+watch(step, loadStepData)
 
 onBeforeRouteLeave(resetForm)
 </script>
@@ -195,10 +197,8 @@ onBeforeRouteLeave(resetForm)
             icon="bi-check-lg"
           >
             <ProjectRecap
-              view="submitProject"
               @submit-project="submitProjectForValidation()"
               @change-step="goToStep"
-              @get-file="downloadUploadedDocument"
             />
           </QStep>
         </QStepper>

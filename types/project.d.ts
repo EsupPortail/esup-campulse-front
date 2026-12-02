@@ -118,6 +118,14 @@ export type ProjectCommissionFund =
   isFirstEdition: boolean;
 }
 
+export interface CommissionFundRow {
+  id: number;
+  label: string;
+  amountAsked: number;
+  amountEarned?: number;
+  status?: 'validated' | 'rejected' | 'pending';
+}
+
 export interface ProjectReviewBase {
   associationUser: number | null;
   outcome: number | null;

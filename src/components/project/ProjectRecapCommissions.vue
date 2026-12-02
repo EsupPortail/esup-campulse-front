@@ -20,9 +20,8 @@ const projectStore = useProjectStore()
 const commissionStore = useCommissionStore()
 const fundStore = useFundStore()
 
-const props = defineProps<{
-  view: 'projectRecap' | 'submitProjectReview' | 'projectReviewRecap',
-  recap?: boolean
+defineProps<{
+  view: 'submitProjectReview' | 'projectReviewRecap'
 }>()
 
 const projectCommissionLabel = computed(() => {
@@ -39,21 +38,6 @@ watch(() => projectStore.project, async () => {
 })
 
 async function onGetProjectCommissions() {
-  if (props.recap) {
-    if (commissionStore.commissions === undefined) {
-      try {
-        await commissionStore.getCommissions()
-      } catch (error) {
-        if (axios.isAxiosError(error) && error.response) {
-          notify({
-            type: 'negative',
-            message: await catchHTTPError(error.response)
-          })
-        }
-      }
-    }
-    return
-  }
   if (!projectStore.project) return
   if (projectStore.project) {
     loading.show()
@@ -77,7 +61,7 @@ async function onGetProjectCommissions() {
 
 <template>
   <div
-    v-if="view === 'projectRecap' || view === 'projectReviewRecap'"
+    v-if="view === 'projectReviewRecap'"
     class="flex-column"
   >
     <div class="display-row">
@@ -101,29 +85,27 @@ async function onGetProjectCommissions() {
       </p>
     </div>
 
-    <div v-if="view === 'projectReviewRecap'">
-      <div
-        v-for="projectCommissionFund in projectStore.projectCommissionFunds"
-        :key="projectCommissionFund.id"
-        class="flex-column"
-      >
-        <div class="display-row">
-          <h4>
-            {{
-              t('project.amount-asked') + ' (' + commissionFundLabel(projectCommissionFund.commissionFund) + ')'
-            }}
-          </h4>
-          <p>{{ projectCommissionFund.amountAsked + CURRENCY }}</p>
-        </div>
+    <div
+      v-for="projectCommissionFund in projectStore.projectCommissionFunds"
+      :key="projectCommissionFund.id"
+      class="flex-column"
+    >
+      <div class="display-row">
+        <h4>
+          {{
+            t('project.amount-asked') + ' (' + commissionFundLabel(projectCommissionFund.commissionFund) + ')'
+          }}
+        </h4>
+        <p>{{ projectCommissionFund.amountAsked + CURRENCY }}</p>
+      </div>
 
-        <div class="display-row">
-          <h4>
-            {{
-              t('project.amount-earned') + ' (' + commissionFundLabel(projectCommissionFund.commissionFund) + ')'
-            }}
-          </h4>
-          <p>{{ projectCommissionFund.amountEarned + CURRENCY }}</p>
-        </div>
+      <div class="display-row">
+        <h4>
+          {{
+            t('project.amount-earned') + ' (' + commissionFundLabel(projectCommissionFund.commissionFund) + ')'
+          }}
+        </h4>
+        <p>{{ projectCommissionFund.amountEarned + CURRENCY }}</p>
       </div>
     </div>
   </div>

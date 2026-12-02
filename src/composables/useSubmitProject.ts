@@ -4,7 +4,6 @@ import {useQuasar} from 'quasar'
 import {useI18n} from 'vue-i18n'
 import type {ProjectStatus} from '#/project'
 import type {Commission, CommissionFund, Fund} from '#/commission'
-import type {UploadedProcessDocument} from '#/document'
 import type {SelectableLabel, SelectLabel} from '#/global'
 import router from '@/router'
 import useProject from '@/composables/useProject'
@@ -29,7 +28,7 @@ export default function useSubmitProject() {
   const {loading, notify} = useQuasar()
   const {catchHTTPError} = useErrors()
   const {fromDateIsAnterior, reverseDate, CURRENCY} = useUtil()
-  const {uploadDocuments, createFileLink} = useDocumentUploads()
+  const {uploadDocuments} = useDocumentUploads()
   const {
     projectInfos,
     projectBudget,
@@ -307,13 +306,6 @@ export default function useSubmitProject() {
     })
   }
 
-  async function downloadUploadedDocument(uploadedDocument: UploadedProcessDocument): Promise<void> {
-    await withErrorNotification(() => createFileLink(
-      uploadedDocument.pathFile as string,
-      uploadedDocument.name
-    ))
-  }
-
   async function ensureCanUpdateProject(): Promise<void> {
     if (applicant.value !== 'association') return
     const associationCanSubmitProjects = associationUser.value?.association?.canSubmitProjects
@@ -397,7 +389,6 @@ export default function useSubmitProject() {
     submitGoals,
     submitDocuments,
     submitProjectForValidation,
-    downloadUploadedDocument,
     goToStep,
     resetForm
   }
