@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import DOMPurify from 'dompurify'
 import useProject from '@/composables/useProject'
 import {useI18n} from 'vue-i18n'
 import GlobalDefinition from '@/components/global/GlobalDefinition.vue'
@@ -17,42 +18,42 @@ defineProps<{
       :rich-text="richText"
       :title="t('project.goals')"
     >
-      {{ projectGoals.goals }}
+      <div v-html="DOMPurify.sanitize(projectGoals.goals)"/>
     </GlobalDefinition>
 
     <GlobalDefinition
       :rich-text="richText"
       :title="t('project.summary')"
     >
-      {{ projectGoals.summary }}
+      <div v-html="DOMPurify.sanitize(projectGoals.summary)"/>
     </GlobalDefinition>
 
     <GlobalDefinition
       :rich-text="richText"
       :title="t('project.planned-activities')"
     >
-      {{ projectGoals.plannedActivities }}
+      <div v-html="DOMPurify.sanitize(projectGoals.plannedActivities)"/>
     </GlobalDefinition>
 
     <GlobalDefinition
       :rich-text="richText"
       :title="t('project.prevention-safety')"
     >
-      {{ projectGoals.preventionSafety }}
+      <div v-html="DOMPurify.sanitize(projectGoals.preventionSafety)"/>
     </GlobalDefinition>
 
     <GlobalDefinition
       :rich-text="richText"
       :title="t('project.marketing-campaign')"
     >
-      {{ projectGoals.marketingCampaign }}
+      <div v-html="DOMPurify.sanitize(projectGoals.marketingCampaign)"/>
     </GlobalDefinition>
 
     <GlobalDefinition
       :rich-text="richText"
       :title="t('project.sustainable-development')"
     >
-      {{ projectGoals.sustainableDevelopment }}
+      <div v-html="DOMPurify.sanitize(projectGoals.sustainableDevelopment)"/>
     </GlobalDefinition>
   </div>
 </template>
