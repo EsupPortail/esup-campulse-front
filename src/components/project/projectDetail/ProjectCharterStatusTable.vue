@@ -20,7 +20,7 @@ const projectStore = useProjectStore()
     </thead>
     <tbody>
       <tr>
-        <td>{{ t('charter.status.title') }}</td>
+        <td>{{ t('charter.site.title') }}</td>
         <td>
           <CharterStatusIndicator
             :charter-status="initAssociationCharterStatus(projectStore.project?.association?.charterStatus)"
