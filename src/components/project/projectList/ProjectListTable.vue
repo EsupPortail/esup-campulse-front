@@ -11,7 +11,7 @@ import useProject from '@/composables/useProject'
 import router from '@/router'
 import {usePagination} from '@/composables/usePagination'
 import type {TargetPage} from '#/global'
-import type {ProjectListFilters} from '#/project'
+import type {ProjectListFilters, ProjectStatus} from '#/project'
 import ProjectSearchForm from '@/components/project/projectList/ProjectSearchForm.vue'
 import ProjectFundValidationIndicator from '@/components/project/ProjectFundValidationIndicator.vue'
 import CommissionProjectExport from '@/components/commission/CommissionProjectExport.vue'
@@ -149,11 +149,15 @@ const columns: QTableProps['columns'] = [
   }
 ]
 
-async function onRowClick(projectId: number) {
-  await router.push(props.commissionId ? {
-    name: `${props.archived ? 'Archived' : ''}CommissionProject`,
-    params: {projectId, commissionId: props.commissionId}
-  } : {name: 'Project', params: {projectId}})
+async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
+  if ((['PROJECT_DRAFT', 'PROJECT_DRAFT_PROCESSED'] as ProjectStatus[]).includes(projectStatus)) {
+    await router.push({name: 'SubmitProject', params: {projectId}})
+  } else {
+    await router.push(props.commissionId ? {
+      name: `${props.archived ? 'Archived' : ''}CommissionProject`,
+      params: {projectId, commissionId: props.commissionId}
+    } : {name: 'Project', params: {projectId}})
+  }
 }
 </script>
 
@@ -201,7 +205,7 @@ async function onRowClick(projectId: number) {
       <template v-slot:body="props">
         <QTr
           :props="props"
-          @click="onRowClick(props.row.id)"
+          @click="onRowClick(props.row.id, props.row.projectStatus)"
         >
           <QTd v-if="commissionId">
             <QCheckbox
@@ -260,9 +264,8 @@ async function onRowClick(projectId: number) {
             <div class="row justify-end items-center no-wrap">
               <ProjectStatusIndicator
                 :project-status="props.row.projectStatus"
-                :show-draft="false"
               />
-              <OverdueReviewWarning v-if="isReviewOverdue(props.row)" />
+              <OverdueReviewWarning v-if="isReviewOverdue(props.row)"/>
             </div>
           </QTd>
         </QTr>
