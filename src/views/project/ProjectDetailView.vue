@@ -12,8 +12,7 @@ import ProjectStatusIndicator from '@/components/project/ProjectStatusIndicator.
 import OverdueReviewWarning from '@/components/project/projectList/OverdueReviewWarning.vue'
 import GlobalDefinition from '@/components/global/GlobalDefinition.vue'
 import ProjectExpansionItem from '@/components/project/projectDetail/ProjectExpansionItem.vue'
-import CharterStatusIndicator from '@/components/charter/CharterStatusIndicator.vue'
-import useCharter from '@/composables/useCharter'
+import ProjectCharterStatusTable from '@/components/project/projectDetail/ProjectCharterStatusTable.vue'
 import ProjectCategories from '@/components/project/projectDetail/ProjectCategories.vue'
 import ProjectBudget from '@/components/project/projectDetail/ProjectBudget.vue'
 import ProjectGoals from '@/components/project/projectDetail/ProjectGoals.vue'
@@ -23,7 +22,6 @@ import CommissionFundsTable from '@/components/project/CommissionFundsTable.vue'
 import type {CommissionFundRow, ProjectCommissionFund, ProjectListFilters, ProjectListItem} from '#/project'
 
 const {notify, loading} = useQuasar()
-const {initAssociationCharterStatus} = useCharter()
 const {t} = useI18n()
 const {catchHTTPError} = useErrors()
 const {formatDate, reverseDate, dynamicTitle} = useUtil()
@@ -191,13 +189,8 @@ watch(() => route.params.projectId, async () => {
               >
                 {{ projectStore.project?.partnerAssociation }}
               </GlobalDefinition>
-              <GlobalDefinition
-                v-if="projectStore.project?.association"
-                :title="t('charter.status.title')"
-              >
-                <CharterStatusIndicator
-                  :charter-status="initAssociationCharterStatus(projectStore.project?.association.charterStatus)"
-                />
+              <GlobalDefinition :title="t('commission.overdue-reviews-count')">
+                {{ projectStore.project?.bearerOverdueReviewCount ?? 0 }}
               </GlobalDefinition>
               <GlobalDefinition
                 v-if="isReviewOverdue(projectStore.project)"
@@ -230,12 +223,15 @@ watch(() => route.params.projectId, async () => {
                 {{ projectStore.project?.plannedLocation }}
               </GlobalDefinition>
             </div>
+            <div class="full-width">
+              <ProjectCharterStatusTable/>
+            </div>
             <div>
               <GlobalDefinition :title="t('commission')">
                 {{ projectStore.project?.commission.name }}
               </GlobalDefinition>
             </div>
-            <div>
+            <div class="full-width">
               <CommissionFundsTable
                 :rows="commissionFundRows"
                 show-earned
@@ -399,6 +395,10 @@ dl {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     grid-gap: 2rem;
+  }
+
+  & > div.full-width {
+    display: block;
   }
 
   & > div:nth-child(3) {

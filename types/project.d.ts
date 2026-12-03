@@ -40,6 +40,7 @@ export interface ProjectBase {
   projectStatus: ProjectStatus;
   budgetFile: string;
   reviewOverdueDays: number;
+  bearerOverdueReviewCount: number;
 }
 
 export interface ProjectListItem extends ProjectBase {

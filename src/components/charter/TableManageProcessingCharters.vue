@@ -22,7 +22,7 @@ const columns: QTableProps['columns'] = [
   {
     name: 'charter',
     align: 'left',
-    label: t('charter.charter', 1),
+    label: t('charter', 1),
     field: 'charter',
     sortable: true
   },

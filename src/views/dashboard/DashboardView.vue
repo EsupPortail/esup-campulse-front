@@ -195,7 +195,7 @@ onMounted(async () => {
   >
     <h2>
       <QIcon name="bi-pen"/>
-      {{ t('charter.charter', 2) }}
+      {{ t('charter', 2) }}
     </h2>
     <div class="dashboard-section-container">
       <div class="container">

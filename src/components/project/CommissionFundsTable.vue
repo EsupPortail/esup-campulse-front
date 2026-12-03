@@ -93,7 +93,7 @@ table {
   border: 1px solid #d7d7d7;
   border-collapse: collapse;
   text-align: left;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   width: 100%;
   max-width: 80rem;
 

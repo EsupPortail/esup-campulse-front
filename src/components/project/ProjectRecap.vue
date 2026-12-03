@@ -114,10 +114,7 @@ const commissionFundRows = computed<CommissionFundRow[]>(() =>
           </GlobalDefinition>
         </div>
       </dl>
-      <CommissionFundsTable
-        :rows="commissionFundRows"
-        max-width="60rem"
-      />
+      <CommissionFundsTable :rows="commissionFundRows"/>
     </section>
 
     <QSeparator class="section-separator"/>

@@ -234,6 +234,7 @@
       "title": "Statut de la charte",
       "validated": "Charte signée et validée"
     },
+    "statuses": "Statut des chartes",
     "uploaded-date": "Date de dépôt",
     "validated-date": "Date de validation",
     "view-charter": "Voir la charte | Voir les chartes"

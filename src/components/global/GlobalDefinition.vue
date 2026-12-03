@@ -18,12 +18,12 @@ defineProps<{
 @import "@/assets/_variables.scss";
 
 dt {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   color: #454545;
 }
 
 dd {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: $semibold-weight;
 }
 

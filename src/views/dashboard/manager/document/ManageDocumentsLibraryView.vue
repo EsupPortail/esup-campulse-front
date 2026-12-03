@@ -205,7 +205,7 @@ const onClearValues = () => {
     </h2>
     <div class="dashboard-section-container">
       <div class="container">
-        <h3 class="padding-bottom">{{ t('charter.charter', 2) }}</h3>
+        <h3 class="padding-bottom">{{ t('charter', 2) }}</h3>
         <FormManageLibraryDocument
           :library-documents="libraryDocuments
             .filter(doc => doc.processType === 'CHARTER_ASSOCIATION' || doc.processType === 'CHARTER_PROJECT_FUND')"
