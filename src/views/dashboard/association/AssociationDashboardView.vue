@@ -209,7 +209,6 @@ async function onGetData() {
                   </h4>
                   <ProjectStatusIndicator
                     :project-status="project.projectStatus"
-                    :show-draft="true"
                   />
                 </div>
               </div>

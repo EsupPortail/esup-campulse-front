@@ -151,7 +151,6 @@ watch(() => route.params.projectId, async () => {
       <div class="row justify-end items-center no-wrap">
         <ProjectStatusIndicator
           :project-status="projectStore.project?.projectStatus"
-          :show-draft="true"
         />
         <OverdueReviewWarning v-if="isReviewOverdue(projectStore?.project)"/>
       </div>

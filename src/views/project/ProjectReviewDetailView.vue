@@ -120,7 +120,6 @@ async function onGetProjectReviewDetail() {
           <ProjectStatusIndicator
             v-if="isLoaded"
             :project-status="projectStore.project?.projectStatus"
-            :show-draft="true"
           />
         </div>
       </div>
