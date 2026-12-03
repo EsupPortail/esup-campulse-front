@@ -114,6 +114,8 @@ pour supporter cette personnalisation.
   bug », ne restructure pas le fichier entier.
 - Ne modifie pas les règles métier pour faire fonctionner le code.
   Si une règle métier pose problème, avertis-moi.
+- Réponds-moi **impérativement** en français, que ce soit lors de
+  tes réfléxions que pour tes réponses finales.
 
 ## Commandes utiles
 
