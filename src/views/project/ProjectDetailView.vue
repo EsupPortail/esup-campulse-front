@@ -391,7 +391,9 @@ watch(() => route.params.projectId, async () => {
 }
 
 dl {
-  & > div:not(:nth-child(3), :nth-child(4)) {
+  gap: 2rem;
+
+  & > div:not(:nth-child(3), :nth-child(5)) {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     grid-gap: 2rem;
@@ -403,7 +405,7 @@ dl {
 
   & > div:nth-child(3) {
     border-bottom: 1px solid #d7d7d7;
-    padding-bottom: 1rem;
+    padding-bottom: 2rem;
   }
 }
 
