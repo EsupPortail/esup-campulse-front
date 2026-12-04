@@ -27,9 +27,7 @@ const props = defineProps<{
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .image-text-section {
   padding: 3rem 1rem;
   margin: 2rem 0;
@@ -44,21 +42,21 @@ const props = defineProps<{
   }
 }
 
-@media screen and (max-width: $breakpoint-lg) {
+@media screen and (max-width: 910px) {
   .container {
     flex-wrap: wrap;
   }
 }
 
 /* Changing the page's position to fit with the Accessibility Requirement */
-@media screen and (min-width: $breakpoint-vsm) {
+@media screen and (min-width: 320px) {
   .container {
     display: flex;
     flex-direction: column;
   }
 }
 
-@media screen and (min-width: $breakpoint-md) {
+@media screen and (min-width: 430px) {
   .container {
     display: flex;
     flex-direction: row;

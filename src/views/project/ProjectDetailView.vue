@@ -374,11 +374,7 @@ watch(() => route.params.projectId, async () => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .dashboard-section > div:first-child {
   display: flex;
   justify-content: space-between;
@@ -410,7 +406,7 @@ dl {
 }
 
 dd > span {
-  font-weight: $semibold-weight !important;
+  font-weight: var(--semibold-weight) !important;
 }
 
 .grid {

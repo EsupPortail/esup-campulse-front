@@ -81,13 +81,9 @@ async function onGetAssociationPdfExport() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard.scss';
-@import '@/assets/styles/forms.scss';
-@import '@/assets/_variables.scss';
-
+<style scoped>
 i {
-  color: $charterColor;
+  color: var(--charter-color);
   font-size: 5rem;
 }
 

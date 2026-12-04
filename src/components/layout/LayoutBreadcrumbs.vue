@@ -44,6 +44,3 @@ onMounted(() => {
   </nav>
 </template>
 
-<style lang="scss">
-@import '@/assets/styles/breadcrumbs.scss';
-</style>

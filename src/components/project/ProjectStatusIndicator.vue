@@ -114,8 +114,3 @@ onMounted(initSpanClasses)
   </span>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/_variables.scss';
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-</style>

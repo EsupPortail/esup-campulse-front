@@ -14,9 +14,7 @@ defineProps<{
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 dt {
   font-size: 1.4rem;
   color: #454545;
@@ -24,14 +22,14 @@ dt {
 
 dd {
   font-size: 1.6rem;
-  font-weight: $semibold-weight;
+  font-weight: var(--semibold-weight);
 }
 
 dd.rich-text {
   background-color: #ffffff;
   border: 1px solid #d7d7d7;
   border-radius: 0.4rem;
-  font-weight: $normal-weight;
+  font-weight: var(--normal-weight);
   line-height: 1.5;
   padding: 1.2rem;
   white-space: pre-line;

@@ -331,10 +331,7 @@ async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard';
-@import '@/assets/styles/forms';
-
+<style scoped>
 .q-tr {
   cursor: pointer;
 }

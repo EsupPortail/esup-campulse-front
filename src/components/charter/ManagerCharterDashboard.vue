@@ -191,7 +191,3 @@ const initTabs = () => {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-</style>

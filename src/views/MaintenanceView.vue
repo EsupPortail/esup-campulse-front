@@ -54,9 +54,7 @@ onMounted(() => {
   </QLayout>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/_variables.scss';
-
+<style scoped>
 main {
   position: relative;
 
@@ -77,7 +75,7 @@ hgroup {
 }
 
 footer {
-  background-color: $associationColorBackground;
+  background-color: var(--association-color-background);
   text-align: center;
   padding: 3rem 0 1rem 0;
 

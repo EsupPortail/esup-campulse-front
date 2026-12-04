@@ -199,7 +199,3 @@ const openInfos = ref<boolean>(hasCommissionInfos(commission.value))
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/dashboard";
-@import "@/assets/styles/forms";
-</style>

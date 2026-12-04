@@ -329,11 +329,7 @@ const initAssociationCharter = () => {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/associations.scss';
-@import '@/assets/styles/forms.scss';
-@import '@/assets/styles/dashboard.scss';
-
+<style scoped>
 h2 > i {
   padding: 0.25rem 1rem 0 0;
 }

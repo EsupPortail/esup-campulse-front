@@ -166,11 +166,9 @@ const columns: QTableProps['columns'] = [
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .no-presidency {
-  color: $textColor2;
+  color: var(--text-color-2);
   margin: 1rem;
 }
 </style>

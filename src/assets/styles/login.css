@@ -1,5 +1,3 @@
-@import '@/assets/variables';
-
 #login-page {
   .login-intro-text {
     max-width: 50rem;
@@ -19,13 +17,13 @@
   .q-card {
     background-color: transparent;
     box-shadow: none;
-    width: $fullSize;
+    width: var(--full-size);
     max-width: 50rem;
     margin: auto;
 
     h2 {
       font-size: 1.6rem;
-      font-weight: $thin-weight;
+      font-weight: var(--thin-weight);
       text-transform: none;
     }
   }
@@ -36,18 +34,18 @@
     a {
       display: inline-block;
       margin-bottom: 0.625rem;
-      color: $associationColor;
+      color: var(--association-color);
     }
   }
 
   .card-content {
-    color: $textColor2;
+    color: var(--text-color-2);
     margin-bottom: 1.563rem;
 
     .card-title {
       font-size: 2rem;
       display: block;
-      color: $associationColor;
+      color: var(--association-color);
       margin-bottom: 0;
     }
   }
@@ -55,6 +53,4 @@
   .q-checkbox {
     margin: 0 0.5rem 0;
   }
-
 }
-

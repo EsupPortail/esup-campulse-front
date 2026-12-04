@@ -180,11 +180,7 @@ async function onDeleteAssociationUser() {
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/dashboard';
-@import '@/assets/variables';
-
+<style scoped>
 /*
 .rows-container {
   display: flex;
@@ -192,7 +188,7 @@ async function onDeleteAssociationUser() {
   gap: 1rem;
 }
 
-@media screen and (min-width: $breakpoint-lg) {
+@media screen and (min-width: 910px) {
   .q-btn {
     width: 20%;
   }

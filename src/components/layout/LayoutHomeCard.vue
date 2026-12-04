@@ -66,9 +66,7 @@ const sanitizedDescription = computed(() => {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/home.scss';
-
+<style scoped>
 h2 {
   line-height: 1.4;
 }

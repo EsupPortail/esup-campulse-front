@@ -280,10 +280,7 @@ const fileTitleLengthIsValid = (document: ProcessDocument, val: File | File[]): 
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/variables';
-
+<style scoped>
 ul.document-input-list {
   list-style: none;
 }

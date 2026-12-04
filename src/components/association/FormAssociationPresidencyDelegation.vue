@@ -156,6 +156,3 @@ async function onDelegatePresidency(activate: boolean) {
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/variables";
-</style>

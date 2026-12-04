@@ -22,6 +22,3 @@ const {t} = useI18n()
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard';
-</style>

@@ -92,11 +92,7 @@ onMounted(async () => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import "@/assets/styles/dashboard";
-@import "@/assets/variables";
-
+<style scoped>
 dl {
   display: flex;
   gap: 3rem;

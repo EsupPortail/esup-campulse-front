@@ -123,9 +123,7 @@ async function onOpenDeleteAlert() {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-
+<style scoped>
 .q-card {
   padding: 1rem
 }

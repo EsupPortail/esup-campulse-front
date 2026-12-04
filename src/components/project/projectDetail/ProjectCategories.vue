@@ -17,10 +17,7 @@ const projectStore = useProjectStore()
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import "@/assets/styles/dashboard";
-
+<style scoped>
 .q-chip {
   margin: 0.25rem 0;
 }

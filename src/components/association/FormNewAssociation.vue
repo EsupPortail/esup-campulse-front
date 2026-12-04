@@ -160,6 +160,3 @@ const clearValues = () => {
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-</style>

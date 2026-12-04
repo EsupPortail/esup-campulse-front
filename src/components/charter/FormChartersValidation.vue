@@ -155,11 +155,7 @@ async function onValidateCharter(action: 'validate' | 'reject') {
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/documents.scss';
-@import '@/assets/styles/dashboard.scss';
-@import '@/assets/styles/forms.scss';
-
+<style scoped>
 .q-card {
   max-width: 91rem;
   width: 100%;

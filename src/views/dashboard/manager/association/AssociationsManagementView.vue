@@ -338,11 +338,7 @@ const columns: QTableProps['columns'] = [
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard';
-@import '@/assets/styles/forms';
-@import '@/assets/_variables';
-
+<style scoped>
 .q-table tr th:first-child {
   text-align: left;
 }
@@ -352,7 +348,7 @@ const columns: QTableProps['columns'] = [
   gap: 1rem;
 }
 
-@media screen and (max-width: $breakpoint-lg) {
+@media screen and (max-width: 910px) {
   .flex-row-space-between {
     flex-direction: column;
 

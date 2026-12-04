@@ -26,14 +26,12 @@ watch(
   >{{ t('skip-to-content') }}</a>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .skip-link {
   white-space: nowrap;
   top: 0;
   position: absolute;
-  color: $textColor1;
+  color: var(--text-color-1);
   left: -99rem;
   background-color: #fff;
   text-decoration: none;

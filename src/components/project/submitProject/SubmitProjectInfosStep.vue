@@ -126,6 +126,3 @@ const emit = defineEmits<{
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-</style>

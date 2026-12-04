@@ -75,9 +75,7 @@ const resultLabels = [
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-
+<style scoped>
 .form-state {
   display: flex;
   flex-direction: row;
@@ -108,43 +106,43 @@ const resultLabels = [
 }
 
 .password-feedback-bar > .__0 {
-  background-color: $stateColorPassword0;
+  background-color: var(--state-color-password-0);
 }
 
 .password-feedback-bar > .__1 {
-  background-color: $stateColorPassword1;
+  background-color: var(--state-color-password-1);
 }
 
 .password-feedback-bar > .__2 {
-  background-color: $stateColorPassword2;
+  background-color: var(--state-color-password-2);
 }
 
 .password-feedback-bar > .__3 {
-  background-color: $stateColorPassword3;
+  background-color: var(--state-color-password-3);
 }
 
 .password-feedback-bar > .__4 {
-  background-color: $stateColorPassword4;
+  background-color: var(--state-color-password-4);
 }
 
 .paragraph.__0 {
-  color: $stateColorPassword0;
+  color: var(--state-color-password-0);
 }
 
 .paragraph.__1 {
-  color: $stateColorPassword1;
+  color: var(--state-color-password-1);
 }
 
 .paragraph.__2 {
-  color: $stateColorPassword2;
+  color: var(--state-color-password-2);
 }
 
 .paragraph.__3 {
-  color: $stateColorPassword3;
+  color: var(--state-color-password-3);
 }
 
 .paragraph.__4 {
-  color: $stateColorPassword4;
+  color: var(--state-color-password-4);
 }
 
 .password-rules {

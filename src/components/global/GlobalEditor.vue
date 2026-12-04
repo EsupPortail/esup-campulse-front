@@ -44,7 +44,7 @@ const editorId = useId()
   </QField>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .q-editor {
   margin-top: 0.5rem;
   width: 100%;

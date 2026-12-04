@@ -169,10 +169,7 @@ onMounted(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/_variables';
-@import '@/assets/styles/forms';
-
+<style scoped>
 q-input:focus {
   color: red;
   background-color: yellow;

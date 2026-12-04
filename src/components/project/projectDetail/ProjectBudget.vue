@@ -122,9 +122,7 @@ onMounted(async () => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-
+<style scoped>
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

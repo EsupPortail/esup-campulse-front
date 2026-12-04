@@ -31,10 +31,7 @@ const projectStore = useProjectStore()
   </table>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 caption {
   font-size: 1.4rem;
   color: #454545;
@@ -54,7 +51,7 @@ table {
   }
 
   th {
-    font-weight: $semibold-weight;
+    font-weight: var(--semibold-weight);
     text-transform: uppercase;
   }
 

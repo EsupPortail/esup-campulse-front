@@ -6,7 +6,7 @@ const testMessage = import.meta.env.VITE_APP_HOME_TEST_MESSAGE
   <p v-if="testMessage !== ''">{{ testMessage }}</p>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 p {
     background-color: #FF0000;
     color: #FFFFFF;

@@ -1,0 +1,49 @@
+/* Valeurs spécifiques à l'université (personnalisation SaaS). */
+:root {
+  /* ---------------- Fonts ---------------- */
+  --base-font: 'Titillium Web', sans-serif;
+  --title-font: 'Open Sans', sans-serif;
+
+  /* Font-size */
+  --font-size: 1.8rem;
+  --head-title-mobile-size: 1.5rem;
+  --head-title-computer-size: 2rem;
+  --title-size: 2.3rem;
+
+  /* ---------------- Colors ---------------- */
+  --background-color-1: #ffffff;
+  --background-color-2: #f5f5f5;
+  --footer-background-color: #2c2c2c;
+  --footer-text-color: #e7e7e7;
+  --text-color-1: #272727;
+  --text-color-2: #67727D;
+  --text-color-3: #ffffff;
+
+  --association-color: #3971be;
+  --association-color-background: #e7efff;
+  --association-color-text: #152639;
+  --association-color-borders: #aeb8c4;
+  --association-color-hover: #3065b4;
+  --association-color-active: #285496;
+
+  --charter-color: #ffc64a;
+  --charter-color-background: #fff6e4;
+  --charter-color-text: #4d3a1e;
+  --charter-color-borders: #c4b8ae;
+  --charter-color-hover: #fab83e;
+  --charter-color-active: #f1ad2d;
+
+  --commission-color: #df3603;
+  --commission-color-background: #ffefe9;
+  --commission-color-text: #4d271b;
+  --commission-color-borders: #c4b3ae;
+  --commission-color-hover: #e25c27;
+  --commission-color-active: #c74f20;
+
+  --dashboard-color: #257875;
+  --dashboard-color-background: #e7f3f2;
+  --dashboard-color-text: #10312e;
+  --dashboard-color-borders: #a2b9b7;
+  --dashboard-color-hover: #2e857d;
+  --dashboard-color-active: #27746d;
+}

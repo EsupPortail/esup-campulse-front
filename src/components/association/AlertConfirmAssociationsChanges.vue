@@ -326,10 +326,7 @@ async function onConfirmChanges(emailType: string) {
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import '@/assets/variables';
-
+<style scoped>
 p {
   font-size: 1.8rem;
 }

@@ -128,6 +128,3 @@ onUnmounted(() => {
   />
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/_variables';
-</style>

@@ -70,13 +70,9 @@ onMounted(async () => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/dashboard";
-@import "@/assets/styles/forms";
-@import "@/assets/variables";
-
+<style scoped>
 a {
   color: inherit;
-  font-weight: $semibold-weight;
+  font-weight: var(--semibold-weight);
 }
 </style>

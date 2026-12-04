@@ -80,18 +80,15 @@ defineProps<{
   </nav>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/header.scss';
-@import "@/assets/_variables.scss";
-
+<style scoped>
 nav.mobile a {
-  color: $textColor1 !important;
+  color: var(--text-color-1) !important;
 }
 
 nav.desktop {
   display: block;
 
-  @media screen and (max-width: $breakpoint-lg) {
+  @media screen and (max-width: 910px) {
     display: none;
   }
 }

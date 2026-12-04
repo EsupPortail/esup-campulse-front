@@ -92,8 +92,3 @@ async function onGetUserAssociations() {
   </QCard>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/_variables';
-@import '@/assets/styles/forms';
-@import '@/assets/styles/associations';
-</style>

@@ -35,6 +35,3 @@ const siteName = import.meta.env.VITE_APP_SITE_NAME
   </QHeader>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/header.scss';
-</style>

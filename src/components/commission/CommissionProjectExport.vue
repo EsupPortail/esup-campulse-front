@@ -61,7 +61,7 @@ const format = ref()
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .q-select {
   width: 25rem;
 }

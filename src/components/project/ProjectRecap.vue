@@ -191,10 +191,7 @@ const commissionFundRows = computed<CommissionFundRow[]>(() =>
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-
+<style scoped>
 .recap-form {
   display: flex;
   flex-direction: column;

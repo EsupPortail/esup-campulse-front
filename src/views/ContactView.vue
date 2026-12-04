@@ -68,12 +68,7 @@ const initContent = () => {
 </template>
 
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/contact';
-@import '@/assets/styles/dashboard';
-@import '@/assets/variables';
-
+<style scoped>
 .dashboard-section h2 {
   padding: 1.5rem 0 1.5rem 0;
 }
@@ -85,7 +80,7 @@ h2 > p {
 i {
   font-size: 7rem;
   text-align: center;
-  color: $associationColor;
+  color: var(--association-color);
 }
 </style>
 

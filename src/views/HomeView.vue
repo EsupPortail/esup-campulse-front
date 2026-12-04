@@ -96,6 +96,3 @@ function reverseDate(date: string) {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/home.scss";
-</style>

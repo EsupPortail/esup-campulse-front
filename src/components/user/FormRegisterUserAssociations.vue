@@ -186,8 +186,3 @@ onUnmounted(() => {
   </QCard>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/associations';
-@import '@/assets/_variables';
-</style>

@@ -40,10 +40,7 @@ defineProps<{
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms.scss';
-@import '@/assets/styles/dashboard.scss';
-
+<style scoped>
 .q-card {
   padding: 1rem
 }

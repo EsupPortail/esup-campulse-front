@@ -223,7 +223,3 @@ async function onGetData() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard';
-@import '@/assets/styles/forms';
-</style>

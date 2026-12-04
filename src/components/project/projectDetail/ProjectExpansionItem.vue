@@ -51,15 +51,13 @@ defineProps<{
   </QExpansionItem>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .slot {
   padding: 1rem;
 }
 
 ::v-deep(.text-commission-color) {
-  color: $commissionColor;
+  color: var(--commission-color);
 }
 
 .header-title {
@@ -69,6 +67,6 @@ defineProps<{
 }
 
 h3 {
-  font-size: $fontSize;
+  font-size: var(--font-size);
 }
 </style>

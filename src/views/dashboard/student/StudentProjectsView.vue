@@ -29,9 +29,7 @@ const {hasPerm} = usePermission()
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard.scss';
-
+<style scoped>
 .section {
   background-color: #f5f5f5;
 }

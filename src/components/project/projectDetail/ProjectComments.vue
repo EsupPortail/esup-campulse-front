@@ -180,16 +180,12 @@ async function onUpdateProjectCommentVisibility(projectId: number, commentId: nu
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import "@/assets/styles/dashboard";
-@import "@/assets/variables";
-
+<style scoped>
 .comment-row > div {
   align-items: flex-start;
 }
 
 .disabled-comment-row {
-  border-color: $textColor2 !important;
+  border-color: var(--text-color-2) !important;
 }
 </style>

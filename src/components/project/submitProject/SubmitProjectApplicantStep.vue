@@ -144,9 +144,7 @@ const emit = defineEmits<{
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-
+<style scoped>
 .association-presidency-info {
   margin: -1rem 0 1rem 0;
 }

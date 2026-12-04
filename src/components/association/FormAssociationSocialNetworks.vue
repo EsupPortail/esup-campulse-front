@@ -82,13 +82,8 @@ onMounted(initValues)
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/associations';
-@import '@/assets/styles/dashboard';
-@import '@/assets/variables';
-
+<style scoped>
 .q-input {
-  width: $fullSize;
+  width: var(--full-size);
 }
 </style>

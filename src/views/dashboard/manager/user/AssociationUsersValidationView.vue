@@ -180,8 +180,3 @@ const columns: QTableProps['columns'] = [
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/dashboard';
-@import '@/assets/variables';
-</style>

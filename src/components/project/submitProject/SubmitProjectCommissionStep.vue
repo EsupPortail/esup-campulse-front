@@ -108,20 +108,17 @@ const emit = defineEmits<{
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .q-option-group {
   :deep(.q-radio__label),
   :deep(.q-checkbox__label) {
     font: inherit;
-    color: $textColor1;
+    color: var(--text-color-1);
   }
 
   :deep(.q-radio__inner--truthy ~ .q-radio__label),
   :deep(.q-checkbox__inner--truthy ~ .q-checkbox__label) {
-    color: $commissionColor;
+    color: var(--commission-color);
   }
 
   :deep(.q-radio.disabled),
@@ -131,7 +128,7 @@ const emit = defineEmits<{
     .q-checkbox__label,
     .q-radio__inner,
     .q-checkbox__inner {
-      color: $textColor2;
+      color: var(--text-color-2);
     }
   }
 }

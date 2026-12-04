@@ -1,9 +1,7 @@
-@import '@/assets/variables';
-
 #layout-header, #layout-minimal-header {
   position: relative;
-  width: $fullSize;
-  background-image: $headerBackground;
+  width: var(--full-size);
+  background-image: var(--header-background);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center top;
@@ -11,23 +9,23 @@
 
   &#layout-minimal-header {
     height: 7rem;
-    border-bottom: 0.5rem solid $associationColor;
+    border-bottom: 0.5rem solid var(--association-color);
   }
 
   &::before {
     content: ' ';
     display: block;
-    width: $fullSize;
-    height: $fullSize;
+    width: var(--full-size);
+    height: var(--full-size);
     position: absolute;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.4));
   }
 
   .q-toolbar__title a {
-    font-family: $titleFont;
-    color: $textColor3;
+    font-family: var(--title-font);
+    color: var(--text-color-3);
     text-transform: uppercase;
-    font-weight: $xbold-weight;
+    font-weight: var(--xbold-weight);
     text-decoration: none;
     position: relative;
     z-index: 2;
@@ -45,7 +43,7 @@
       display: flex;
       flex-direction: row;
 
-      @media screen and (max-width: $breakpoint-lg) {
+      @media screen and (max-width: 910px) {
         flex-direction: column;
       }
     }
@@ -61,23 +59,23 @@
     a {
       text-decoration: none;
       padding: 0 1.063rem;
-      color: $textColor3;
+      color: var(--text-color-3);
       text-transform: uppercase;
       display: inline-block;
       position: relative;
       z-index: 2;
 
       &:focus-visible {
-        outline: 2px solid $outlineColor1;
+        outline: 2px solid var(--outline-color-1);
         outline-offset: 2px;
       }
 
       &::after {
         content: '';
         display: block;
-        width: calc($fullSize - 2.125rem);
-        height: calc($fullSize + 0.5rem);
-        border-bottom: 2px solid $backgroundColor1;
+        width: calc(100% - 2.125rem);
+        height: calc(100% + 0.5rem);
+        border-bottom: 2px solid var(--background-color-1);
         position: absolute;
         left: 1.063rem;
         top: 0;
@@ -97,22 +95,22 @@
         }
       }
 
-      // Links are underlined in the color of the space they point to
+      /* Links are underlined in the color of the space they point to */
       &.space-1::after {
-        border-color: $associationColor;
+        border-color: var(--association-color);
       }
 
       &.space-2::after {
-        border-color: $charterColor;
+        border-color: var(--charter-color);
       }
 
       &.space-3::after {
-        border-color: $commissionColor;
+        border-color: var(--commission-color);
       }
     }
   }
 
-  // Profile button when connected
+  /* Profile button when connected */
   .profile-button {
     display: inline-block;
     padding: 0 1.063rem;
@@ -128,7 +126,7 @@
       }
 
       &:focus-visible {
-        outline: 2px solid $outlineColor1 !important;
+        outline: 2px solid var(--outline-color-1) !important;
         outline-offset: 2px;
       }
 
@@ -141,7 +139,7 @@
         text-transform: uppercase;
 
         p {
-          color: $textColor3;
+          color: var(--text-color-3);
           margin: 0;
         }
 
@@ -150,7 +148,7 @@
         }
 
         & > * {
-          color: $textColor3;
+          color: var(--text-color-3);
         }
       }
 
@@ -159,7 +157,7 @@
       }
     }
 
-    @media screen and (max-width: $breakpoint-lg) {
+    @media screen and (max-width: 910px) {
       padding-right: 0;
       padding-left: 0.625rem;
     }
@@ -169,7 +167,7 @@
     display: inline-flex;
     flex-direction: column;
     align-items: flex-end;
-    max-width: $fullSize;
+    max-width: var(--full-size);
 
     li {
       list-style-type: none;
@@ -183,11 +181,11 @@
       z-index: 4;
 
       i {
-        color: $textColor3;
+        color: var(--text-color-3);
         font-size: 3rem;
       }
 
-      @media screen and (max-width: $breakpoint-lg) {
+      @media screen and (max-width: 910px) {
         display: block;
         z-index: 10;
       }
@@ -195,12 +193,12 @@
   }
 
   #mobile-menu-background {
-    width: $fullSize;
-    height: $fullSize;
+    width: var(--full-size);
+    height: var(--full-size);
     position: absolute;
     top: 0;
     left: 0;
-    background: linear-gradient(270deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) $fullSize);
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%);
     display: none;
     opacity: 0;
 
@@ -208,18 +206,18 @@
       opacity: 1;
     }
 
-    @media screen and (max-width: $breakpoint-lg) {
+    @media screen and (max-width: 910px) {
       display: block;
     }
   }
 
-  // The header has several variants (notably one for the home page and one for the login page).
-  // Switch class on the header to switch variant.
+  /* The header has several variants (notably one for the home page and one for the login page).
+     Switch class on the header to switch variant. */
 
   &.variant-home {
     height: 27.5rem;
 
-    @media screen and (max-width: $breakpoint-lg) {
+    @media screen and (max-width: 910px) {
       height: auto;
 
       .q-toolbar {
@@ -246,54 +244,54 @@
       position: relative;
       font-size: 2rem;
 
-      @media screen and (min-width: $breakpoint-md) {
+      @media screen and (min-width: 430px) {
         top: -0.7rem;
       }
     }
   }
 
   &.variant-space-2 #header-title-icon {
-    background-color: $charterColor;
+    background-color: var(--charter-color);
 
     i.space-2-icon {
       display: inline;
       position: relative;
       font-size: 2rem;
 
-      @media screen and (min-width: $breakpoint-md) {
+      @media screen and (min-width: 430px) {
         top: -0.7rem;
       }
     }
   }
 
   &.variant-space-3 #header-title-icon {
-    background-color: $commissionColor;
+    background-color: var(--commission-color);
 
     i.space-3-icon {
       display: inline;
       position: relative;
       font-size: 2rem;
 
-      // Changing the icon header's position to fit with the Accessibility Requirement
-      @media only screen and (min-width: $breakpoint-vsm) {
+      /* Changing the icon header's position to fit with the Accessibility Requirement */
+      @media only screen and (min-width: 320px) {
         top: .2rem;
       }
 
-      @media only screen and (min-width: $breakpoint-md) {
+      @media only screen and (min-width: 430px) {
         top: -0.6rem;
       }
     }
   }
 
   &.variant-space-4 #header-title-icon {
-    background-color: $dashboardColor;
+    background-color: var(--dashboard-color);
 
     i.space-4-icon {
       display: inline;
       position: relative;
       font-size: 2rem;
 
-      @media screen and (min-width: $breakpoint-md) {
+      @media screen and (min-width: 430px) {
         top: -0.6rem;
       }
     }
@@ -312,27 +310,27 @@
   }
 }
 
-// Site title in the header - appears only on the home page
+/* Site title in the header - appears only on the home page */
 #header-home-title {
   h2, h3 {
-    color: $textColor3;
-    font-weight: $medium-weight;
+    color: var(--text-color-3);
+    font-weight: var(--medium-weight);
     line-height: 3rem;
     padding: .5rem 1.5rem;
   }
 
   h2 {
-    font-family: $titleFont;
+    font-family: var(--title-font);
     font-size: 4rem;
     margin-bottom: 0.5rem;
     z-index: 10;
 
     strong {
       text-transform: uppercase;
-      font-weight: $xbold-weight;
+      font-weight: var(--xbold-weight);
     }
 
-    @media screen and (max-width: $breakpoint-lg) {
+    @media screen and (max-width: 910px) {
       font-size: 2.8rem;
     }
   }
@@ -345,10 +343,9 @@
     background-color: rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(0.125rem);
   }
-
 }
 
-// Page title in the header - appears in all pages not using the home or minimal variant of the header.
+/* Page title in the header - appears in all pages not using the home or minimal variant of the header. */
 #header-title {
   width: auto;
   position: absolute;
@@ -357,105 +354,47 @@
   padding: 0 1.56rem 0 1.56rem;
 
   h1 {
-    width: $fullSize;
-    font-family: $titleFont;
-    color: $textColor3;
-    font-weight: $normal-weight;
+    width: var(--full-size);
+    font-family: var(--title-font);
+    color: var(--text-color-3);
+    font-weight: var(--normal-weight);
     padding: 0 0 1rem 4rem;
     line-height: 1.15;
     text-transform: none;
 
     strong {
-      font-family: $titleFont;
+      font-family: var(--title-font);
       text-transform: uppercase;
-      font-weight: $normal-weight;
+      font-weight: var(--normal-weight);
     }
 
     #header-title-icon {
       display: inline-block;
       width: 4rem;
       height: 4rem;
-      border-radius: $radiusCircle;
-      background-color: $associationColor;
+      border-radius: var(--radius-circle);
+      background-color: var(--association-color);
       position: absolute;
       left: 1rem;
       text-align: center;
 
       i {
         font-size: 2.8rem;
-        color: $textColor3;
+        color: var(--text-color-3);
         display: none;
         vertical-align: middle;
       }
     }
 
-    // Changing the size of the header's font to fit with the Accessibility Requirement
-    @media screen and (min-width: $breakpoint-vsm) {
+    /* Changing the size of the header's font to fit with the Accessibility Requirement */
+    @media screen and (min-width: 320px) {
       font-size: 2.8rem;
     }
 
-    @media screen and (min-width: $breakpoint-md) {
+    @media screen and (min-width: 430px) {
       font-size: 4rem;
     }
   }
 }
 
-// Dropdown menu in the "my account" button
-.profile-menu {
-  background: transparent;
-  border-radius: 0;
 
-  .q-list {
-    border: 1px solid white;
-    background: rgba(0, 0, 0, 0.2);
-
-    .q-focus-helper, .q-ripple {
-      display: none;
-    }
-
-    .q-item {
-      position: relative;
-      text-align: center;
-      padding: 0.300rem;
-      display: block;
-
-      .q-item__section {
-        display: block;
-        line-height: normal;
-      }
-
-      &::after {
-        content: ' ';
-        width: 90%;
-        height: 1px;
-        background-color: rgba(255, 255, 255, 0.5);
-        position: absolute;
-        bottom: 0;
-        left: 5%;
-      }
-
-      &:last-child::after {
-        display: none;
-      }
-
-      .q-item__label {
-        font-weight: $normal-weight;
-        text-decoration: none;
-        color: $textColor3;
-        text-transform: uppercase;
-        display: inline-block;
-        padding: 0.625rem 1.25rem;
-        width: $fullSize;
-        transition: background 0.03s linear;
-
-        &:hover, &:focus {
-          background: rgba(255, 255, 255, 0.1) !important;
-        }
-
-        &:active {
-          background: rgba(255, 255, 255, 0.2) !important;
-        }
-      }
-    }
-  }
-}

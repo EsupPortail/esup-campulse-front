@@ -248,15 +248,11 @@ async function onUpdateProjectStatus() {
 </template>
 
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .q-card {
   padding: 1rem;
   max-width: 60rem;
-  width: $fullSize;
+  width: var(--full-size);
 }
 
 .q-form.flex-column {

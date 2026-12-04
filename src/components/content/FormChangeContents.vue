@@ -115,6 +115,3 @@ async function onUpdate() {
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-</style>

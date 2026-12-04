@@ -56,6 +56,3 @@ onMounted(async function () {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard';
-</style>

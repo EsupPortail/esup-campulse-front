@@ -77,10 +77,7 @@ const itemKey = crypto.randomUUID()
   </ul>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-
+<style scoped>
 ul {
   padding-left: 0;
 }

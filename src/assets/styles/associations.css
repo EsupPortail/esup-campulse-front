@@ -1,12 +1,10 @@
-@import '@/assets/variables';
-
-// Elements displayed on top of the list
+/* Elements displayed on top of the list */
 .directory-sorting {
   margin-bottom: 0.625rem;
 
   h2 {
-    font-size: $titleSize;
-    font-weight: $normal-weight;
+    font-size: var(--title-size);
+    font-weight: var(--normal-weight);
   }
 
   div {
@@ -15,25 +13,25 @@
     justify-content: space-between;
 
     p {
-      font-weight: $normal-weight;
-      color: $textColor2;
+      font-weight: var(--normal-weight);
+      color: var(--text-color-2);
       line-height: 1.2rem;
 
       & > span {
-        color: $associationColor;
-        font-weight: $xbold-weight;
+        color: var(--association-color);
+        font-weight: var(--xbold-weight);
       }
     }
   }
 }
 
-// List of results
+/* List of results */
 .directory-list {
   .q-card {
-    background: $backgroundColor1;
+    background: var(--background-color-1);
     border: none;
     border-radius: 0;
-    box-shadow: $fieldsBoxShadow;
+    box-shadow: var(--fields-box-shadow);
     margin-bottom: 2rem;
     overflow: hidden;
 
@@ -42,23 +40,23 @@
       flex-direction: row;
       align-items: center;
       gap: 6rem;
-      box-shadow: 0.5rem 0 0 0 $associationColor inset;
+      box-shadow: 0.5rem 0 0 0 var(--association-color) inset;
       transition: box-shadow 0.1s linear;
       padding: 1.25rem 3rem 1.563rem 1.875rem;
 
       .list-logo {
         flex: 0 0 8rem;
-        border-radius: $radiusCircle;
+        border-radius: var(--radius-circle);
         overflow: hidden;
 
         .q-img {
-          width: $fullSize;
+          width: var(--full-size);
           height: auto;
         }
       }
 
       .list-details {
-        width: $fullSize;
+        width: var(--full-size);
       }
     }
 
@@ -68,7 +66,7 @@
       position: absolute;
       top: calc(50% - 12.5rem);
       left: -1.875rem;
-      background-color: $associationColorBackground;
+      background-color: var(--association-color-background);
       z-index: 0;
       transition: left 0.1s linear;
 
@@ -78,7 +76,7 @@
         height: 0;
         border-style: solid;
         border-width: 12.5rem 0 12.5rem 4.375rem;
-        border-color: transparent transparent transparent $associationColorBackground;
+        border-color: transparent transparent transparent var(--association-color-background);
         position: absolute;
         top: 0;
         right: -4.313rem;
@@ -87,7 +85,7 @@
 
     .card-chevron {
       font-size: 3rem;
-      color: $associationColor;
+      color: var(--association-color);
       position: absolute;
       top: calc(50% - 2rem);
       right: 1.875rem;
@@ -103,8 +101,8 @@
       a {
         font-size: 2.5rem;
         line-height: 2.4rem;
-        font-weight: $semibold-weight;
-        color: $associationColorText;
+        font-weight: var(--semibold-weight);
+        color: var(--association-color-text);
         text-transform: uppercase;
         text-decoration: none;
       }
@@ -115,26 +113,26 @@
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
-      width: $fullSize;
+      width: var(--full-size);
 
       li {
         display: flex;
-        flex: 0 0 $fullSize;
+        flex: 0 0 var(--full-size);
         margin-bottom: 0.25rem;
 
         & > span.value {
           text-transform: none;
           font-size: 1.6rem;
-          font-weight: $medium-weight;
-          color: $associationColorText;
+          font-weight: var(--medium-weight);
+          color: var(--association-color-text);
           padding-right: 1.25rem;
         }
 
         & > span.label {
           display: inline-block;
           font-size: 1.6rem;
-          font-weight: $medium-weight;
-          color: $textColor2;
+          font-weight: var(--medium-weight);
+          color: var(--text-color-2);
           text-transform: uppercase;
           padding-right: 0.313rem;
           white-space: nowrap;
@@ -152,7 +150,7 @@
 
     &:hover, &:focus {
       .q-card__section {
-        box-shadow: 1rem 0 0 0 $associationColor inset;
+        box-shadow: 1rem 0 0 0 var(--association-color) inset;
       }
 
       .card-background {
@@ -166,7 +164,7 @@
     }
   }
 
-  @media screen and (max-width: $breakpoint-lg) {
+  @media screen and (max-width: 910px) {
     .q-card {
       .card-background {
         display: none;
@@ -185,7 +183,7 @@
           float: left;
 
           .q-img {
-            width: $fullSize;
+            width: var(--full-size);
             height: auto;
           }
         }
@@ -202,7 +200,7 @@
       ul {
         li {
           display: flex;
-          width: $fullSize;
+          width: var(--full-size);
           flex-wrap: wrap;
         }
       }
@@ -216,7 +214,7 @@
   }
 }
 
-// Association detail and edition views
+/* Association detail and edition views */
 .association-detail, .association-edition {
   #association-logo-title {
     .association-logo {
@@ -235,11 +233,11 @@
 .association-detail {
   a:link, a:visited {
     text-decoration: none;
-    color: $associationColor;
+    color: var(--association-color);
   }
 
   a:hover, a:focus {
-    color: $associationColorHover;
+    color: var(--association-color-hover);
   }
 
   ul {
@@ -248,7 +246,7 @@
   }
 
   dt {
-    font-weight: $semibold-weight;
+    font-weight: var(--semibold-weight);
   }
 }
 
@@ -258,7 +256,7 @@
 
     li {
       span {
-        font-weight: $semibold-weight;
+        font-weight: var(--semibold-weight);
       }
     }
   }

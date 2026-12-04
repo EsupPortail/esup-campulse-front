@@ -120,11 +120,7 @@ const columns: QTableProps['columns'] = [
   </QTable>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-
+<style scoped>
 ul {
   padding-left: 0;
 }
