@@ -10,6 +10,7 @@ import useUtil from '@/composables/useUtil'
 import useProject from '@/composables/useProject'
 import router from '@/router'
 import {usePagination} from '@/composables/usePagination'
+import useUserGroup from '@/composables/useUserGroup.ts'
 import type {TargetPage} from '#/global'
 import type {ProjectListFilters, ProjectStatus} from '#/project'
 import ProjectSearchForm from '@/components/project/projectList/ProjectSearchForm.vue'
@@ -23,6 +24,7 @@ const {catchHTTPError} = useErrors()
 const {formatDate, reverseDate} = useUtil()
 const {listRange, changePage, pagination, updateRowsPerPage} = usePagination()
 const {projectStatuses, searchProjectFilters, clearProjectSearch, isReviewOverdue} = useProject()
+const {isStaff} = useUserGroup()
 const projectStore = useProjectStore()
 
 const props = defineProps<{
@@ -150,7 +152,8 @@ const columns: QTableProps['columns'] = [
 ]
 
 async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
-  if ((['PROJECT_DRAFT', 'PROJECT_DRAFT_PROCESSED'] as ProjectStatus[]).includes(projectStatus)) {
+  if ((['PROJECT_DRAFT', 'PROJECT_DRAFT_PROCESSED'] as ProjectStatus[]).includes(projectStatus)
+      && !isStaff.value) {
     await router.push({name: 'SubmitProject', params: {projectId}})
   } else {
     await router.push(props.commissionId ? {
