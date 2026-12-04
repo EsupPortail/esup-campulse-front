@@ -36,7 +36,7 @@ const {
   associationUserLabels,
   associationOptions,
   canChooseApplicant,
-  cannotSubmitForAssociation,
+  canSubmitForAssociation,
   datesAreLegal,
   correctAudienceAmount,
   CURRENCY,
@@ -111,7 +111,7 @@ onBeforeRouteLeave(resetForm)
               :association-options="associationOptions"
               :association-user-labels="associationUserLabels"
               :can-choose-applicant="canChooseApplicant"
-              :cannot-submit-for-association="cannotSubmitForAssociation"
+              :can-submit-for-association="canSubmitForAssociation"
               @submit="submitApplicant(2)"
             />
           </QStep>

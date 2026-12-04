@@ -70,11 +70,11 @@ export default function useSubmitProject() {
   const isProjectReferent = computed<boolean>(() => associationUser.value !== undefined
     && projectInfos.value.associationUser === associationUser.value.id)
 
-  const cannotSubmitForAssociation = computed<boolean>(() => applicant.value === 'association'
-    && associationId.value !== null
-    && !associationUser.value?.isPresident
-    && !hasPresidentStatus.value
-    && !isProjectReferent.value)
+  const canSubmitForAssociation = computed<boolean>(() => applicant.value !== 'association'
+    || associationId.value === null
+    || associationUser.value?.isPresident
+    || hasPresidentStatus.value
+    || isProjectReferent.value)
 
   const isSite = computed<boolean>(() => !!(
     applicant.value === 'association' && associationUser.value?.association.isSite
@@ -160,7 +160,7 @@ export default function useSubmitProject() {
   async function loadAssociationUsers(): Promise<void> {
     if (applicant.value !== 'association'
       || associationId.value === null
-      || cannotSubmitForAssociation.value) return
+      || !canSubmitForAssociation.value) return
     const currentAssociationId = associationId.value
     await withErrorNotification(() => associationStore.getAssociationUsers(currentAssociationId))
   }
@@ -237,7 +237,7 @@ export default function useSubmitProject() {
     if (applicant.value === 'association'
       && (associationId.value === null
         || projectInfos.value.associationUser === null
-        || cannotSubmitForAssociation.value)) return
+        || !canSubmitForAssociation.value)) return
     step.value = nextStep
   }
 
@@ -356,7 +356,7 @@ export default function useSubmitProject() {
     associationId,
     associationUser,
     hasPresidentStatus,
-    cannotSubmitForAssociation,
+    canSubmitForAssociation,
     isSite,
     datesAreLegal,
     correctAudienceAmount,

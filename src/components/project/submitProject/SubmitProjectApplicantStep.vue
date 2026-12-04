@@ -10,11 +10,11 @@ const projectInfos = defineModel<ProjectInfos>('projectInfos', {required: true})
 const applicant = defineModel<'association' | 'user' | null>('applicant', {required: true})
 const associationId = defineModel<number | null>('associationId', {required: true})
 
-const props = defineProps<{
+defineProps<{
   associationOptions: SelectLabel[],
   associationUserLabels: SelectLabel[],
   canChooseApplicant: boolean,
-  cannotSubmitForAssociation: boolean
+  canSubmitForAssociation: boolean
 }>()
 
 const emit = defineEmits<{
@@ -86,7 +86,7 @@ const emit = defineEmits<{
           map-options
         />
         <div
-          v-if="cannotSubmitForAssociation"
+          v-if="!canSubmitForAssociation"
           class="info-panel info-panel-warning association-presidency-info"
         >
           <i
@@ -98,7 +98,7 @@ const emit = defineEmits<{
         <QSelect
           v-if="associationId !== null"
           v-model="projectInfos.associationUser"
-          :disable="!canChooseApplicant || props.cannotSubmitForAssociation"
+          :disable="!canSubmitForAssociation"
           :label="t('project.association-user') + ' *'"
           :options="associationUserLabels"
           :rules="[val => val !== null || t('forms.required-project-association-user')]"
@@ -114,7 +114,7 @@ const emit = defineEmits<{
 
       <QInput
         v-model="projectInfos.name"
-        :disable="!props.canChooseApplicant || props.cannotSubmitForAssociation"
+        :disable="!canSubmitForAssociation"
         :label="t('project.name') + ' *'"
         :rules="[val => val && val.length > 0 || t('forms.required-project-name'),
                  val => val && val.length < 100 || t('forms.project-name-under-100')]"
@@ -131,9 +131,9 @@ const emit = defineEmits<{
         :disable="!projectInfos.name
           || (applicant === 'association'
             && (associationId === null
-              || !props.associationOptions.length
+              || !associationOptions.length
               || projectInfos.associationUser === null
-              || props.cannotSubmitForAssociation))"
+              || !canSubmitForAssociation))"
         :label="t('continue')"
         class="btn-lg"
         color="commission"
