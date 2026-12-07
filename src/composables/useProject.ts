@@ -109,6 +109,7 @@ const searchProjectFilters = ref<SearchProjectFilters>({
   funds: [],
   projectStatuses: [],
   category: null,
+  withOnlyOverdueReviews: false,
 })
 
 export default function useProject() {
@@ -131,6 +132,7 @@ export default function useProject() {
     searchProjectFilters.value.funds = []
     searchProjectFilters.value.projectStatuses = []
     searchProjectFilters.value.category = null
+    searchProjectFilters.value.withOnlyOverdueReviews = false
   }
 
   const initProjectBasicInfos = () => {

@@ -214,6 +214,7 @@ export interface SearchProjectFilters {
   funds: number[];
   projectStatuses: ProjectStatus[];
   category: number | null;
+  withOnlyOverdueReviews: boolean;
 }
 
 export interface ProjectListFilters {
@@ -234,4 +235,5 @@ export interface ProjectListFilters {
   pageSize: number;
   projectStatuses: ProjectStatus[];
   category: number;
+  withOnlyOverdueReviews: boolean;
 }

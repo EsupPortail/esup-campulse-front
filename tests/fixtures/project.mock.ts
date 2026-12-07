@@ -24,6 +24,7 @@ export const _project: Project = {
   commission: _commissions[1],
   projectCommissionFunds: [],
   reviewOverdueDays: 0,
+  bearerOverdueReviewCount: 0,
   categories: [{
     id: 1,
     name: 'category'
@@ -64,7 +65,8 @@ export const _projects: ProjectListItem[] = [
     plannedEndDate: '2023-09-30',
     manualIdentifier: '2023090001',
     budgetFile: '',
-    reviewOverdueDays: 0
+    reviewOverdueDays: 0,
+    bearerOverdueReviewCount: 0
   },
   {
     id: 2,
@@ -79,7 +81,8 @@ export const _projects: ProjectListItem[] = [
     plannedEndDate: '2023-09-30',
     manualIdentifier: '2023090002',
     budgetFile: '',
-    reviewOverdueDays: 0
+    reviewOverdueDays: 0,
+    bearerOverdueReviewCount: 0
   },
   {
     id: 3,
@@ -94,7 +97,8 @@ export const _projects: ProjectListItem[] = [
     plannedEndDate: '2023-10-15',
     manualIdentifier: '2023090003',
     budgetFile: '',
-    reviewOverdueDays: 2
+    reviewOverdueDays: 2,
+    bearerOverdueReviewCount: 0
   },
   {
     id: 4,
@@ -109,7 +113,8 @@ export const _projects: ProjectListItem[] = [
     plannedEndDate: '2023-11-07',
     manualIdentifier: '2023090004',
     budgetFile: '',
-    reviewOverdueDays: 0
+    reviewOverdueDays: 0,
+    bearerOverdueReviewCount: 0
   },
   {
     id: 5,
@@ -124,7 +129,8 @@ export const _projects: ProjectListItem[] = [
     plannedEndDate: '2023-12-02',
     manualIdentifier: '2023090005',
     budgetFile: '',
-    reviewOverdueDays: 5
+    reviewOverdueDays: 5,
+    bearerOverdueReviewCount: 0
   },
   {
     id: 6,
@@ -139,7 +145,8 @@ export const _projects: ProjectListItem[] = [
     plannedEndDate: '2023-10-12',
     manualIdentifier: '2023090006',
     budgetFile: '',
-    reviewOverdueDays: 1
+    reviewOverdueDays: 1,
+    bearerOverdueReviewCount: 0
   }
 ]
 

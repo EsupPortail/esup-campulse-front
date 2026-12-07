@@ -15,8 +15,9 @@ const projectStore = useProjectStore()
 const {loading} = useQuasar()
 const {t} = useI18n()
 
-defineProps<{
+const props = defineProps<{
   showCommissionField: boolean,
+  showOverdueReviewsFilter?: boolean,
 }>()
 
 const emit = defineEmits<{
@@ -25,6 +26,20 @@ const emit = defineEmits<{
 }>()
 
 const searchIsActive = ref<boolean>(false)
+
+const isCommissionDateSelected = computed<boolean>(() => {
+  const {from, to} = searchProjectFilters.value.commissionDate
+  return !!from || !!to
+})
+
+const isOverdueReviewsFilterEnabled = computed<boolean>(() => {
+  if (!props.showCommissionField) return true
+  return isCommissionDateSelected.value
+})
+
+watch(isCommissionDateSelected, (isSelected) => {
+  if (!isSelected) searchProjectFilters.value.withOnlyOverdueReviews = false
+})
 
 function onSearch() {
   searchIsActive.value = true
@@ -135,6 +150,13 @@ const projectStatusOptions = computed<SelectLabel[]>(() => {
           :label="t('commission.date')"
           color="commission"
           @update:date-range="searchProjectFilters.commissionDate = $event"
+        />
+        <QToggle
+          v-if="showOverdueReviewsFilter"
+          v-model="searchProjectFilters.withOnlyOverdueReviews"
+          :disable="!isOverdueReviewsFilterEnabled"
+          :label="t('project.show-only-overdue-reviews')"
+          color="commission"
         />
       </div>
       <div class="grid-container">

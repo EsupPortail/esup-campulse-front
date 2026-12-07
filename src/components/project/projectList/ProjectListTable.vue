@@ -30,6 +30,7 @@ const projectStore = useProjectStore()
 const props = defineProps<{
   commissionId?: number,
   archived?: boolean,
+  showOverdueReviewsFilter?: boolean,
 }>()
 
 const selected = ref<QTableProps['selected']>([])
@@ -70,6 +71,7 @@ async function onGetProjects() {
       page,
       pageSize,
       category: search.category,
+      withOnlyOverdueReviews: search.withOnlyOverdueReviews,
     }
     await projectStore.getProjects(filters)
   } catch (error) {
@@ -168,6 +170,7 @@ async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
   <div class="flex-column">
     <ProjectSearchForm
       :show-commission-field="!commissionId"
+      :show-overdue-reviews-filter="showOverdueReviewsFilter"
       @clear="clearProjectSearch"
       @search="onChangePage('first')"
     />

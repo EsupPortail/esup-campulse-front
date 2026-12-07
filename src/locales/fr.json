@@ -852,6 +852,7 @@
   "project.review-return": "Demander des modifications",
   "project.review-validate": "Valider le bilan",
   "project.settings": "Paramètres du projet",
+  "project.show-only-overdue-reviews": "Voir uniquement les projets au bilan en retard",
   "project.sign-charter": "N'oubliez pas de signer les chartes de subventionnement des financeurs liées à votre demande afin que votre dossier soit complet.",
   "project.status.archived": "Terminé",
   "project.status.canceled": "Annulé",

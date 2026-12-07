@@ -110,7 +110,8 @@ const emptyFilters: SearchProjectFilters = {
   commissionDate: {from: null, to: null},
   funds: [],
   projectStatuses: [],
-  category: null
+  category: null,
+  withOnlyOverdueReviews: false
 }
 
 const fundsFixture: Fund[] = [
@@ -251,7 +252,8 @@ describe('useProject', () => {
         commissionDate: {from: '2024-03-01', to: '2024-04-01'},
         funds: [1, 2],
         projectStatuses: ['PROJECT_DRAFT'],
-        category: 3
+        category: 3,
+        withOnlyOverdueReviews: true
       }
 
       clearProjectSearch()
