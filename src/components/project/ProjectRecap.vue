@@ -148,7 +148,7 @@ const commissionFundRows = computed<CommissionFundRow[]>(() =>
           @click="emit('changeStep', 5)"
         />
       </div>
-      <ProjectGoals/>
+      <ProjectGoals rich-text/>
     </section>
 
     <QSeparator class="section-separator"/>
