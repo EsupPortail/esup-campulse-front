@@ -286,13 +286,18 @@ export default function useSubmitProject() {
 
   async function submitDocuments(nextStep: number): Promise<void> {
     if (!projectStore.project) return
-    await withErrorNotification(async () => {
-      await uploadDocuments(
-        applicant.value === 'association' ? associationId.value : null,
-        applicant.value === 'user' ? profileStore.user?.id ?? null : null
-      )
-      step.value = nextStep
-    })
+    loading.show()
+    try {
+      await withErrorNotification(async () => {
+        await uploadDocuments(
+          applicant.value === 'association' ? associationId.value : null,
+          applicant.value === 'user' ? profileStore.user?.id ?? null : null
+        )
+        step.value = nextStep
+      })
+    } finally {
+      loading.hide()
+    }
   }
 
   async function submitProjectForValidation(): Promise<void> {

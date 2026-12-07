@@ -157,6 +157,7 @@ const documentIsSelected = (document: ProcessDocument, val: File | File[]): bool
     documentIsSelected = documentUploads.value.some(obj => userDocuments.has(obj.document))
   } else {
     documentIsSelected = documentUploads.value.some(obj => obj.document === document.document)
+    if (documentIsSelected) return true
   }
   if (!documentIsRequired && documentIsSelected) return true
   const hasValue: boolean = document.maxUploads > 1 ? !!(val as File[]).length : !!val
@@ -165,7 +166,7 @@ const documentIsSelected = (document: ProcessDocument, val: File | File[]): bool
   } else if (userProcesses.has(props.process)) {
     return !!(processDocuments.value.filter(x => x.pathFile).length)
   } else {
-    return false
+    return !documentIsRequired
   }
 }
 
