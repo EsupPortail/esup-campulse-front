@@ -420,16 +420,12 @@ async function onSignCharter() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/dashboard.scss";
-@import "@/assets/styles/forms.scss";
-@import '@/assets/_variables.scss';
-
+<style scoped>
 .q-field {
   padding-bottom: 20px;
 }
 
 .flex-row > * {
-  width: $fullSize;
+  width: var(--full-size);
 }
 </style>

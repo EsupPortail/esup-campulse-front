@@ -209,7 +209,6 @@ async function onGetData() {
                   </h4>
                   <ProjectStatusIndicator
                     :project-status="project.projectStatus"
-                    :show-draft="true"
                   />
                 </div>
               </div>
@@ -224,7 +223,3 @@ async function onGetData() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard';
-@import '@/assets/styles/forms';
-</style>

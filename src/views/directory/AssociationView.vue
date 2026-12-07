@@ -227,8 +227,3 @@ const contentFirstBlock = computed<Content | undefined>(() => {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms.scss';
-@import '@/assets/styles/associations.scss';
-@import '@/assets/styles/dashboard.scss';
-</style>

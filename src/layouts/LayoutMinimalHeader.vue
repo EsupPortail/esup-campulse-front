@@ -19,7 +19,4 @@ const testMessage = import.meta.env.VITE_APP_TEST_MESSAGE
   </QLayout>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/header.scss';
-</style>
 

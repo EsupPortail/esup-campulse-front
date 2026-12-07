@@ -96,7 +96,3 @@ async function onLogIn() {
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/login";
-@import "@/assets/variables";
-</style>

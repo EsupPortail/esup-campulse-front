@@ -43,6 +43,7 @@ const emit = defineEmits<{
         borderless
         color="commission"
         lazy-rules
+        stack-label
       >
         <QOptionGroup
           v-model="projectCommission"
@@ -60,6 +61,7 @@ const emit = defineEmits<{
       </QField>
 
       <QField
+        v-if="projectCommission !== null"
         :label="t('project.commission-funds-choice') + ' *'"
         :model-value="projectCommissionFunds"
         :rules="[val => val.length || t('forms.select-project-commission-member')]"
@@ -71,7 +73,7 @@ const emit = defineEmits<{
         <QOptionGroup
           v-model="projectCommissionFunds"
           :aria-label="t('project.commission-funds-choice')"
-          :disable="projectCommission === null"
+          :disable="!fundOptions.length"
           :options="fundOptions"
           color="commission"
           name="projectCommissionFunds"
@@ -93,7 +95,9 @@ const emit = defineEmits<{
         @click="emit('back')"
       />
       <QBtn
-        :disable="!commissionOptions.length"
+        :disable="!commissionOptions.length
+          || projectCommission === null
+          || !projectCommissionFunds.length"
         :label="t('continue')"
         class="btn-lg"
         color="commission"
@@ -104,20 +108,17 @@ const emit = defineEmits<{
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .q-option-group {
   :deep(.q-radio__label),
   :deep(.q-checkbox__label) {
     font: inherit;
-    color: $textColor1;
+    color: var(--text-color-1);
   }
 
   :deep(.q-radio__inner--truthy ~ .q-radio__label),
   :deep(.q-checkbox__inner--truthy ~ .q-checkbox__label) {
-    color: $commissionColor;
+    color: var(--commission-color);
   }
 
   :deep(.q-radio.disabled),
@@ -127,7 +128,7 @@ const emit = defineEmits<{
     .q-checkbox__label,
     .q-radio__inner,
     .q-checkbox__inner {
-      color: $textColor2;
+      color: var(--text-color-2);
     }
   }
 }

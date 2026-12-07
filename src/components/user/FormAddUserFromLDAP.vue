@@ -175,6 +175,3 @@ function onReset() {
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-</style>

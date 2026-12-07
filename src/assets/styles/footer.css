@@ -1,13 +1,11 @@
-@import '@/assets/variables';
-
 .q-footer {
   z-index: 1;
 }
 
 #layout-footer {
   position: relative;
-  background-color: $footerBackgroundColor;
-  color: $textColor1;
+  background-color: var(--footer-background-color);
+  color: var(--text-color-1);
   padding-bottom: 1.563rem;
   text-align: center;
 
@@ -16,12 +14,12 @@
   }
 
   .footer-logos {
-    background-color: $associationColorBackground;
-    border-bottom: 0.6rem solid $associationColor;
+    background-color: var(--association-color-background);
+    border-bottom: 0.6rem solid var(--association-color);
     padding: 2rem 1.56rem;
 
     .wrapper {
-      width: $fullSize;
+      width: var(--full-size);
       text-align: center;
       margin: 0 auto;
 
@@ -43,7 +41,7 @@
         }
 
         &:focus {
-          outline: 2px solid $outlineColor2;
+          outline: 2px solid var(--outline-color-2);
           outline-offset: 0.5rem;
         }
       }
@@ -54,7 +52,7 @@
     margin: 1.25rem 0 0.6rem;
   }
 
-  // Footer links
+  /* Footer links */
   .footer-text {
     margin: 0 auto;
     text-align: center;
@@ -69,7 +67,7 @@
       border-bottom: 1px solid transparent;
 
       a {
-        color: $textColor3;
+        color: var(--text-color-3);
         text-decoration: none;
       }
 
@@ -90,49 +88,49 @@
       }
 
       &:focus-visible {
-        outline: 2px solid $outlineColor1;
+        outline: 2px solid var(--outline-color-1);
         outline-offset: 2px;
       }
 
       &:hover, &:focus {
-        border-bottom: 1px solid transparentize($textColor3, 0.4);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.6);
       }
     }
   }
 
-  // Footer text
+  /* Footer text */
   & > p {
-    width: $fullSize;
+    width: var(--full-size);
     max-width: 80rem;
     margin: 0 auto 1.5rem;
     text-align: center;
     font-size: 1.6rem;
     font-weight: 300;
-    color: $footerTextColor;
+    color: var(--footer-text-color);
     padding: 0 1.56rem 0;
   }
 
-  // The footer has several variants that change its color depending on the current space.
-  // Use a different class to switch variant.
+  /* The footer has several variants that change its color depending on the current space.
+     Use a different class to switch variant. */
 
   &.variant-space-2 {
     .footer-logos {
-      background-color: $charterColorBackground;
-      border-color: $charterColor;
+      background-color: var(--charter-color-background);
+      border-color: var(--charter-color);
     }
   }
 
   &.variant-space-3 {
     .footer-logos {
-      background-color: $commissionColorBackground;
-      border-color: $commissionColor;
+      background-color: var(--commission-color-background);
+      border-color: var(--commission-color);
     }
   }
 
   &.variant-space-4 {
     .footer-logos {
-      background-color: $dashboardColorBackground;
-      border-color: $dashboardColor;
+      background-color: var(--dashboard-color-background);
+      border-color: var(--dashboard-color);
     }
   }
 }

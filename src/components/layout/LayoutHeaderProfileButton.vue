@@ -119,16 +119,14 @@ onMounted(async () => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .q-btn-dropdown {
   font-size: 1.8rem;
 }
 
 .q-list {
   max-width: 30rem;
-  width: $fullSize;
+  width: var(--full-size);
 }
 
 .q-btn__content > span > * {

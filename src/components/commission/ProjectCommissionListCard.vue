@@ -75,13 +75,9 @@ defineProps<{
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-
+<style scoped>
 p[role="heading"] {
-  font-weight: $semibold-weight !important;
+  font-weight: var(--semibold-weight) !important;
 }
 
 .q-chip {

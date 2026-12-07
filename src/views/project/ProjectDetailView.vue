@@ -12,17 +12,16 @@ import ProjectStatusIndicator from '@/components/project/ProjectStatusIndicator.
 import OverdueReviewWarning from '@/components/project/projectList/OverdueReviewWarning.vue'
 import GlobalDefinition from '@/components/global/GlobalDefinition.vue'
 import ProjectExpansionItem from '@/components/project/projectDetail/ProjectExpansionItem.vue'
-import CharterStatusIndicator from '@/components/charter/CharterStatusIndicator.vue'
-import useCharter from '@/composables/useCharter'
+import ProjectCharterStatusTable from '@/components/project/projectDetail/ProjectCharterStatusTable.vue'
 import ProjectCategories from '@/components/project/projectDetail/ProjectCategories.vue'
 import ProjectBudget from '@/components/project/projectDetail/ProjectBudget.vue'
 import ProjectGoals from '@/components/project/projectDetail/ProjectGoals.vue'
 import ProcessDocumentList from '@/components/documents/ProcessDocumentList.vue'
 import ProjectComments from '@/components/project/projectDetail/ProjectComments.vue'
-import type {ProjectListFilters, ProjectListItem} from '#/project'
+import CommissionFundsTable from '@/components/project/CommissionFundsTable.vue'
+import type {CommissionFundRow, ProjectCommissionFund, ProjectListFilters, ProjectListItem} from '#/project'
 
 const {notify, loading} = useQuasar()
-const {initAssociationCharterStatus} = useCharter()
 const {t} = useI18n()
 const {catchHTTPError} = useErrors()
 const {formatDate, reverseDate, dynamicTitle} = useUtil()
@@ -62,6 +61,23 @@ const projectsByYear = computed<{ year: string, projects: ProjectListItem[] }[]>
 
 const projectId = computed<number>(() => {
   return parseInt(route.params.projectId as string)
+})
+
+function projectCommissionFundStatus(fund: ProjectCommissionFund): NonNullable<CommissionFundRow['status']> {
+  if (fund.isValidatedByAdmin === true) {
+    return fund.amountEarned === 0 ? 'rejected' : 'validated'
+  }
+  return fund.isValidatedByAdmin === false ? 'rejected' : 'pending'
+}
+
+const commissionFundRows = computed<CommissionFundRow[]>(() => {
+  return (projectStore.project?.projectCommissionFunds ?? []).map(fund => ({
+    id: fund.pk,
+    label: fund.commissionFund.fund.acronym,
+    amountAsked: fund.amountAsked ?? 0,
+    amountEarned: fund.amountEarned ?? 0,
+    status: projectCommissionFundStatus(fund)
+  }))
 })
 
 async function onGetData() {
@@ -133,7 +149,6 @@ watch(() => route.params.projectId, async () => {
       <div class="row justify-end items-center no-wrap">
         <ProjectStatusIndicator
           :project-status="projectStore.project?.projectStatus"
-          :show-draft="true"
         />
         <OverdueReviewWarning v-if="isReviewOverdue(projectStore?.project)"/>
       </div>
@@ -174,13 +189,8 @@ watch(() => route.params.projectId, async () => {
               >
                 {{ projectStore.project?.partnerAssociation }}
               </GlobalDefinition>
-              <GlobalDefinition
-                v-if="projectStore.project?.association"
-                :title="t('charter.status.title')"
-              >
-                <CharterStatusIndicator
-                  :charter-status="initAssociationCharterStatus(projectStore.project?.association.charterStatus)"
-                />
+              <GlobalDefinition :title="t('commission.overdue-reviews-count')">
+                {{ projectStore.project?.bearerOverdueReviewCount ?? 0 }}
               </GlobalDefinition>
               <GlobalDefinition
                 v-if="isReviewOverdue(projectStore.project)"
@@ -213,82 +223,20 @@ watch(() => route.params.projectId, async () => {
                 {{ projectStore.project?.plannedLocation }}
               </GlobalDefinition>
             </div>
+            <div class="full-width">
+              <ProjectCharterStatusTable/>
+            </div>
             <div>
               <GlobalDefinition :title="t('commission')">
                 {{ projectStore.project?.commission.name }}
               </GlobalDefinition>
             </div>
-            <div>
-              <table>
-                <caption>{{ t('commission.funds-and-amounts') }}</caption>
-                <tbody>
-                  <tr>
-                    <th>{{ t('commission.funds') }}</th>
-                    <th>{{ t('status') }}</th>
-                    <th>{{ t('project.amount-asked') }}</th>
-                    <th>{{ t('project.amount-earned') }}</th>
-                  </tr>
-                  <tr
-                    v-for="item in projectStore.project?.projectCommissionFunds"
-                    :key="`project-commission-fund-${item.pk}`"
-                  >
-                    <td>{{ item.commissionFund.fund.acronym }}</td>
-                    <td>
-                      <span
-                        v-if="item.isValidatedByAdmin"
-                        class="form-state form-state-cape"
-                      >
-                        <span
-                          v-if="item.amountEarned === 0"
-                          class="form-state-icon form-state-red"
-                        >
-                          <i
-                            :aria-label="t('rejected')"
-                            class="bi bi-x"
-                          ></i>
-                        </span>
-                        <span
-                          v-else
-                          class="form-state-icon form-state-green"
-                        >
-                          <i
-                            :aria-label="t('validated')"
-                            class="bi bi-check"
-                          ></i>
-                        </span>
-                      </span>
-                      <span
-                        v-else-if="item.isValidatedByAdmin === false"
-                        class="form-state form-state-cape"
-                      >
-                        <span
-                          class="form-state-icon form-state-red"
-                        >
-                          <i
-                            :aria-label="t('rejected')"
-                            class="bi bi-x"
-                          ></i>
-                        </span>
-                      </span>
-                      <span
-                        v-else
-                        class="form-state form-state-cape"
-                      >
-                        <span
-                          class="form-state-icon form-state-grey"
-                        >
-                          <i
-                            :aria-label="t('validation-pending')"
-                            class="bi bi-dash"
-                          ></i>
-                        </span>
-                      </span>
-                    </td>
-                    <td>{{ (item.amountAsked ?? 0) + CURRENCY }}</td>
-                    <td>{{ (item.amountEarned ?? 0) + CURRENCY }}</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="full-width">
+              <CommissionFundsTable
+                :rows="commissionFundRows"
+                show-earned
+                show-status
+              />
             </div>
           </dl>
         </section>
@@ -426,11 +374,7 @@ watch(() => route.params.projectId, async () => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .dashboard-section > div:first-child {
   display: flex;
   justify-content: space-between;
@@ -443,47 +387,26 @@ watch(() => route.params.projectId, async () => {
 }
 
 dl {
-  & > div:not(:nth-child(3), :nth-child(4)) {
+  gap: 2rem;
+
+  & > div:not(:nth-child(3), :nth-child(5)) {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     grid-gap: 2rem;
   }
 
+  & > div.full-width {
+    display: block;
+  }
+
   & > div:nth-child(3) {
     border-bottom: 1px solid #d7d7d7;
-    padding-bottom: 1rem;
-  }
-}
-
-caption {
-  font-size: 1.4rem;
-  color: #454545;
-  text-align: left;
-}
-
-table {
-  border: 1px solid #d7d7d7;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 1.4rem;
-  width: 80rem;
-
-  tr {
-    border: 1px solid #d7d7d7;
-  }
-
-  th {
-    font-weight: $semibold-weight;
-    text-transform: uppercase;
-  }
-
-  td, th {
-    padding: 0.75rem;
+    padding-bottom: 2rem;
   }
 }
 
 dd > span {
-  font-weight: $semibold-weight !important;
+  font-weight: var(--semibold-weight) !important;
 }
 
 .grid {

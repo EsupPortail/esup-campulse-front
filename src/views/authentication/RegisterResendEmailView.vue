@@ -80,10 +80,7 @@ async function resend() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard';
-@import '@/assets/styles/forms';
-
+<style scoped>
 strong {
   font-size: 1.2rem;
 }

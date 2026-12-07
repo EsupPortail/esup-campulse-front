@@ -26,8 +26,3 @@ const {t} = useI18n()
     </ul>
   </div>
 </template>
-
-<style lang="scss" scoped>
-@import "@/assets/styles/dashboard";
-@import "@/assets/styles/forms";
-</style>

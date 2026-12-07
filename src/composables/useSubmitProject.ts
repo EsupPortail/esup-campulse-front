@@ -1,9 +1,9 @@
 import {computed, ref, watch} from 'vue'
 import axios from 'axios'
 import {useQuasar} from 'quasar'
+import {useI18n} from 'vue-i18n'
 import type {ProjectStatus} from '#/project'
 import type {Commission, CommissionFund, Fund} from '#/commission'
-import type {UploadedProcessDocument} from '#/document'
 import type {SelectableLabel, SelectLabel} from '#/global'
 import router from '@/router'
 import useProject from '@/composables/useProject'
@@ -24,10 +24,11 @@ export default function useSubmitProject() {
   const commissionStore = useCommissionStore()
   const fundStore = useFundStore()
   const associationStore = useAssociationStore()
+  const {t} = useI18n()
   const {loading, notify} = useQuasar()
   const {catchHTTPError} = useErrors()
   const {fromDateIsAnterior, reverseDate, CURRENCY} = useUtil()
-  const {uploadDocuments, createFileLink} = useDocumentUploads()
+  const {uploadDocuments} = useDocumentUploads()
   const {
     projectInfos,
     projectBudget,
@@ -66,6 +67,15 @@ export default function useSubmitProject() {
   const hasPresidentStatus = computed<boolean>(() => associationId.value !== null
     && profileStore.hasPresidentStatus(associationId.value))
 
+  const isProjectReferent = computed<boolean>(() => associationUser.value !== undefined
+    && projectInfos.value.associationUser === associationUser.value.id)
+
+  const canSubmitForAssociation = computed<boolean>(() => applicant.value !== 'association'
+    || associationId.value === null
+    || associationUser.value?.isPresident
+    || hasPresidentStatus.value
+    || isProjectReferent.value)
+
   const isSite = computed<boolean>(() => !!(
     applicant.value === 'association' && associationUser.value?.association.isSite
   ))
@@ -97,14 +107,11 @@ export default function useSubmitProject() {
     disable: !isSite.value && !commission.funds?.some(fund => !fund.isSite)
   })))
 
-  const fundOptions = computed<SelectableLabel[]>(() => funds.value.map(fund => {
-    const commissionFund = selectableCommissionFunds.value.find(obj => obj.fund === fund.id)
-    return {
-      value: commissionFund?.value ?? -fund.id,
-      label: fund.acronym,
-      disable: commissionFund === undefined
-    }
-  }))
+  const fundOptions = computed<SelectableLabel[]>(() => selectableCommissionFunds.value
+    .map(commissionFund => ({
+      value: commissionFund.value,
+      label: funds.value.find(fund => fund.id === commissionFund.fund)?.acronym ?? ''
+    })))
 
   const associationUserLabels = computed(() => associationStore.associationUserLabels)
 
@@ -120,6 +127,11 @@ export default function useSubmitProject() {
       notify({
         type: 'negative',
         message: await catchHTTPError(error.response)
+      })
+    } else {
+      notify({
+        type: 'negative',
+        message: t('notifications.negative.error-500')
       })
     }
   }
@@ -146,7 +158,9 @@ export default function useSubmitProject() {
   }
 
   async function loadAssociationUsers(): Promise<void> {
-    if (applicant.value !== 'association' || associationId.value === null) return
+    if (applicant.value !== 'association'
+      || associationId.value === null
+      || !canSubmitForAssociation.value) return
     const currentAssociationId = associationId.value
     await withErrorNotification(() => associationStore.getAssociationUsers(currentAssociationId))
   }
@@ -221,7 +235,9 @@ export default function useSubmitProject() {
     if (!projectInfos.value.name) return
     if (!applicant.value) return
     if (applicant.value === 'association'
-      && (associationId.value === null || projectInfos.value.associationUser === null)) return
+      && (associationId.value === null
+        || projectInfos.value.associationUser === null
+        || !canSubmitForAssociation.value)) return
     step.value = nextStep
   }
 
@@ -290,13 +306,6 @@ export default function useSubmitProject() {
     })
   }
 
-  async function downloadUploadedDocument(uploadedDocument: UploadedProcessDocument): Promise<void> {
-    await withErrorNotification(() => createFileLink(
-      uploadedDocument.pathFile as string,
-      uploadedDocument.name
-    ))
-  }
-
   async function ensureCanUpdateProject(): Promise<void> {
     if (applicant.value !== 'association') return
     const associationCanSubmitProjects = associationUser.value?.association?.canSubmitProjects
@@ -347,6 +356,7 @@ export default function useSubmitProject() {
     associationId,
     associationUser,
     hasPresidentStatus,
+    canSubmitForAssociation,
     isSite,
     datesAreLegal,
     correctAudienceAmount,
@@ -379,7 +389,6 @@ export default function useSubmitProject() {
     submitGoals,
     submitDocuments,
     submitProjectForValidation,
-    downloadUploadedDocument,
     goToStep,
     resetForm
   }

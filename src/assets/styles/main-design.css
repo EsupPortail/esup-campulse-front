@@ -1,11 +1,17 @@
-@import '@/assets/variables';
+@import './variables.css';
+@import './fonts.css';
+@import '../../../node_modules/bootstrap-icons/font/bootstrap-icons.css';
 
-// Bootstrap icons
-$bootstrap-icons-font-src: url("../../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2") format("woff2"), url("../../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff") format("woff");
-@import "../../node_modules/bootstrap-icons/font/bootstrap-icons.scss";
-
-// Fonts
-@import '@/assets/_fonts';
+@import './associations.css';
+@import './breadcrumbs.css';
+@import './contact.css';
+@import './dashboard.css';
+@import './documents.css';
+@import './footer.css';
+@import './forms.css';
+@import './header.css';
+@import './home.css';
+@import './login.css';
 
 * {
   margin: 0;
@@ -17,15 +23,15 @@ html {
 }
 
 body {
-  background-color: $backgroundColor1;
-  color: $textColor1;
-  font-family: $baseFont;
-  font-size: $fontSize;
+  background-color: var(--background-color-1);
+  color: var(--text-color-1);
+  font-family: var(--base-font);
+  font-size: var(--font-size);
 }
 
-// Containers
+/* Containers */
 .container, .container-lg {
-  width: $fullSize;
+  width: var(--full-size);
   margin: auto;
 }
 
@@ -37,7 +43,7 @@ body {
   max-width: 160rem;
 }
 
-// Flex utilities
+/* Flex utilities */
 .flex-row, .flex-row-center, .flex-row-right, .flex-row-space-between, .flex-column {
   display: flex;
   gap: 1rem;
@@ -87,12 +93,12 @@ body {
   gap: 8rem;
 }
 
-// Width utilities
+/* Width utilities */
 .width-100 {
   width: 100%;
 }
 
-// Padding utilities
+/* Padding utilities */
 .padding-top {
   padding-top: 1rem;
 }
@@ -109,17 +115,17 @@ body {
   padding-right: 1rem;
 }
 
-// Margin utilities
+/* Margin utilities */
 .margin-bottom {
   margin-bottom: 1rem;
 }
 
-// Alignment utilities
+/* Alignment utilities */
 .text-center {
   text-align: center;
 }
 
-// Page layout
+/* Page layout */
 .layout-page {
   display: flex;
   flex-direction: column;
@@ -130,7 +136,7 @@ main {
   flex-grow: 3;
 }
 
-// Goto top button
+/* Goto top button */
 .navigate-top-button {
   bottom: 0;
   position: fixed;
@@ -143,7 +149,7 @@ main {
     opacity: 1;
     z-index: 3000;
 
-    @media screen and (max-width: $breakpoint-lg) {
+    @media screen and (max-width: 910px) {
       bottom: 6rem;
     }
   }
@@ -153,11 +159,11 @@ main {
     width: 5rem;
     height: 5rem;
     border: none;
-    background-color: $associationColor;
-    color: $textColor3;
+    background-color: var(--association-color);
+    color: var(--text-color-3);
     border-radius: 50%;
     font-size: 3.5rem;
-    box-shadow: $fieldsBoxShadow;
+    box-shadow: var(--fields-box-shadow);
     transition: background-color 0.03s linear;
     cursor: pointer;
 
@@ -167,7 +173,7 @@ main {
     }
 
     &:hover, &:focus {
-      background-color: $associationColorHover;
+      background-color: var(--association-color-hover);
 
       i {
         transform: scale(1.1);
@@ -175,7 +181,7 @@ main {
     }
 
     &:active {
-      background-color: $associationColorActive;
+      background-color: var(--association-color-active);
     }
   }
 
@@ -191,60 +197,59 @@ main {
       transform: none;
     }
   }
-
 }
 
 .variant-space-2 .navigate-top-button {
   button {
-    background-color: $charterColor;
-    color: $charterColorText;
+    background-color: var(--charter-color);
+    color: var(--charter-color-text);
 
     &:hover, &:focus {
-      background-color: $charterColorHover;
+      background-color: var(--charter-color-hover);
     }
 
     &:active {
-      background-color: $charterColorActive;
+      background-color: var(--charter-color-active);
     }
   }
 }
 
 .variant-space-3 .navigate-top-button {
   button {
-    background-color: $commissionColor;
+    background-color: var(--commission-color);
 
     &:hover, &:focus {
-      background-color: $commissionColorHover;
+      background-color: var(--commission-color-hover);
     }
 
     &:active {
-      background-color: $commissionColorActive;
+      background-color: var(--commission-color-active);
     }
   }
 }
 
 .variant-space-4 .navigate-top-button {
   button {
-    background-color: $dashboardColor;
+    background-color: var(--dashboard-color);
 
     &:hover, &:focus {
-      background-color: $dashboardColorHover;
+      background-color: var(--dashboard-color-hover);
     }
 
     &:active {
-      background-color: $dashboardColorActive;
+      background-color: var(--dashboard-color-active);
     }
   }
 }
 
-// Page section
+/* Page section */
 .page-section {
-  width: $fullSize;
+  width: var(--full-size);
   max-width: 120rem;
   margin: 0 auto;
 }
 
-// Intro element (Image, title, text) that can be used at the top of pages
+/* Intro element (Image, title, text) that can be used at the top of pages */
 .introduction-section {
   margin: 2rem 0 4rem;
 
@@ -252,7 +257,7 @@ main {
     display: flex;
     gap: 3rem;
     align-items: center;
-    width: $fullSize;
+    width: var(--full-size);
     max-width: 120rem;
     margin: 0 auto 0;
 
@@ -267,17 +272,17 @@ main {
     }
 
     .intro-title {
-      font-size: $titleSize;
+      font-size: var(--title-size);
       line-height: 2.5rem;
-      font-weight: $normal-weight;
-      color: $associationColorText;
+      font-weight: var(--normal-weight);
+      color: var(--association-color-text);
       text-transform: uppercase;
       margin-bottom: .6rem;
     }
 
     p {
-      font-weight: $normal-weight;
-      color: $associationColorText;
+      font-weight: var(--normal-weight);
+      color: var(--association-color-text);
     }
   }
 
@@ -290,22 +295,22 @@ main {
   }
 
   &.color-background {
-    background-color: $associationColorBackground;
+    background-color: var(--association-color-background);
   }
 
-  @media screen and (max-width: $breakpoint-lg) {
+  @media screen and (max-width: 910px) {
     .content {
       display: block;
 
       .intro-image {
-        width: $fullSize;
+        width: var(--full-size);
         flex: unset;
         margin-bottom: 0.938rem;
         height: 9.375rem;
         overflow: hidden;
 
         img {
-          width: $fullSize;
+          width: var(--full-size);
           position: relative;
           top: -30%;
         }
@@ -315,21 +320,21 @@ main {
 }
 
 .variant-space-2 .introduction.color-background {
-  background-color: $charterColorBackground;
+  background-color: var(--charter-color-background);
 }
 
 .variant-space-3 .introduction.color-background {
-  background-color: $commissionColorBackground;
+  background-color: var(--commission-color-background);
 }
 
 .variant-space-4 .introduction.color-background {
-  background-color: $dashboardColorBackground;
+  background-color: var(--dashboard-color-background);
 }
 
-// Titles
+/* Titles */
 h1, .title-1, h2, .title-2, h3, .title-3, h4, .title-4, h5, .title-5, h6, .title-6 {
-  color: $textColor1;
-  font-weight: $normal-weight;
+  color: var(--text-color-1);
+  font-weight: var(--normal-weight);
   line-height: 1.6;
   letter-spacing: normal;
   text-transform: uppercase;
@@ -359,11 +364,11 @@ h6, .title-6 {
   font-size: 1.2rem;
 }
 
-// Paragraphs
+/* Paragraphs */
 p.paragraph {
-  color: $textColor1;
+  color: var(--text-color-1);
   font-size: inherit;
-  font-weight: $normal-weight;
+  font-weight: var(--normal-weight);
   line-height: normal;
   letter-spacing: normal;
   margin: auto 1.5rem 1.8rem;
@@ -384,13 +389,16 @@ p.paragraph {
   }
 }
 
-// Lists
-ul {
-  list-style-type: square;
+/* Lists */
+ul, ol {
   padding-left: 3rem;
 }
 
-// Buttons
+ul {
+  list-style-type: square;
+}
+
+/* Buttons */
 .btn-lg {
   padding: 1.5rem;
 }
@@ -399,22 +407,22 @@ ul {
   font-size: 1.6rem;
 }
 
-// Quasar tables
+/* Quasar tables */
 .q-table tbody td, .q-table th {
   font-size: 1.6rem;
 }
 
 .q-table th {
   text-transform: uppercase;
-  font-weight: $thin-weight;
+  font-weight: var(--thin-weight);
 }
 
-// Quasar lists (for dropdown menus)
+/* Quasar lists (for dropdown menus) */
 .q-list {
   font-size: 1.6rem;
 }
 
-// Contrasts
+/* Contrasts */
 body.desktop {
   .q-checkbox:not(.disabled) .q-checkbox__inner::before, .q-radio:not(.disabled) .q-radio__inner::before {
     opacity: 0.33;
@@ -429,18 +437,18 @@ body.desktop {
   color: #000;
 }
 
-// Expansion item
+/* Expansion item */
 .text-caption {
   font-size: 1.6rem;
 }
 
-// Notify
+/* Notify */
 .q-notification p {
   margin-bottom: 0;
 }
 
-// Images
+/* Images */
 figcaption {
-  color: $textColor2;
+  color: var(--text-color-2);
   font-size: 1.3rem;
 }

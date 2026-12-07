@@ -9,7 +9,3 @@ import FormRegister from '@/components/authentication/FormRegister.vue'
     </QCardSection>
   </QCard>
 </template>
-
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-</style>

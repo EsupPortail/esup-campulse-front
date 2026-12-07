@@ -105,11 +105,7 @@ onUnmounted(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-@import '@/assets/styles/dashboard.scss';
-@import '@/assets/styles/forms.scss';
-
+<style scoped>
 .section {
   background-color: #f5f5f5;
 }

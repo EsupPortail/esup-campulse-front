@@ -1,6 +1,4 @@
-@import '@/assets/_variables.scss';
-
-// Intro element on the home page
+/* Intro element on the home page */
 #home-info-panel {
   padding: 1rem;
   margin: 3rem auto;
@@ -10,12 +8,12 @@
     width: 3.8rem;
     min-width: 3.8rem;
     height: 3.8rem;
-    border-radius: $radiusCircle;
-    border: solid $associationColor 0.200rem;
+    border-radius: var(--radius-circle);
+    border: solid var(--association-color) 0.200rem;
     position: relative;
 
     i {
-      color: $associationColor;
+      color: var(--association-color);
       position: absolute;
       top: -0.4rem;
       left: 0.3rem;
@@ -27,34 +25,33 @@
       display: block;
       width: 2rem;
       height: 2rem;
-      border-radius: $radiusCircle;
+      border-radius: var(--radius-circle);
       position: absolute;
       left: 0.6rem;
       top: 4rem;
     }
 
     &::before {
-      background-color: $charterColor;
+      background-color: var(--charter-color);
       bottom: -1.5rem;
     }
 
     &::after {
-      background-color: $commissionColor;
+      background-color: var(--commission-color);
       bottom: -3rem;
       top: 6.5rem;
     }
   }
-
 }
 
-// Sections for each space on the site
+/* Sections for each space on the site */
 .home-section {
   background-repeat: no-repeat;
   background-size: cover;
   padding: 4rem 0;
 
   & > div {
-    width: $fullSize;
+    width: var(--full-size);
     max-width: 120rem;
     margin: 0 auto;
     padding: 0;
@@ -65,21 +62,21 @@
   }
 
   &.home-section-annuaire {
-    background-image: $homeDirectoryBackground;
+    background-image: var(--home-directory-background);
     background-position: center center;
 
     .card-icon {
       text-align: center;
 
       i {
-        font-size: $iconSize;
-        color: $associationColor;
+        font-size: var(--icon-size);
+        color: var(--association-color);
       }
     }
   }
 
   &.home-section-charte {
-    background-image: $homeCharterBackground;
+    background-image: var(--home-charter-background);
     background-position: center center;
 
     .section-card {
@@ -89,23 +86,23 @@
         text-align: center;
 
         i {
-          font-size: $iconSize;
-          color: $charterColor;
+          font-size: var(--icon-size);
+          color: var(--charter-color);
         }
       }
     }
   }
 
   &.home-section-cape {
-    background-image: $homeCommissionBackground;
+    background-image: var(--home-commission-background);
     background-position: center center;
 
     .card-icon {
       text-align: center;
 
       i {
-        font-size: $iconSize;
-        color: $commissionColor;
+        font-size: var(--icon-size);
+        color: var(--commission-color);
       }
     }
   }
@@ -114,7 +111,7 @@
     display: flex;
     border-radius: 1rem;
     position: relative;
-    background-color: $backgroundColor1;
+    background-color: var(--background-color-1);
     box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.2);
     padding: 3rem;
     gap: 18rem;
@@ -122,7 +119,7 @@
     overflow: hidden;
 
     .section-background {
-      background-color: $associationColorBackground;
+      background-color: var(--association-color-background);
       height: 50rem;
       width: 36rem;
       opacity: 1;
@@ -135,7 +132,7 @@
         height: 0;
         border-style: solid;
         border-width: 25rem 0 25rem 6.20rem;
-        border-color: transparent transparent transparent $associationColorBackground;
+        border-color: transparent transparent transparent var(--association-color-background);
         position: absolute;
         right: -6rem;
       }
@@ -149,10 +146,10 @@
       h2 > span:first-child {
         display: flex;
         gap: 1rem;
-        font-family: $titleFont;
+        font-family: var(--title-font);
         font-size: 3.8rem;
-        font-weight: $semibold-weight;
-        color: $associationColorText;
+        font-weight: var(--semibold-weight);
+        color: var(--association-color-text);
         text-transform: uppercase;
       }
 
@@ -169,20 +166,20 @@
           display: inline-block;
           width: 2rem;
           height: 2rem;
-          background-color: $associationColor;
-          color: $associationColorText;
-          border-radius: $radiusCircle;
+          background-color: var(--association-color);
+          color: var(--association-color-text);
+          border-radius: var(--radius-circle);
 
           &:first-child {
             width: 4.5rem;
             height: 4.5rem;
-            color: $associationColorText;
+            color: var(--association-color-text);
             text-align: center;
 
             i {
               position: relative;
-              font-size: $iconSize;
-              color: $associationColorText;
+              font-size: var(--icon-size);
+              color: var(--association-color-text);
               top: -0.8rem;
               left: 0;
             }
@@ -192,10 +189,10 @@
     }
 
     .section-info {
-      font-weight: $normal-weight;
+      font-weight: var(--normal-weight);
       line-height: 2rem;
-      color: $associationColorText;
-      border-left: .25rem solid $associationColor;
+      color: var(--association-color-text);
+      border-left: .25rem solid var(--association-color);
       padding: 0 0 0 1rem;
       margin: 1.25rem auto 1rem;
 
@@ -204,7 +201,7 @@
         font-size: 1.9rem;
 
         strong {
-          font-weight: $bold-weight;
+          font-weight: var(--bold-weight);
         }
       }
     }
@@ -214,46 +211,45 @@
       z-index: 1;
 
       p {
-        font-weight: $normal-weight;
-        color: $associationColorText;
+        font-weight: var(--normal-weight);
+        color: var(--association-color-text);
       }
 
       .section-buttons {
         text-align: center;
         margin: 1rem;
 
-
         a {
           display: inline-block;
           padding: 1rem 4rem;
-          font-weight: $normal-weight;
-          color: $associationColorText;
-          border: .0625rem solid $associationColorText;
+          font-weight: var(--normal-weight);
+          color: var(--association-color-text);
+          border: .0625rem solid var(--association-color-text);
           background-color: transparent;
           text-decoration: none;
           text-transform: uppercase;
           transition: background-color 0.03s linear, color 0.03s linear;
 
           i {
-            font-size: $iconSize;
+            font-size: var(--icon-size);
             position: relative;
             top: .07rem;
           }
 
           &:hover, &:focus {
-            background-color: $associationColorText;
-            color: $textColor3;
+            background-color: var(--association-color-text);
+            color: var(--text-color-3);
           }
 
           &:active {
-            background-color: transparentize($associationColorText, 0.1);
-            color: $textColor3;
+            background-color: rgba(21, 38, 57, 0.9);
+            color: var(--text-color-3);
           }
         }
       }
     }
 
-    @media screen and (max-width: $breakpoint-lg) {
+    @media screen and (max-width: 910px) {
       display: block;
 
       .section-background {
@@ -273,13 +269,13 @@
   &.home-section-charte {
     .section-card {
       .section-background {
-        background-color: $charterColorBackground;
+        background-color: var(--charter-color-background);
         right: 0;
         left: unset;
 
         span {
           border-width: 25rem 6.2rem 25rem 0;
-          border-color: transparent $charterColorBackground transparent transparent;
+          border-color: transparent var(--charter-color-background) transparent transparent;
           left: -6rem;
         }
       }
@@ -289,25 +285,24 @@
 
         h2 > span {
           flex-direction: row-reverse;
-          color: $charterColorText;
+          color: var(--charter-color-text);
         }
 
         .section-subtitle {
-          color: $charterColorText;
+          color: var(--charter-color-text);
         }
 
         .section-icon {
           flex-direction: row-reverse;
 
           span {
-            background-color: $charterColor;
-            color: $charterColorText;
+            background-color: var(--charter-color);
+            color: var(--charter-color-text);
 
             i {
-              background-color: $charterColor;
-              color: $charterColorText;
+              background-color: var(--charter-color);
+              color: var(--charter-color-text);
             }
-
           }
 
           span:nth-child(4) {
@@ -318,30 +313,30 @@
 
       .section-info {
         border-left: none;
-        border-right: .25rem solid $charterColor;
+        border-right: .25rem solid var(--charter-color);
         padding-left: 0;
         padding-right: 1rem;
-        color: $charterColorText;
+        color: var(--charter-color-text);
       }
 
       .section-content {
         p {
-          color: $charterColorText;
+          color: var(--charter-color-text);
         }
 
         .section-buttons {
           a {
-            color: $charterColorText;
-            border-color: $charterColorText;
+            color: var(--charter-color-text);
+            border-color: var(--charter-color-text);
 
             &:hover, &:focus {
-              background-color: $charterColorText;
-              color: $textColor3;
+              background-color: var(--charter-color-text);
+              color: var(--text-color-3);
             }
 
             &:active {
-              background-color: transparentize($charterColorText, 0.1);
-              color: $textColor3;
+              background-color: rgba(77, 58, 30, 0.9);
+              color: var(--text-color-3);
             }
           }
         }
@@ -352,30 +347,30 @@
   &.home-section-cape {
     .section-card {
       .section-background {
-        background-color: $commissionColorBackground;
+        background-color: var(--commission-color-background);
 
         span {
-          border-color: transparent transparent transparent $commissionColorBackground;
+          border-color: transparent transparent transparent var(--commission-color-background);
         }
       }
 
       .section-title {
         h1 {
-          color: $commissionColorText;
+          color: var(--commission-color-text);
         }
 
         .section-subtitle {
-          color: $commissionColorText;
+          color: var(--commission-color-text);
         }
 
         .section-icon {
           span {
-            background-color: $commissionColor;
-            color: $commissionColorText;
+            background-color: var(--commission-color);
+            color: var(--commission-color-text);
 
             i {
-              background-color: $commissionColor;
-              color: $commissionColorText;
+              background-color: var(--commission-color);
+              color: var(--commission-color-text);
               left: -0.150rem;
             }
           }
@@ -383,28 +378,28 @@
       }
 
       .section-info {
-        border-color: $commissionColor;
-        color: $commissionColorText;
+        border-color: var(--commission-color);
+        color: var(--commission-color-text);
       }
 
       .section-content {
         p {
-          color: $commissionColorText;
+          color: var(--commission-color-text);
         }
 
         .section-buttons {
           a {
-            color: $commissionColorText;
-            border-color: $commissionColorText;
+            color: var(--commission-color-text);
+            border-color: var(--commission-color-text);
 
             &:hover, &:focus {
-              background-color: $commissionColorText;
-              color: $textColor3;
+              background-color: var(--commission-color-text);
+              color: var(--text-color-3);
             }
 
             &:active {
-              background-color: transparentize($commissionColorText, 0.1);
-              color: $textColor3;
+              background-color: rgba(77, 39, 27, 0.9);
+              color: var(--text-color-3);
             }
           }
         }

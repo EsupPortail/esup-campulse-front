@@ -25,7 +25,3 @@ defineProps<{
     ></i></span>
   </div>
 </template>
-
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-</style>

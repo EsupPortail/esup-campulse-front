@@ -422,22 +422,17 @@ async function onChangeLogo(action: string) {
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/associations';
-@import '@/assets/styles/forms';
-@import '@/assets/styles/dashboard';
-@import "@/assets/variables";
-
+<style scoped>
 .address-fields > div {
   display: flex;
   gap: 1rem;
-  width: $fullSize;
+  width: var(--full-size);
 
   & > * {
-    width: $fullSize;
+    width: var(--full-size);
   }
 
-  @media (max-width: $breakpoint-md) {
+  @media (max-width: 430px) {
     flex-direction: column;
   }
 }

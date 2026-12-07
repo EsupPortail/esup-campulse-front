@@ -440,8 +440,3 @@ async function onUploadDocuments(nextStep: number) {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms.scss';
-@import '@/assets/_variables.scss';
-@import '@/assets/styles/dashboard.scss';
-</style>

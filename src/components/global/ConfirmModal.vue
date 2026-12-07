@@ -57,7 +57,7 @@ function confirmAction(confirm: boolean) {
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .btn-group {
   display: flex;
   gap: 1rem;

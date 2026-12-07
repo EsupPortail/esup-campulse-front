@@ -137,13 +137,8 @@ const initContent = () => {
     </div>
   </section>
 </template>
-<style lang="scss" scoped>
-@import '@/assets/styles/home';
-@import '@/assets/styles/contact';
-@import '@/assets/styles/dashboard';
-
+<style scoped>
 .home-section {
-
   &.home-section-cape,
   &.home-section-annuaire,
   &.home-section-charte {
@@ -155,7 +150,7 @@ const initContent = () => {
   flex: 1;
 }
 
-@media screen and (max-width: $breakpoint-lg) {
+@media screen and (max-width: 910px) {
   .flex-row-center {
     flex-direction: column;
   }

@@ -280,12 +280,8 @@ async function clearSearch() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/associations';
-@import '@/assets/styles/forms';
-@import "@/assets/variables";
-
+<style scoped>
 .flex-row-center > * {
-  width: $fullSize;
+  width: var(--full-size);
 }
 </style>

@@ -5,7 +5,6 @@ import {onMounted, ref} from 'vue'
 import {useRoute} from 'vue-router'
 
 defineProps<{
-  showDraft: boolean,
   projectStatus: ProjectStatus | undefined
 }>()
 
@@ -24,7 +23,7 @@ onMounted(initSpanClasses)
 
 <template>
   <span
-    v-if="(projectStatus === 'PROJECT_DRAFT') && showDraft"
+    v-if="(projectStatus === 'PROJECT_DRAFT')"
     :class="spanClasses"
   >
     {{ t('project.status.draft') }}
@@ -115,8 +114,3 @@ onMounted(initSpanClasses)
   </span>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/_variables.scss';
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-</style>

@@ -13,8 +13,3 @@ const {t} = useI18n()
     <p>{{ t('project.document.verify') }}</p>
   </div>
 </template>
-
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/dashboard';
-</style>

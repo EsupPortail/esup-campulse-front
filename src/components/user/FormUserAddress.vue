@@ -72,10 +72,8 @@ onMounted(initUserInfos)
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables";
-
+<style scoped>
 .full-width > * {
-  width: $fullSize;
+  width: var(--full-size);
 }
 </style>

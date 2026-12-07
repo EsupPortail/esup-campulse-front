@@ -105,7 +105,3 @@ async function reset() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import "@/assets/styles/dashboard";
-</style>

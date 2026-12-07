@@ -126,9 +126,7 @@ async function resetConfirm() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-
+<style scoped>
 .q-form {
   margin: 3rem 0;
 }

@@ -250,16 +250,12 @@ function updateAmountEarned(projectCommissionFund: EditProjectCommissionFund) {
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard.scss';
-@import '@/assets/styles/forms.scss';
-@import '@/assets/_variables.scss';
-
+<style scoped>
 .q-card {
   padding: 1rem;
 }
 
 .flex-row > * {
-  width: $fullSize;
+  width: var(--full-size);
 }
 </style>

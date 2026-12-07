@@ -148,11 +148,9 @@ onMounted(async () => {
   </QExpansionItem>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 ::v-deep(.text-commission-color) {
-  color: $commissionColor;
+  color: var(--commission-color);
 }
 
 .grid-container {

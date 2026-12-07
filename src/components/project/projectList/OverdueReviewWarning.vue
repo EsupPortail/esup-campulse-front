@@ -8,7 +8,7 @@
 </template>
 
 
-<style lang="scss" scoped>
+<style scoped>
 span {
   padding: 0 0.25rem;
 

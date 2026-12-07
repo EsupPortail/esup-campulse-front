@@ -86,13 +86,9 @@ async function onGetProjectPdf() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard.scss';
-@import '@/assets/styles/forms.scss';
-@import '@/assets/_variables.scss';
-
+<style scoped>
 i {
-  color: $commissionColor;
+  color: var(--commission-color);
   font-size: 5rem;
 }
 

@@ -118,6 +118,3 @@ onMounted(async () => {
   </QFooter>
 </template>
 
-<style lang="scss">
-@import '@/assets/styles/footer.scss';
-</style>

@@ -10,10 +10,11 @@ const projectInfos = defineModel<ProjectInfos>('projectInfos', {required: true})
 const applicant = defineModel<'association' | 'user' | null>('applicant', {required: true})
 const associationId = defineModel<number | null>('associationId', {required: true})
 
-const props = defineProps<{
+defineProps<{
   associationOptions: SelectLabel[],
   associationUserLabels: SelectLabel[],
-  canChooseApplicant: boolean
+  canChooseApplicant: boolean,
+  canSubmitForAssociation: boolean
 }>()
 
 const emit = defineEmits<{
@@ -84,10 +85,20 @@ const emit = defineEmits<{
           lazy-rules
           map-options
         />
+        <div
+          v-if="!canSubmitForAssociation"
+          class="info-panel info-panel-warning association-presidency-info"
+        >
+          <i
+            aria-hidden="true"
+            class="bi bi-exclamation"
+          ></i>
+          <p>{{ t('project.must-have-president-status') }}</p>
+        </div>
         <QSelect
           v-if="associationId !== null"
           v-model="projectInfos.associationUser"
-          :disable="!canChooseApplicant"
+          :disable="!canSubmitForAssociation"
           :label="t('project.association-user') + ' *'"
           :options="associationUserLabels"
           :rules="[val => val !== null || t('forms.required-project-association-user')]"
@@ -103,7 +114,7 @@ const emit = defineEmits<{
 
       <QInput
         v-model="projectInfos.name"
-        :disable="!props.canChooseApplicant"
+        :disable="!canSubmitForAssociation"
         :label="t('project.name') + ' *'"
         :rules="[val => val && val.length > 0 || t('forms.required-project-name'),
                  val => val && val.length < 100 || t('forms.project-name-under-100')]"
@@ -120,8 +131,9 @@ const emit = defineEmits<{
         :disable="!projectInfos.name
           || (applicant === 'association'
             && (associationId === null
-              || !props.associationOptions.length
-              || projectInfos.associationUser === null))"
+              || !associationOptions.length
+              || projectInfos.associationUser === null
+              || !canSubmitForAssociation))"
         :label="t('continue')"
         class="btn-lg"
         color="commission"
@@ -132,6 +144,8 @@ const emit = defineEmits<{
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
+<style scoped>
+.association-presidency-info {
+  margin: -1rem 0 1rem 0;
+}
 </style>

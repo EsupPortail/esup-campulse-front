@@ -31,6 +31,10 @@ function normalizeTime(time: string): string {
   return time.slice(0, 5)
 }
 
+function isFilledValue(value: string | number | null | undefined): boolean {
+  return value !== '' && value !== null && value !== undefined
+}
+
 export default function useUtil() {
   const kebabize = (str: string) => str.replace(/[A-Z]+(?![a-z])|[A-Z]/g, ($, ofs) => (ofs ? '-' : '') + $.toLowerCase())
 
@@ -90,19 +94,6 @@ export default function useUtil() {
     return stringToFilterize.replace(/ /g, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   }
 
-  function openDocument(response: AxiosResponse<ArrayBuffer>) {
-    const data = response.data
-    const type = response.headers['content-type']
-    const disposition = response.headers['content-disposition']
-    const blob = new Blob([data])
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = fileName(disposition, type)
-    link.click()
-    URL.revokeObjectURL(url)
-  }
-
   const fileName = (disposition: string | undefined, type: string | undefined): string => {
     const detectedExtension = type ? type.split('/')[1]?.split(';')[0] : 'bin'
     const defaultName = `document.${detectedExtension}`
@@ -113,9 +104,23 @@ export default function useUtil() {
     return defaultName
   }
 
+  function openDocument(response: AxiosResponse<ArrayBuffer>) {
+    const data = response.data
+    const type = response.headers['content-type'] as string
+    const disposition = response.headers['content-disposition'] as string
+    const blob = new Blob([data])
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = fileName(disposition, type)
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   return {
     formatDate,
     normalizeTime,
+    isFilledValue,
     arraysAreEqual,
     urlRegex,
     initBreadcrumbs,

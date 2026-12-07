@@ -143,9 +143,3 @@ async function onOptionClick(option: Option) {
   />
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/_variables.scss';
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-@import '@/assets/styles/documents.scss';
-</style>

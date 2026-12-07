@@ -126,11 +126,7 @@ onMounted(async () => await onGetDocuments())
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .document-group {
   gap: 0.5rem;
 
@@ -141,7 +137,7 @@ onMounted(async () => await onGetDocuments())
 
 ul > li {
   text-decoration: underline;
-  font-weight: $semibold-weight;
+  font-weight: var(--semibold-weight);
   cursor: pointer;
   color: inherit;
 }

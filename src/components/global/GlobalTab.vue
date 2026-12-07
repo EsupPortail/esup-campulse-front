@@ -69,7 +69,7 @@ onMounted(() => {
   </QTabPanels>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .q-tab-panels {
   background-color: transparent;
 }

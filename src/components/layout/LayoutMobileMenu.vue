@@ -25,27 +25,25 @@ const {openMenu} = useUtil()
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .mobile-menu {
   display: none;
 }
 
-@media screen and (max-width: $breakpoint-lg) {
+@media screen and (max-width: 910px) {
   .mobile-menu {
     display: block;
   }
 
   .mobile-nav-bar {
     background-color: #fff;
-    width: $fullSize;
+    width: var(--full-size);
     position: fixed;
     padding: 0.5rem;
     bottom: 0;
     height: 5rem;
     z-index: 9999999;
-    color: $textColor1;
+    color: var(--text-color-1);
   }
 
   .box-shadow {
@@ -57,9 +55,9 @@ const {openMenu} = useUtil()
 
   .mobile-menu > div + div {
     position: fixed;
-    background-color: $backgroundColor2;
-    width: $fullSize;
-    color: $textColor1;
+    background-color: var(--background-color-2);
+    width: var(--full-size);
+    color: var(--text-color-1);
     padding: 1rem;
     transition: all 0.2s ease-out;
     bottom: 5rem;

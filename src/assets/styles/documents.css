@@ -1,6 +1,3 @@
-@import '@/assets/_variables.scss';
-
-
 .document-input-header > p > i {
   margin-right: 1rem;
 }
@@ -22,7 +19,7 @@
 
     i {
       display: none;
-      color: $dashboardColor;
+      color: var(--dashboard-color);
     }
 
     em {
@@ -32,11 +29,10 @@
 
   .active-link {
     a {
-      color: $dashboardColor;
+      color: var(--dashboard-color);
 
       &:hover, &:focus {
         text-decoration: underline;
-
       }
     }
   }

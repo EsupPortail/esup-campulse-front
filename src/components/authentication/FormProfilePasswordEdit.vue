@@ -150,8 +150,3 @@ const clearValues = () => {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/variables";
-@import "@/assets/styles/forms";
-@import "@/assets/styles/dashboard";
-</style>

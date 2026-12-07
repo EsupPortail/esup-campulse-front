@@ -1,25 +1,23 @@
-@import '@/assets/_variables.scss';
-
-// A generic form wrapper.
-// Most forms on the site must be contained in both a "form" and "form-container" element.
-::v-deep(.q-card__section) {
+/* A generic form wrapper.
+   Most forms on the site must be contained in both a "form" and "form-container" element. */
+.q-card__section {
   padding: 1rem;
 }
 
-::v-deep(.q-tab-panel) {
+.q-tab-panel {
   padding: 0;
 }
 
-// A document form element allowing to upload, remove and review a list of documents.
+/* A document form element allowing to upload, remove and review a list of documents. */
 .document-input-group {
   .document-input {
     margin-bottom: 1.25rem;
 
     .document-input-header {
-      background-color: $backgroundColor1;
-      box-shadow: $fieldsBoxShadow;
+      background-color: var(--background-color-1);
+      box-shadow: var(--fields-box-shadow);
       height: 5rem;
-      border-left: 0.3rem solid $associationColor;
+      border-left: 0.3rem solid var(--association-color);
       position: relative;
       white-space: nowrap;
       padding: 0 1rem;
@@ -27,10 +25,10 @@
 
       & h4 {
         display: inline-block;
-        max-width: $fullSize;
-        font-size: $fontSize;
-        font-weight: $medium-weight;
-        color: $textColor1;
+        max-width: var(--full-size);
+        font-size: var(--font-size);
+        font-weight: var(--medium-weight);
+        color: var(--text-color-1);
         text-transform: uppercase;
         white-space: nowrap;
         overflow: hidden;
@@ -76,7 +74,7 @@
         top: 0;
         right: 0;
         font-size: 2.5rem;
-        color: $textColor1;
+        color: var(--text-color-1);
         width: 5rem;
         height: 5rem;
         background-color: transparent;
@@ -85,11 +83,11 @@
         cursor: pointer;
 
         &:hover, &:focus {
-          background-color: $associationColor;
+          background-color: var(--association-color);
         }
 
         &:active {
-          background-color: mix(white, $associationColor, 10%);
+          background-color: #4d7fc5;
         }
 
         &:disabled {
@@ -116,7 +114,7 @@
 
         &:hover, &:focus {
           background-color: rgba(255, 255, 255, 0.65);
-          box-shadow: $fieldsBoxShadow;
+          box-shadow: var(--fields-box-shadow);
 
           button {
             display: inline-block;
@@ -128,29 +126,29 @@
         }
 
         p {
-          width: $fullSize;
+          width: var(--full-size);
           white-space: nowrap;
           text-overflow: ellipsis;
-          line-height: $fontSize;
+          line-height: var(--font-size);
 
           &:focus-within {
-            outline: 2px solid $outlineColor2;
+            outline: 2px solid var(--outline-color-2);
             outline-offset: 2px;
           }
 
           & > i {
-            color: $textColor1;
+            color: var(--text-color-1);
             margin-right: .3125rem;
           }
 
           a {
-            font-weight: $medium-weight;
-            color: $textColor1;
+            font-weight: var(--medium-weight);
+            color: var(--text-color-1);
             text-decoration: none;
             cursor: pointer;
 
             i {
-              color: $textColor1;
+              color: var(--text-color-1);
               margin-left: .3125rem;
               display: none;
             }
@@ -182,11 +180,11 @@
           right: 0;
 
           &:hover, &:focus {
-            background-color: $associationColor;
+            background-color: var(--association-color);
           }
 
           &:active {
-            background-color: mix(white, $associationColor, 10%);
+            background-color: #4d7fc5;
           }
         }
       }
@@ -194,33 +192,33 @@
   }
 
   button:focus-visible {
-    outline: 2px solid $outlineColor2;
+    outline: 2px solid var(--outline-color-2);
   }
 }
 
 .variant-space-2 {
   .document-input-group .document-input {
     .document-input-header {
-      border-color: $charterColor;
+      border-color: var(--charter-color);
 
       & > button {
         &:hover, &:focus {
-          background-color: $charterColor;
+          background-color: var(--charter-color);
         }
 
         &:active {
-          background-color: mix(white, $charterColor, 10%);
+          background-color: #ffcc5c;
         }
       }
     }
 
     .document-input-list .document-item button {
       &:hover, &:focus {
-        background-color: $charterColor;
+        background-color: var(--charter-color);
       }
 
       &:active {
-        background-color: mix(white, $charterColor, 10%);
+        background-color: #ffcc5c;
       }
     }
   }
@@ -229,26 +227,26 @@
 .variant-space-3 {
   .document-input-group .document-input {
     .document-input-header {
-      border-color: $commissionColor;
+      border-color: var(--commission-color);
 
       & > button {
         &:hover, &:focus {
-          background-color: $commissionColor;
+          background-color: var(--commission-color);
         }
 
         &:active {
-          background-color: mix(white, $commissionColor, 10%);
+          background-color: #e24a1c;
         }
       }
     }
 
     .document-input-list .document-item button {
       &:hover, &:focus {
-        background-color: $commissionColor;
+        background-color: var(--commission-color);
       }
 
       &:active {
-        background-color: mix(white, $commissionColor, 10%);
+        background-color: #e24a1c;
       }
     }
   }
@@ -257,71 +255,71 @@
 .variant-space-4 {
   .document-input-group .document-input {
     .document-input-header {
-      border-color: $dashboardColor;
+      border-color: var(--dashboard-color);
 
       & > button {
         &:hover, &:focus {
-          background-color: $dashboardColor;
+          background-color: var(--dashboard-color);
         }
 
         &:active {
-          background-color: mix(white, $dashboardColor, 10%);
+          background-color: #3b8683;
         }
       }
     }
 
     .document-input-list .document-item button {
       &:hover, &:focus {
-        background-color: $dashboardColor;
+        background-color: var(--dashboard-color);
       }
 
       &:active {
-        background-color: mix(white, $dashboardColor, 10%);
+        background-color: #3b8683;
       }
     }
   }
 }
 
-// State badges that can be used in forms.
-// Icons aren't defined here, only colors.
+/* State badges that can be used in forms.
+   Icons aren't defined here, only colors. */
 .form-state {
   display: inline-block;
   white-space: nowrap;
   vertical-align: middle;
-  color: $textColor1;
-  font-weight: $medium-weight;
+  color: var(--text-color-1);
+  font-weight: var(--medium-weight);
 
   .form-state-icon {
     display: inline-block;
     width: 2rem;
     height: 2rem;
-    border-radius: $radiusCircle;
-    box-shadow: $fieldsBoxShadow;
+    border-radius: var(--radius-circle);
+    box-shadow: var(--fields-box-shadow);
     line-height: 2rem;
     text-align: center;
     margin-left: .4375rem;
 
     i {
       display: inline-block;
-      color: $textColor3;
+      color: var(--text-color-3);
       position: relative;
     }
   }
 
   .form-state-green {
-    background-color: $stateColorGreen;
+    background-color: var(--state-color-green);
   }
 
   .form-state-orange {
-    background-color: $stateColorOrange;
+    background-color: var(--state-color-orange);
   }
 
   .form-state-red {
-    background-color: $stateColorRed;
+    background-color: var(--state-color-red);
   }
 
   .form-state-grey {
-    background-color: $stateColorGrey;
+    background-color: var(--state-color-grey);
   }
 }
 
@@ -335,7 +333,7 @@
   }
 }
 
-// Select elements used to choose an action to perform on selected table rows.
+/* Select elements used to choose an action to perform on selected table rows. */
 .table-actions-select {
   display: flex;
   flex-direction: row;
@@ -346,7 +344,7 @@
 
   .q-select {
     max-width: 130rem;
-    width: $fullSize;
+    width: var(--full-size);
   }
 
   .q-btn {
@@ -354,7 +352,7 @@
   }
 }
 
-// Quasar dialog window
+/* Quasar dialog window */
 .q-dialog {
   .q-card {
     border-radius: 0;
@@ -362,8 +360,8 @@
 
   .dialog-message {
     font-size: 1rem;
-    font-weight: $medium-weight;
-    color: $textColor1;
+    font-weight: var(--medium-weight);
+    color: var(--text-color-1);
     padding: 1.5625rem;
 
     ul {
@@ -385,54 +383,54 @@
   }
 }
 
-// Info panels (error, warning...)
+/* Info panels (error, warning...) */
 .info-panel {
   padding: 1.5rem;
-  border: 1px solid $textColor2;
-  background-color: transparentize($textColor2, 0.9);
+  border: 1px solid var(--text-color-2);
+  background-color: rgba(103, 114, 125, 0.1);
   position: relative;
   margin: 1.2rem 0;
 
   p {
-    color: $textColor1;
+    color: var(--text-color-1);
   }
 
   &.info-panel-error {
-    border-color: $errorPanelColor;
-    background-color: transparentize($errorPanelColor, 0.9);
+    border-color: var(--error-panel-color);
+    background-color: rgba(219, 70, 61, 0.1);
 
     p {
-      color: $errorTextColor;
+      color: var(--error-text-color);
     }
 
     i {
-      background-color: $errorPanelColor;
+      background-color: var(--error-panel-color);
     }
   }
 
   &.info-panel-warning {
-    border-color: $warningPanelColor;
-    background-color: transparentize($warningPanelColor, 0.9);
+    border-color: var(--warning-panel-color);
+    background-color: rgba(231, 144, 42, 0.1);
 
     p, li {
-      color: $warningTextColor;
+      color: var(--warning-text-color);
     }
 
     i {
-      background-color: $warningPanelColor;
+      background-color: var(--warning-panel-color);
     }
   }
 
   &.info-panel-dashboard {
-    border-color: $dashboardColor;
-    background-color: transparentize($dashboardColor, 0.9);
+    border-color: var(--dashboard-color);
+    background-color: rgba(37, 120, 117, 0.1);
 
     p {
-      color: $dashboardColorText;
+      color: var(--dashboard-color-text);
     }
 
     i {
-      background-color: $dashboardColor;
+      background-color: var(--dashboard-color);
     }
   }
 
@@ -441,12 +439,12 @@
     position: absolute;
     top: -0.8rem;
     left: -0.8rem;
-    background-color: $textColor2;
-    color: $textColor3;
+    background-color: var(--text-color-2);
+    color: var(--text-color-3);
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    outline: 2px solid $backgroundColor1;
+    outline: 2px solid var(--background-color-1);
     text-align: center;
     font-size: 2rem;
     line-height: 1.4rem;
@@ -454,13 +452,15 @@
 }
 
 .info-panel i {
-  outline-color: $backgroundColor2;
+  outline-color: var(--background-color-2);
 }
 
-// Form section title
-.section-title {
-  color: $textColor1;
-  font-size: $headTitleMobileSize;
+/* Form section title. Scoped to .form-container so it does not apply to the
+   home cards, which share the .section-title class but never imported
+   forms.scss in the original design. */
+.form-container .section-title {
+  color: var(--text-color-1);
+  font-size: var(--head-title-mobile-size);
   text-transform: uppercase;
   margin-bottom: 1.4rem;
 
@@ -469,9 +469,9 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 1.125rem;
-    background-color: $associationColor;
-    color: $textColor3;
-    box-shadow: $fieldsBoxShadow;
+    background-color: var(--association-color);
+    color: var(--text-color-3);
+    box-shadow: var(--fields-box-shadow);
     text-align: center;
     font-size: 1.15rem;
     line-height: 2.2rem;
@@ -481,34 +481,34 @@
     top: -3px;
   }
 
-  @media screen and (max-width: $breakpoint-lg) {
+  @media screen and (max-width: 910px) {
     margin-bottom: 0.8rem;
   }
 }
 
-.variant-space-2 .section-title i {
-  background-color: $charterColor;
-  color: $charterColorText;
+.variant-space-2 .form-container .section-title i {
+  background-color: var(--charter-color);
+  color: var(--charter-color-text);
 }
 
-.variant-space-3 .section-title i {
-  background-color: $commissionColor;
+.variant-space-3 .form-container .section-title i {
+  background-color: var(--commission-color);
 }
 
-.variant-space-4 .section-title i {
-  background-color: $dashboardColor;
+.variant-space-4 .form-container .section-title i {
+  background-color: var(--dashboard-color);
 }
 
-// Display rows
+/* Display rows */
 .display-row, .comment-row {
   display: flex;
   flex-direction: column;
-  background-color: $backgroundColor1;
-  box-shadow: $fieldsBoxShadow;
-  border-left: 4px solid $associationColor;
+  background-color: var(--background-color-1);
+  box-shadow: var(--fields-box-shadow);
+  border-left: 4px solid var(--association-color);
   padding: 1rem;
-  color: $textColor1;
-  font-weight: $medium-weight;
+  color: var(--text-color-1);
+  font-weight: var(--medium-weight);
 
   p {
     margin: 0;
@@ -517,7 +517,7 @@
   .row-title {
     margin: 0;
     text-transform: uppercase;
-    font-weight: $medium-weight;
+    font-weight: var(--medium-weight);
     line-height: normal;
   }
 
@@ -536,12 +536,12 @@
   padding-bottom: 1.2rem;
 
   .comment-head {
-    color: $textColor2;
-    font-weight: $medium-weight;
+    color: var(--text-color-2);
+    font-weight: var(--medium-weight);
 
     .value {
-      color: $textColor1;
-      font-weight: $semibold-weight;
+      color: var(--text-color-1);
+      font-weight: var(--semibold-weight);
     }
 
     i {
@@ -552,19 +552,19 @@
 
 .variant-space-2 {
   .display-row, .comment-row {
-    border-color: $charterColor;
+    border-color: var(--charter-color);
   }
 }
 
 .variant-space-3 {
   .display-row, .comment-row {
-    border-color: $commissionColor;
+    border-color: var(--commission-color);
   }
 }
 
 .variant-space-4 {
   .display-row, .comment-row {
-    border-color: $dashboardColor;
+    border-color: var(--dashboard-color);
   }
 }
 
@@ -572,4 +572,3 @@ fieldset {
   border: none;
   padding: 0;
 }
-

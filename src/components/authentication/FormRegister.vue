@@ -278,8 +278,3 @@ async function onRegister() {
   </QForm>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/dashboard';
-@import '@/assets/variables';
-</style>

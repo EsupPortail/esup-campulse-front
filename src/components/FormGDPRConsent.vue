@@ -23,11 +23,9 @@ defineProps({
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/variables';
-
+<style scoped>
 .legal-links a {
-  color: $dashboardColor;
+  color: var(--dashboard-color);
   margin-left: 4rem;
 }
 </style>

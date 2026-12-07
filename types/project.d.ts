@@ -40,6 +40,7 @@ export interface ProjectBase {
   projectStatus: ProjectStatus;
   budgetFile: string;
   reviewOverdueDays: number;
+  bearerOverdueReviewCount: number;
 }
 
 export interface ProjectListItem extends ProjectBase {
@@ -116,6 +117,14 @@ export type ProjectCommissionFund =
     fund: Fund;
   };
   isFirstEdition: boolean;
+}
+
+export interface CommissionFundRow {
+  id: number;
+  label: string;
+  amountAsked: number;
+  amountEarned?: number;
+  status?: 'validated' | 'rejected' | 'pending';
 }
 
 export interface ProjectReviewBase {

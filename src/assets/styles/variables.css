@@ -1,0 +1,142 @@
+@import './custom.css';
+
+:root {
+  --fields-box-shadow: .125rem .125rem .5rem rgba(0, 0, 0, 0.1);
+
+  /* ---------------- Images ---------------- */
+  --header-background: url('../img/background-header.jpg');
+  --home-directory-background: url('../img/background-directory.jpg');
+  --home-charter-background: url('../img/background-charter.jpg');
+  --home-commission-background: url('../img/background-cape.jpg');
+
+  /* ---------------- Sizes ---------------- */
+  --full-size: 100%;
+  --half-size: 50%;
+
+  /* Logos */
+  --icon-size: 2.6rem;
+  --logo-size: 3rem;
+
+  /* Home Banner q: quasar */
+  --q-banner-info-icon-size: 1.25rem;
+  --q-banner-dots-mobile-size: 1.063rem;
+
+  /* ---------------- Weights ---------------- */
+  --hairline-weight: 100;
+  --thin-weight: 200;
+  --light-weight: 300;
+  --normal-weight: 400;
+  --medium-weight: 500;
+  --semibold-weight: 600;
+  --bold-weight: 700;
+  --xbold-weight: 800;
+  --black-weight: 900;
+
+  /* ---------------- Radius ---------------- */
+  --radius-circle: 50%;
+
+  /* ---------------- Colors ---------------- */
+  --state-color-password-0: #000000;
+  --state-color-password-1: #7a2520;
+  --state-color-password-2: #c74501;
+  --state-color-password-3: #088241;
+  --state-color-password-4: #285496;
+
+  --state-color-green: #088241;
+  --state-color-orange: #c74501;
+  --state-color-red: #e82026;
+  --state-color-grey: #797676;
+
+  --error-panel-color: #db463d;
+  --error-text-color: #7a2520;
+  --warning-panel-color: #e7902a;
+  --warning-text-color: #7a4120;
+
+  --outline-color-1: rgba(255, 255, 255, 0.8);
+  --outline-color-2: rgba(0, 0, 0, 0.8);
+  --form-separator-color: #d4d4d4;
+
+  --custom-red: #e91b0c;
+  --custom-green: #178731;
+}
+
+/* ---------------- Colors for Quasar ---------------- */
+/* Useful for example for buttons, whom style is tricky to configure */
+/* Simply use it as QBtn attribute 'color' */
+.text-base {
+  color: var(--text-color-1);
+}
+
+.bg-base {
+  background: var(--text-color-2);
+}
+
+.bg-custom-red {
+  background: var(--custom-red);
+}
+
+.text-custom-red {
+  color: var(--custom-red);
+}
+
+.bg-custom-green {
+  background: var(--custom-green);
+}
+
+.text-custom-green {
+  color: var(--custom-green);
+}
+
+.bg-dashboard {
+  background: var(--dashboard-color);
+}
+
+.text-dashboard {
+  color: var(--dashboard-color);
+}
+
+.bg-association {
+  background: var(--association-color);
+}
+
+.text-association {
+  color: var(--association-color);
+}
+
+.bg-commission {
+  background: var(--commission-color);
+}
+
+.text-commission {
+  color: var(--commission-color);
+}
+
+.text-commission-bold {
+  color: var(--commission-color);
+  font-weight: var(--xbold-weight);
+}
+
+.bg-commission-light {
+  background: var(--commission-color-background);
+}
+
+.bg-charter {
+  background: var(--charter-color);
+}
+
+.text-charter {
+  color: var(--charter-color-text);
+}
+
+.text-charter-bold {
+  color: var(--charter-color-text);
+  font-weight: var(--xbold-weight);
+}
+
+.bg-charter-light {
+  background: var(--charter-color-background);
+}
+
+.text-table {
+  font-size: 1.6rem;
+}

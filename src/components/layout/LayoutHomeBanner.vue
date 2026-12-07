@@ -33,10 +33,7 @@ const sanitizedDescription = computed(() => {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/home.scss";
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .flex-row {
   align-items: start;
   gap: 2rem;

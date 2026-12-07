@@ -159,8 +159,10 @@ async function onUpdateProjectCommentVisibility(projectId: number, commentId: nu
       <QBtn
         v-if="hasPerm('add_projectcomment')"
         :label="t('project.new-comment')"
+        class="btn-lg"
         color="commission"
         icon="bi-plus-circle"
+        outline
         @click="open = true"
       />
     </div>
@@ -178,16 +180,12 @@ async function onUpdateProjectCommentVisibility(projectId: number, commentId: nu
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/styles/forms";
-@import "@/assets/styles/dashboard";
-@import "@/assets/variables";
-
+<style scoped>
 .comment-row > div {
   align-items: flex-start;
 }
 
 .disabled-comment-row {
-  border-color: $textColor2 !important;
+  border-color: var(--text-color-2) !important;
 }
 </style>

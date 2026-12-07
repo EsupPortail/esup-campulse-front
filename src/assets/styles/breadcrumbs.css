@@ -1,5 +1,3 @@
-@import '@/assets/variables';
-
 #layout-breadcrumbs {
   ul {
     padding: 1rem;
@@ -33,61 +31,57 @@
   }
 
   &.variant-space-1 {
-    background-color: $associationColor;
+    background-color: var(--association-color);
 
     li {
-
       a {
-        color: $textColor3;
+        color: var(--text-color-3);
       }
 
       &::after {
-        color: $textColor3;
+        color: var(--text-color-3);
       }
     }
   }
 
   &.variant-space-2 {
-    background-color: $charterColor;
+    background-color: var(--charter-color);
 
     li {
-
       a {
-        color: $charterColorText;
+        color: var(--charter-color-text);
       }
 
       &::after {
-        color: $charterColorText;
+        color: var(--charter-color-text);
       }
     }
   }
 
   &.variant-space-3 {
-    background-color: $commissionColor;
+    background-color: var(--commission-color);
 
     li {
-
       a {
-        color: $textColor3;
+        color: var(--text-color-3);
       }
 
       &::after {
-        color: $textColor3;
+        color: var(--text-color-3);
       }
     }
   }
 
   &.variant-space-4 {
-    background-color: $dashboardColor;
+    background-color: var(--dashboard-color);
 
     li {
-
       a {
-        color: $textColor3;
+        color: var(--text-color-3);
       }
 
       &::after {
-        color: $textColor3;
+        color: var(--text-color-3);
       }
     }
   }

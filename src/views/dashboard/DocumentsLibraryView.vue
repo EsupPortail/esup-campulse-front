@@ -146,8 +146,3 @@ async function onGetLibraryDocuments() {
   </div>
 </template>
 
-<style lang="scss">
-@import '@/assets/styles/forms';
-@import '@/assets/styles/dashboard';
-@import '@/assets/_variables';
-</style>

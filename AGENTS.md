@@ -75,6 +75,12 @@ pour supporter cette personnalisation.
   extrais la logique en composable.
 - **HTML sémantique** : éviter les `div` et `span` **si possible**
   et privilégier l'usage d'éléments porteurs de sens (`section`, `p`...).
+- Pas besoin d'utiliser `props.` dans les attributs HTML en Vue pour faire
+  appel aux données passées en `props`.
+- Si tu dois créer un helper (`computed`, `getter`...), utilise une **logique
+  de présence** plutôt que d'absence. Par exemple, privilégie `isValidatedByAdmin`
+  plutôt que `isNotValidatedByAdmin` pour le nommage du helper et son fonctionnement.
+- N'ajoute **pas de comentaires** sauf si je te le demande explicitement.
 
 ### Nommage
 
@@ -114,6 +120,8 @@ pour supporter cette personnalisation.
   bug », ne restructure pas le fichier entier.
 - Ne modifie pas les règles métier pour faire fonctionner le code.
   Si une règle métier pose problème, avertis-moi.
+- Réponds-moi **impérativement** en français, que ce soit lors de
+  tes réfléxions que pour tes réponses finales.
 
 ## Commandes utiles
 

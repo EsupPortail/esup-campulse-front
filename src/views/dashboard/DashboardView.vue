@@ -195,7 +195,7 @@ onMounted(async () => {
   >
     <h2>
       <QIcon name="bi-pen"/>
-      {{ t('charter.charter', 2) }}
+      {{ t('charter', 2) }}
     </h2>
     <div class="dashboard-section-container">
       <div class="container">
@@ -400,7 +400,6 @@ onMounted(async () => {
                   </h4>
                   <ProjectStatusIndicator
                     :project-status="project.projectStatus"
-                    :show-draft="true"
                   />
                 </div>
               </div>
@@ -415,10 +414,6 @@ onMounted(async () => {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms.scss';
-@import '@/assets/styles/dashboard.scss';
-</style>
 
 
 

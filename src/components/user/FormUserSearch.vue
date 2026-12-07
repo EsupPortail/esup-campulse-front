@@ -200,7 +200,3 @@ async function clearSearch() {
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/forms';
-@import '@/assets/styles/associations';
-</style>

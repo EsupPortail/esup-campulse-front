@@ -16,7 +16,7 @@ export const useCommissionStore = defineStore('commissionStore', {
         value: commission.id,
         label: commission.name + ' ('
           + commission.commissionDate.split('-').reverse().join('/') + ')'
-      }))
+      })) ?? []
     },
     managedCommissions: (state: CommissionStore): PaginatedList<ManagedCommission> | undefined =>
       state.commissions as PaginatedList<ManagedCommission> | undefined,

@@ -17,6 +17,6 @@ const routesNames = ['Home', 'Login', 'CASLogin', '404', 'Maintenance', 'DesignS
   />
 </template>
 
-<style lang="scss">
-@import '@/assets/main-design.scss';
+<style>
+@import '@/assets/styles/main-design.css';
 </style>

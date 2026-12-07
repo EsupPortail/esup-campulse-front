@@ -206,9 +206,3 @@ async function onUpdateUserAssociations() {
   </QTabPanels>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/associations';
-@import '@/assets/styles/forms';
-@import '@/assets/_variables';
-@import '@/assets/styles/dashboard';
-</style>

@@ -1,8 +1,6 @@
-@import '@/assets/variables';
-
 .dashboard-section {
   h2 {
-    width: $fullSize;
+    width: var(--full-size);
     max-width: 120rem;
     text-transform: uppercase;
     margin: 0 auto;
@@ -12,14 +10,14 @@
 
   .dashboard-section-container {
     position: relative;
-    background-color: $backgroundColor2;
+    background-color: var(--background-color-2);
     padding: 2rem;
     align-items: center;
 
     &::before, &::after {
       content: '';
       display: block;
-      width: $fullSize;
+      width: var(--full-size);
       height: .75rem;
       position: absolute;
       left: 0;
@@ -27,12 +25,12 @@
 
     &::before {
       top: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0) $fullSize);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0) 100%);
     }
 
     &::after {
       bottom: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) $fullSize);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 100%);
     }
 
     .instructions {
@@ -47,7 +45,7 @@
 
     h3 {
       font-size: 1.5rem;
-      color: $associationColorText;
+      color: var(--association-color-text);
     }
 
     .q-btn {
@@ -63,7 +61,7 @@
 
   * {
     max-width: 40rem;
-    width: $fullSize;
+    width: var(--full-size);
     margin: auto;
   }
 }

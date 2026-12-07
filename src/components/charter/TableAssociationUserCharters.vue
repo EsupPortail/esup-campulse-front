@@ -62,7 +62,7 @@ onMounted(async () => {
 })
 
 const columns: QTableProps['columns'] = [
-  {name: 'charter', align: 'left', label: t('charter.charter', 2), field: 'charter', sortable: true},
+  {name: 'charter', align: 'left', label: t('charter', 2), field: 'charter', sortable: true},
   {name: 'validatedDate', align: 'left', label: t('charter.validated-date'), field: 'validatedDate', sortable: true},
   {
     name: 'expirationDate',
@@ -166,11 +166,9 @@ const columns: QTableProps['columns'] = [
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-
+<style scoped>
 .no-presidency {
-  color: $textColor2;
+  color: var(--text-color-2);
   margin: 1rem;
 }
 </style>

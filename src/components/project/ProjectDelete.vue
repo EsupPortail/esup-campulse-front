@@ -86,10 +86,7 @@ async function onDeleteProject() {
   </QDialog>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/dashboard.scss';
-@import '@/assets/styles/forms.scss';
-
+<style scoped>
 .q-card {
   padding: 1rem
 }

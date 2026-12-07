@@ -20,7 +20,7 @@ const columns: QTableProps['columns'] = [
   {
     name: 'charterStatus',
     align: 'left',
-    label: t('charter.charter', 2),
+    label: t('charter', 2),
     field: 'charterStatus',
     sortable: false
   },
@@ -129,11 +129,7 @@ const columns: QTableProps['columns'] = [
   </QTable>
 </template>
 
-<style lang="scss" scoped>
-@import "@/assets/_variables.scss";
-@import "@/assets/styles/forms.scss";
-@import "@/assets/styles/dashboard.scss";
-
+<style scoped>
 ul {
     padding-left: 0;
 }

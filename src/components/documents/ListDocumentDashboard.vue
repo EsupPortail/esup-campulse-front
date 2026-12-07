@@ -45,8 +45,3 @@ async function onDownloadDocument(documentId: number | undefined) {
   </div>
 </template>
 
-<style lang="scss" scoped>
-@import '@/assets/styles/documents.scss';
-@import '@/assets/styles/dashboard.scss';
-@import '@/assets/styles/forms.scss';
-</style>
