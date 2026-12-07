@@ -30,7 +30,8 @@ function createEmptyCommission(): CreateCommission {
     scheduledTime: '',
     building: '',
     room: '',
-    address: ''
+    address: '',
+    additionalInformation: ''
   }
 }
 
@@ -41,7 +42,7 @@ export function editionDateIsValid(submissionDate: string, editionDate: string, 
 }
 
 export function hasCommissionInfos(commission: UpdateCommission | CreateCommission): boolean {
-  return [commission.scheduledTime, commission.building, commission.room, commission.address]
+  return [commission.scheduledTime, commission.building, commission.room, commission.address, commission.additionalInformation]
     .some(value => !!value)
 }
 
@@ -59,6 +60,7 @@ export async function createCommission(commission: CreateCommission): Promise<nu
   if (commission.building) data.building = commission.building
   if (commission.room) data.room = commission.room
   if (commission.address) data.address = commission.address
+  if (commission.additionalInformation) data.additionalInformation = commission.additionalInformation
 
   const newCommission: Commission = await commissionService.createCommission(data)
   return newCommission.id
@@ -88,6 +90,8 @@ async function updateCommission(commission: UpdateCommission, original: ManagedC
     dataToPatch = Object.assign(dataToPatch, {room: commission.room})
   if (commission.address !== original.address)
     dataToPatch = Object.assign(dataToPatch, {address: commission.address})
+  if (commission.additionalInformation !== original.additionalInformation)
+    dataToPatch = Object.assign(dataToPatch, {additionalInformation: commission.additionalInformation})
   if (Object.entries(dataToPatch).length) {
     await commissionService.updateCommission(commissionId, dataToPatch)
   }
@@ -141,6 +145,7 @@ export default function useCommissionDate() {
       building: commission.building,
       room: commission.room,
       address: commission.address,
+      additionalInformation: commission.additionalInformation,
       funds: commission.funds.map(fund => fund.pk),
       datesAreLegal: fromDateIsAnterior(commission.submissionDate, commission.commissionDate, true),
       editionDateIsLegal: editionDateIsValid(
@@ -218,6 +223,7 @@ export default function useCommissionDate() {
       || commission.building !== original.building
       || commission.room !== original.room
       || commission.address !== original.address
+      || commission.additionalInformation !== original.additionalInformation
       || !arraysAreEqual(commission.funds, original.funds.map(fund => fund.pk))
   }
 

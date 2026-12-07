@@ -45,6 +45,7 @@ export const _commissions: Commission[] = [
     building: 'Bâtiment international',
     address: '1 rue René Descartes, 67000 Strasbourg',
     scheduledTime: '14:00',
+    additionalInformation: '',
     funds: [_commissionFundData[2]]
   },
   {
@@ -59,6 +60,7 @@ export const _commissions: Commission[] = [
     building: 'Bâtiment international',
     address: '1 rue René Descartes, 67000 Strasbourg',
     scheduledTime: '09:00',
+    additionalInformation: '',
     funds: [_commissionFundData[0], _commissionFundData[1], _commissionFundData[2]]
   },
   {
@@ -73,6 +75,7 @@ export const _commissions: Commission[] = [
     building: 'Campus Esplanade',
     address: '2 rue du Général de Gaulle, 67000 Strasbourg',
     scheduledTime: '10:30',
+    additionalInformation: '',
     funds: [_commissionFundData[2]]
   },
   {
@@ -87,6 +90,7 @@ export const _commissions: Commission[] = [
     building: 'Campus Esplanade',
     address: '2 rue du Général de Gaulle, 67000 Strasbourg',
     scheduledTime: '15:00',
+    additionalInformation: '',
     funds: [_commissionFundData[0]]
   }
 ]

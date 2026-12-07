@@ -35,6 +35,7 @@ export interface CommissionBase {
   building: string;
   address: string;
   scheduledTime: string;
+  additionalInformation: string;
   funds: CommissionFundData[];
 }
 
@@ -53,7 +54,7 @@ export interface ManagedCommission extends CommissionBase {
 export type PostCommission = Pick<
   CommissionBase,
   'submissionDate' | 'commissionDate' | 'editionDate' | 'isOpenToProjects' | 'name'
-> & Partial<Pick<CommissionBase, 'scheduledTime' | 'building' | 'room' | 'address'>>;
+> & Partial<Pick<CommissionBase, 'scheduledTime' | 'building' | 'room' | 'address' | 'additionalInformation'>>;
 
 export interface CreateCommission extends PostCommission {
   funds: number[];
@@ -61,12 +62,13 @@ export interface CreateCommission extends PostCommission {
   building: string;
   room: string;
   address: string;
+  additionalInformation: string;
 }
 
 export type UpdateCommission = Pick<
   ManagedCommission,
   'id' | 'name' | 'commissionDate' | 'submissionDate' | 'editionDate' | 'isOpenToProjects'
-  | 'scheduledTime' | 'building' | 'room' | 'address'
+  | 'scheduledTime' | 'building' | 'room' | 'address' | 'additionalInformation'
 > & {
   funds: number[];
   datesAreLegal: boolean;

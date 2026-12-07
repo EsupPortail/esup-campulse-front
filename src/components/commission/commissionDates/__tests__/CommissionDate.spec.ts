@@ -56,6 +56,7 @@ const editable: UpdateCommission = {
   building: '',
   room: '',
   address: '',
+  additionalInformation: '',
   funds: [1, 2],
   datesAreLegal: false,
   editionDateIsLegal: false,

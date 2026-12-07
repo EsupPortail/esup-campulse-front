@@ -39,7 +39,8 @@ const newCommission: CreateCommission = {
   scheduledTime: '',
   building: '',
   room: '',
-  address: ''
+  address: '',
+  additionalInformation: ''
 }
 
 describe('editionDateIsValid', () => {
@@ -58,7 +59,7 @@ describe('editionDateIsValid', () => {
 })
 
 describe('hasCommissionInfos', () => {
-  const emptyInfos = {scheduledTime: '', building: '', room: '', address: ''}
+  const emptyInfos = {scheduledTime: '', building: '', room: '', address: '', additionalInformation: ''}
 
   it('detects a commission with optional information filled in', () => {
     expect(hasCommissionInfos(emptyInfos)).toBe(false)
@@ -66,6 +67,7 @@ describe('hasCommissionInfos', () => {
     expect(hasCommissionInfos({...emptyInfos, building: 'Esplanade'})).toBe(true)
     expect(hasCommissionInfos({...emptyInfos, room: 'Salle B'})).toBe(true)
     expect(hasCommissionInfos({...emptyInfos, address: '1 rue René Descartes'})).toBe(true)
+    expect(hasCommissionInfos({...emptyInfos, additionalInformation: 'Horaire de passage communiqué ultérieurement'})).toBe(true)
   })
 })
 
@@ -93,7 +95,8 @@ describe('createCommission', () => {
       scheduledTime: '13:00:00',
       building: 'Esplanade',
       room: 'Salle B',
-      address: '1 rue René Descartes'
+      address: '1 rue René Descartes',
+      additionalInformation: 'Horaire de passage communiqué ultérieurement'
     })
 
     expect(commissionService.createCommission).toHaveBeenCalledWith({
@@ -105,7 +108,8 @@ describe('createCommission', () => {
       scheduledTime: '13:00',
       building: 'Esplanade',
       room: 'Salle B',
-      address: '1 rue René Descartes'
+      address: '1 rue René Descartes',
+      additionalInformation: 'Horaire de passage communiqué ultérieurement'
     })
   })
 })
@@ -131,6 +135,7 @@ describe('canUpdateCommission', () => {
     building: '',
     room: '',
     address: '',
+    additionalInformation: '',
     funds: [1, 2],
     datesAreLegal: false,
     editionDateIsLegal: false,
@@ -157,6 +162,7 @@ describe('canUpdateCommission', () => {
     expect(canUpdateCommission({...editable, room: 'Salle B'})).toBe(true)
     expect(canUpdateCommission({...editable, address: '1 rue René Descartes'})).toBe(true)
     expect(canUpdateCommission({...editable, scheduledTime: '14:00'})).toBe(true)
+    expect(canUpdateCommission({...editable, additionalInformation: 'Info complémentaire'})).toBe(true)
   })
 
   it('detects a change when the API omits the optional fields', () => {
@@ -167,7 +173,8 @@ describe('canUpdateCommission', () => {
       scheduledTime: undefined as unknown as string,
       building: undefined as unknown as string,
       room: undefined as unknown as string,
-      address: undefined as unknown as string
+      address: undefined as unknown as string,
+      additionalInformation: undefined as unknown as string
     }
     const {canUpdateCommission} = useCommissionDate()
 

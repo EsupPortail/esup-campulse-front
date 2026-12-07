@@ -213,6 +213,7 @@
   "comment": "Commentaire | Commentaires",
   "commission": "Commission | Commissions",
   "commission.add-new-date": "Ajouter une date de commission",
+  "commission.additional-information": "Informations complémentaires de la commission",
   "commission.address": "Adresse de la commission",
   "commission.alerts.confirm-delete": "Êtes-vous sûr de vouloir supprimer cette commission ?",
   "commission.alerts.confirm-update": "Êtes-vous sûr de vouloir modifier cette commission ?",

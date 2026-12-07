@@ -187,6 +187,14 @@ const openInfos = ref<boolean>(hasCommissionInfos(commission.value))
             color="commission"
             filled
           />
+          <QInput
+            v-model="commission.additionalInformation"
+            :label="t('commission.additional-information')"
+            clearable
+            color="commission"
+            filled
+            type="textarea"
+          />
         </div>
         <AlertConfirmCommissionDateUpdateOrDelete
           :can-update="canUpdate"

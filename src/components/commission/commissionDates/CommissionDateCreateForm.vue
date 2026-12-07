@@ -151,6 +151,14 @@ defineExpose({resetForm})
         color="commission"
         filled
       />
+      <QInput
+        v-model="newCommission.additionalInformation"
+        :label="t('commission.additional-information')"
+        clearable
+        color="commission"
+        filled
+        type="textarea"
+      />
     </div>
     <div class="flex-btn padding-top">
       <QBtn
