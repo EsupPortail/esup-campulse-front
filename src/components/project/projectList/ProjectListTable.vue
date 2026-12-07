@@ -35,6 +35,8 @@ const props = defineProps<{
 
 const selected = ref<QTableProps['selected']>([])
 
+const showOnlyOverdueReviews = ref<boolean>(false)
+
 const isLoading = ref<boolean>(false)
 
 onMounted(async () => {
@@ -71,7 +73,7 @@ async function onGetProjects() {
       page,
       pageSize,
       category: search.category,
-      withOnlyOverdueReviews: search.withOnlyOverdueReviews,
+      withOnlyOverdueReviews: showOnlyOverdueReviews.value,
     }
     await projectStore.getProjects(filters)
   } catch (error) {
@@ -170,10 +172,17 @@ async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
   <div class="flex-column">
     <ProjectSearchForm
       :show-commission-field="!commissionId"
-      :show-overdue-reviews-filter="showOverdueReviewsFilter"
       @clear="clearProjectSearch"
       @search="onChangePage('first')"
     />
+    <div v-if="showOverdueReviewsFilter">
+      <QToggle
+        v-model="showOnlyOverdueReviews"
+        :label="t('project.show-only-overdue-reviews')"
+        color="commission"
+        @update:model-value="onChangePage('first')"
+      />
+    </div>
     <QTable
       v-model:pagination="pagination"
       v-model:selected="selected"
