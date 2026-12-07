@@ -6,6 +6,7 @@ import type {ProjectBudget, ProjectCommissionFundBase} from '#/project'
 import useUtil from '@/composables/useUtil'
 import SubmitProjectPreviousAmounts from '@/components/project/submitProject/SubmitProjectPreviousAmounts.vue'
 import SubmitProjectAskedAmounts from '@/components/project/submitProject/SubmitProjectAskedAmounts.vue'
+import InfoFormRequiredFields from '@/components/global/InfoFormRequiredFields.vue'
 
 const {t} = useI18n()
 const {isFilledValue} = useUtil()
@@ -35,6 +36,8 @@ const emit = defineEmits<{
     class="flex-column"
     @submit.prevent="emit('submit')"
   >
+    <InfoFormRequiredFields/>
+
     <QCheckbox
       v-model="projectReEdition"
       :label="t('project.re-edition')"

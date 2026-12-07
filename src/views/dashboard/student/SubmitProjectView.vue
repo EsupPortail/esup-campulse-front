@@ -9,6 +9,7 @@ import ProjectRecap from '@/components/project/ProjectRecap.vue'
 import SubmitProjectApplicantStep from '@/components/project/submitProject/SubmitProjectApplicantStep.vue'
 import SubmitProjectInfosStep from '@/components/project/submitProject/SubmitProjectInfosStep.vue'
 import SubmitProjectCommissionStep from '@/components/project/submitProject/SubmitProjectCommissionStep.vue'
+import SubmitProjectCommissionDeadlines from '@/components/project/submitProject/SubmitProjectCommissionDeadlines.vue'
 import SubmitProjectBudgetStep from '@/components/project/submitProject/SubmitProjectBudgetStep.vue'
 import SubmitProjectGoalsStep from '@/components/project/submitProject/SubmitProjectGoalsStep.vue'
 import SubmitProjectDocumentsStep from '@/components/project/submitProject/SubmitProjectDocumentsStep.vue'
@@ -30,6 +31,7 @@ const {
   projectCommissionFundsDetail,
   projectGoals,
   commissionOptions,
+  selectedCommission,
   commissionFunds,
   funds,
   fundOptions,
@@ -91,6 +93,11 @@ onBeforeRouteLeave(resetForm)
         <InfoProcessDocuments
           v-if="step === 1"
           :processes="['DOCUMENT_PROJECT']"
+        />
+        <SubmitProjectCommissionDeadlines
+          v-if="selectedCommission"
+          :edition-date="selectedCommission.editionDate"
+          :submission-date="selectedCommission.submissionDate"
         />
         <QStepper
           id="stepper"

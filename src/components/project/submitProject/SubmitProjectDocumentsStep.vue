@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import {useI18n} from 'vue-i18n'
 import FormDocumentUpload from '@/components/documents/FormDocumentUpload.vue'
+import InfoFormRequiredFields from '@/components/global/InfoFormRequiredFields.vue'
 
 const {t} = useI18n()
 
@@ -16,6 +17,8 @@ const emit = defineEmits<{
 
 <template>
   <QForm @submit.prevent="emit('submit')">
+    <InfoFormRequiredFields/>
+
     <div class="info-panel info-panel-warning ">
       <i
         aria-hidden="true"

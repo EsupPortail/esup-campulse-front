@@ -2,6 +2,7 @@
 import {useI18n} from 'vue-i18n'
 import type {ProjectGoals} from '#/project'
 import GlobalEditor from '@/components/global/GlobalEditor.vue'
+import InfoFormRequiredFields from '@/components/global/InfoFormRequiredFields.vue'
 
 const {t} = useI18n()
 
@@ -21,6 +22,8 @@ const requiredRichText = (message: string) => (value: string): boolean | string 
     class="flex-column"
     @submit.prevent="emit('submit')"
   >
+    <InfoFormRequiredFields/>
+
     <GlobalEditor
       v-model="projectGoals.goals"
       :label="t('project.goals')"

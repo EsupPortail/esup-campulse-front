@@ -770,6 +770,8 @@
   "project.commission-funds-choice": "Choix des financeurs",
   "project.commission-funds-choice-hint": "Veuillez choisir les financeurs auxquels vous souhaitez soumettre le projet. Plusieurs choix possibles.",
   "project.commission-funds-validation": "Financement(s) à {action} pour passage en commission",
+  "project.commission-modification-deadline": "Après sa soumission, si votre projet vous est renvoyé pour modification, vous pourrez le modifier jusqu'au {date}.",
+  "project.commission-submission-deadline": "Attention ! Votre projet peut être soumis jusqu'au {date}.",
   "project.concerned-association": "Association concernée",
   "project.confirm-project-delete": "La suppression de ce projet est définitive, tous les renseignements et documents associés seront perdus. Voulez-vous vraiment supprimer ce projet ?",
   "project.consult-on-dashboard": "Vous pouvez dès à présent consulter son avancement sur votre tableau de bord.",

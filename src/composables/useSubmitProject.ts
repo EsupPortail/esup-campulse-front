@@ -101,6 +101,9 @@ export default function useSubmitProject() {
       || !funds.value.find(fund => fund.id === commissionFund.fund)?.isSite)
     .map(commissionFund => ({value: commissionFund.id, fund: commissionFund.fund})))
 
+  const selectedCommission = computed<Commission | undefined>(() => commissions.value
+    .find(commission => commission.id === projectCommission.value))
+
   const commissionOptions = computed<SelectableLabel[]>(() => commissions.value.map(commission => ({
     value: commission.id,
     label: `${commission.name} (${reverseDate(commission.commissionDate)})`,
@@ -373,6 +376,7 @@ export default function useSubmitProject() {
     projectCommissionFundsDetail,
     projectGoals,
     commissionOptions,
+    selectedCommission,
     commissionFunds,
     funds,
     fundOptions,

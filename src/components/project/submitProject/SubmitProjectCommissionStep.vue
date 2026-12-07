@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import {useI18n} from 'vue-i18n'
 import type {SelectableLabel} from '#/global'
+import InfoFormRequiredFields from '@/components/global/InfoFormRequiredFields.vue'
 
 const {t} = useI18n()
 
@@ -24,6 +25,8 @@ const emit = defineEmits<{
     class="flex-column"
     @submit.prevent="emit('submit')"
   >
+    <InfoFormRequiredFields/>
+
     <div
       v-if="!commissionOptions.length"
       class="info-panel info-panel-warning"
