@@ -95,12 +95,6 @@ export default function useSubmitProject() {
 
   const funds = ref<Fund[]>([])
 
-  const selectableCommissionFunds = computed(() => commissionFunds.value
-    .filter(commissionFund => commissionFund.commission === projectCommission.value)
-    .filter(commissionFund => isSite.value
-      || !funds.value.find(fund => fund.id === commissionFund.fund)?.isSite)
-    .map(commissionFund => ({value: commissionFund.id, fund: commissionFund.fund})))
-
   const selectedCommission = computed<Commission | undefined>(() => commissions.value
     .find(commission => commission.id === projectCommission.value))
 
@@ -109,10 +103,12 @@ export default function useSubmitProject() {
     label: `${commission.name} (${reverseDate(commission.commissionDate)})`
   })))
 
-  const fundOptions = computed<SelectableLabel[]>(() => selectableCommissionFunds.value
+  const fundOptions = computed<SelectableLabel[]>(() => commissionFunds.value
+    .filter(commissionFund => commissionFund.commission === projectCommission.value)
     .map(commissionFund => ({
-      value: commissionFund.value,
-      label: funds.value.find(fund => fund.id === commissionFund.fund)?.acronym ?? ''
+      value: commissionFund.id,
+      label: funds.value.find(fund => fund.id === commissionFund.fund)?.acronym ?? '',
+      disable: !isSite.value && !!funds.value.find(fund => fund.id === commissionFund.fund)?.isSite
     })))
 
   const associationUserLabels = computed(() => associationStore.associationUserLabels)
