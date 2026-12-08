@@ -36,6 +36,7 @@ onMounted(initUserInfos)
       autocomplete="street-address"
       clearable
       filled
+      lazy-rules
     />
     <div class="flex-row-center full-width">
       <QInput
@@ -47,6 +48,7 @@ onMounted(initUserInfos)
         autocomplete="postal-code"
         clearable
         filled
+        lazy-rules
       />
       <QInput
         v-model="userToUpdate.city"
@@ -57,6 +59,7 @@ onMounted(initUserInfos)
         autocomplete="address-level2"
         clearable
         filled
+        lazy-rules
       />
       <QInput
         v-model="userToUpdate.country"
@@ -67,6 +70,7 @@ onMounted(initUserInfos)
         autocomplete="country-name"
         clearable
         filled
+        lazy-rules
       />
     </div>
   </div>

@@ -106,8 +106,7 @@ export default function useSubmitProject() {
 
   const commissionOptions = computed<SelectableLabel[]>(() => commissions.value.map(commission => ({
     value: commission.id,
-    label: `${commission.name} (${reverseDate(commission.commissionDate)})`,
-    disable: !isSite.value && !commission.funds?.some(fund => !fund.isSite)
+    label: `${commission.name} (${reverseDate(commission.commissionDate)})`
   })))
 
   const fundOptions = computed<SelectableLabel[]>(() => selectableCommissionFunds.value
