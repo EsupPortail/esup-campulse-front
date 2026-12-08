@@ -377,6 +377,7 @@ const routes: RouteRecordRaw[] = [
               title: i18n.global.t('breadcrumbs.project'),
               breadcrumb: i18n.global.t('breadcrumbs.project'),
               requiresAuth: true,
+              colorVariant: 'space-3',
             }
           },
           {

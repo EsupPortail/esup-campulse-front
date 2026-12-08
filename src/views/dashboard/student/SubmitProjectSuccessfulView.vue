@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {onMounted} from 'vue'
+import {computed, onMounted} from 'vue'
 import {useProjectStore} from '@/stores/useProjectStore'
 import {useRoute} from 'vue-router'
 import {useQuasar} from 'quasar'
@@ -7,6 +7,7 @@ import {useI18n} from 'vue-i18n'
 import router from '@/router'
 import axios from 'axios'
 import useErrors from '@/composables/useError'
+import useUtil from '@/composables/useUtil'
 
 const projectStore = useProjectStore()
 const route = useRoute()
@@ -21,9 +22,13 @@ onMounted(async () => {
   loading.hide()
 })
 
+const projectId = computed<number>(() => {
+  return parseInt(route.params.projectId as string)
+})
+
 async function onGetProjectDetail() {
   try {
-    await projectStore.getProjectDetail(Number.parseInt(route.params.projectId as string))
+    await projectStore.getProjectDetail(projectId.value)
   } catch (error) {
     await router.push({name: '404'})
     if (axios.isAxiosError(error) && error.response) {
@@ -38,8 +43,7 @@ async function onGetProjectDetail() {
 async function onGetProjectPdf() {
   loading.show()
   try {
-    const projectId = Number.parseInt(route.params.projectId as string)
-    const response = await projectStore.getProjectPdf(projectId)
+    const response = await projectStore.getProjectPdf()
     openDocument(response)
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
