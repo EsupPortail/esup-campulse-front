@@ -204,8 +204,8 @@ onBeforeRouteLeave(resetForm)
             icon="bi-check-lg"
           >
             <ProjectRecap
-              @submit-project="submitProjectForValidation()"
-              @change-step="goToStep"
+              @submit-project="submitProjectForValidation"
+              @change-step="goToStep($event)"
             />
           </QStep>
         </QStepper>

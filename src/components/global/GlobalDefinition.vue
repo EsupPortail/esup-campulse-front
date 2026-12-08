@@ -33,5 +33,6 @@ dd.rich-text {
   line-height: 1.5;
   padding: 1.2rem;
   white-space: pre-line;
+  overflow-wrap: break-word;
 }
 </style>

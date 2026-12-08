@@ -37,7 +37,7 @@ const editorId = useId()
       v-model="model"
       :aria-required="required || undefined"
       :disable="disable"
-      :toolbar="[['bold', 'italic'], ['unordered', 'ordered'], ['link'], ['undo', 'redo'], ['code', 'fullscreen']]"
+      :toolbar="[['bold', 'italic'], ['unordered', 'ordered'], ['link'], ['undo', 'redo'], ['viewsource', 'fullscreen']]"
       :toolbar-toggle-color="color"
       min-height="5rem"
     />
