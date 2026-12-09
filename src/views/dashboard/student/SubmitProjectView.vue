@@ -309,7 +309,7 @@ onUnmounted(() => {
         <QBtn
           :label="t('cancel')"
           class="btn-lg"
-          color="dashboard"
+          color="commission"
           icon="bi-x-lg"
           @click="onCancelLeave"
         />
