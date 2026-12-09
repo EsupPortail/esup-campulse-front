@@ -5,16 +5,19 @@ import {useI18n} from 'vue-i18n'
 import type {ProjectStatus} from '#/project'
 import type {Commission, CommissionFund, Fund} from '#/commission'
 import type {SelectableLabel, SelectLabel} from '#/global'
+import type {UpdateUser} from '#/user'
 import router from '@/router'
 import useProject from '@/composables/useProject'
 import useUtil from '@/composables/useUtil'
 import useErrors from '@/composables/useError'
 import useDocumentUploads from '@/composables/useDocumentUpload'
+import useUsers from '@/composables/useUser'
 import {useProjectStore} from '@/stores/useProjectStore'
 import {useProfileStore} from '@/stores/useProfileStore'
 import {useCommissionStore} from '@/stores/useCommissionStore'
 import {useFundStore} from '@/stores/useFundStore'
 import {useAssociationStore} from '@/stores/useAssociationStore'
+import * as profileService from '@/services/ProfileService'
 
 const acceptedProjectStatuses: ProjectStatus[] = ['PROJECT_DRAFT', 'PROJECT_DRAFT_PROCESSED']
 
@@ -239,11 +242,32 @@ export default function useSubmitProject() {
     step.value = nextStep
   }
 
+  async function updateUserAddress(): Promise<void> {
+    if (applicant.value !== 'user') return
+    const {userToUpdate} = useUsers()
+    const dataToPatch: Partial<UpdateUser> = {}
+    if (userToUpdate.value.address !== profileStore.user?.address) {
+      dataToPatch.address = userToUpdate.value.address
+    }
+    if (userToUpdate.value.zipcode !== profileStore.user?.zipcode) {
+      dataToPatch.zipcode = userToUpdate.value.zipcode
+    }
+    if (userToUpdate.value.city !== profileStore.user?.city) {
+      dataToPatch.city = userToUpdate.value.city
+    }
+    if (userToUpdate.value.country !== profileStore.user?.country) {
+      dataToPatch.country = userToUpdate.value.country
+    }
+    if (!Object.entries(dataToPatch).length) return
+    profileStore.user = await profileService.updateProfile(dataToPatch)
+  }
+
   async function submitBasicInfos(nextStep: number): Promise<void> {
     if (!projectStore.project) return
     await withErrorNotification(async () => {
       await updateProjectInfos()
       await updateProjectCategory()
+      await updateUserAddress()
       await loadProjectDetail()
       await loadAssociationUsers()
       step.value = nextStep
@@ -323,6 +347,7 @@ export default function useSubmitProject() {
     loading.show()
     projectId.value = routeProjectId
     newProject.value = !projectId.value
+    if (newProject.value) resetSubmitProject()
     await loadProjectDetail()
     const loadedProject = projectStore.project
     if (loadedProject && loadedProject.id === projectId.value

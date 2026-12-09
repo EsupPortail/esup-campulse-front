@@ -157,13 +157,13 @@ export default function useProject() {
   const initProjectBudget = () => {
     projectCommissionFundsDetail.value = projectStore.projectCommissionFunds
       .map(projectCommissionFund => ({...projectCommissionFund}))
-    projectBudget.value.targetAudience = projectStore.project?.targetAudience
-    projectBudget.value.amountStudentsAudience = projectStore.project?.amountStudentsAudience
-    projectBudget.value.amountAllAudience = projectStore.project?.amountAllAudience
-    projectBudget.value.ticketPrice = projectStore.project?.ticketPrice
-    projectBudget.value.studentTicketPrice = projectStore.project?.studentTicketPrice
-    projectBudget.value.individualCost = projectStore.project?.individualCost
-    projectBudget.value.budgetPreviousEdition = projectStore.project?.budgetPreviousEdition
+    projectBudget.value.targetAudience = projectStore.project?.targetAudience ?? ''
+    projectBudget.value.amountStudentsAudience = projectStore.project?.amountStudentsAudience ?? 0
+    projectBudget.value.amountAllAudience = projectStore.project?.amountAllAudience ?? 1
+    projectBudget.value.ticketPrice = projectStore.project?.ticketPrice ?? 0
+    projectBudget.value.studentTicketPrice = projectStore.project?.studentTicketPrice ?? 0
+    projectBudget.value.individualCost = projectStore.project?.individualCost ?? 1
+    projectBudget.value.budgetPreviousEdition = projectStore.project?.budgetPreviousEdition ?? 0
   }
 
   const initProjectCommissionFundsDetail = () => {
