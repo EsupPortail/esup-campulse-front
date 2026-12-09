@@ -3,14 +3,14 @@ import {useI18n} from 'vue-i18n'
 import useUserGroups from '@/composables/useUserGroup'
 import {useProfileStore} from '@/stores/useProfileStore'
 import {onMounted, ref, watch} from 'vue'
-import InfoDocumentLibrary from '@/components/documents/InfoDocumentLibrary.vue'
-import ListDocumentDashboard from '@/components/documents/ListDocumentDashboard.vue'
 import axios from 'axios'
 import {useQuasar} from 'quasar'
 import useErrors from '@/composables/useError'
 import {useProjectStore} from '@/stores/useProjectStore'
 import ProjectStatusIndicator from '@/components/project/ProjectStatusIndicator.vue'
 import {usePermission} from '@/composables/usePermission'
+import OverdueReviewWarning from '@/components/project/projectList/OverdueReviewWarning.vue'
+import useProject from '@/composables/useProject.ts'
 
 
 const profileStore = useProfileStore()
@@ -19,6 +19,7 @@ const {hasPerm} = usePermission()
 const {isStaff, isInGroup} = useUserGroups()
 const {notify, loading} = useQuasar()
 const {catchHTTPError} = useErrors()
+const {isReviewOverdue} = useProject()
 const projectStore = useProjectStore()
 
 const associationCounter = ref<number>(0)
@@ -47,9 +48,9 @@ async function onGetUserDocuments() {
 }
 
 async function onGetProjects() {
-  if (hasPerm('add_project_user')) {
+  if (hasPerm('add_project_user') || hasPerm('add_project_association')) {
     try {
-      await projectStore.getProjects()
+      await projectStore.getProjects({page: 1, pageSize: 5})
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
         notify({
@@ -242,7 +243,7 @@ onMounted(async () => {
     </div>
   </section>
 
-  <!-- Template document library management -->
+  <!-- Template document library management, for staff only -->
   <section
     v-if="isStaff && (hasPerm('add_document'))"
     class="dashboard-section"
@@ -267,7 +268,7 @@ onMounted(async () => {
     </div>
   </section>
 
-  <!-- Website contents management -->
+  <!-- Website contents management, for staff only -->
   <section
     v-if="isStaff && (hasPerm('change_content'))"
     class="dashboard-section"
@@ -343,37 +344,14 @@ onMounted(async () => {
     </div>
   </section>
 
-  <!-- My documents, for misc students only -->
+  <!-- My projects -->
   <section
-    v-if="!isStaff && hasPerm('add_project_user')"
-    class="dashboard-section"
-  >
-    <h2>
-      <QIcon name="bi-file-earmark"/>
-      {{ t('dashboard.my-documents') }}
-    </h2>
-    <div class="dashboard-section-container">
-      <div class="container">
-        <InfoDocumentLibrary color="dashboard"/>
-        <ListDocumentDashboard
-          v-if="profileStore.userDocuments?.length"
-          :documents="profileStore.userDocuments"
-        />
-        <div v-else>
-          <p>{{ t('documents.no-document-to-show') }}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- My projects, for misc students only -->
-  <section
-    v-if="hasPerm('add_project_user')"
+    v-if="hasPerm('add_project_user') || hasPerm('add_project_association')"
     class="dashboard-section"
   >
     <h2>
       <QIcon name="bi-pen"/>
-      {{ t('dashboard.user-procedures') }}
+      Mes projets
     </h2>
     <div class="dashboard-section-container">
       <div class="container">
@@ -389,7 +367,7 @@ onMounted(async () => {
           </div>
           <section v-if="projectStore.projects?.results.length">
             <div
-              v-for="project in projectStore.projects.results.slice(0, 3)"
+              v-for="project in projectStore.projects.results"
               :key="project.id"
               class="document-input variant-space-1"
             >
@@ -398,9 +376,12 @@ onMounted(async () => {
                   <h4>
                     {{ project.name }}
                   </h4>
-                  <ProjectStatusIndicator
-                    :project-status="project.projectStatus"
-                  />
+                  <div class="flex-row align-items-center">
+                    <ProjectStatusIndicator
+                      :project-status="project.projectStatus"
+                    />
+                    <OverdueReviewWarning v-if="isReviewOverdue(project)"/>
+                  </div>
                 </div>
               </div>
             </div>
