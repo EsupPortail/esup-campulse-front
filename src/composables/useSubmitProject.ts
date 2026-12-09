@@ -279,6 +279,7 @@ export default function useSubmitProject() {
     await withErrorNotification(async () => {
       if (newProject.value && !newProjectPosted.value) {
         await createProject(associationId.value ?? undefined)
+        newProject.value = false
         newProjectPosted.value = true
         projectId.value = projectStore.project?.id
         await router.replace({name: 'SubmitProject', params: {projectId: projectId.value}})
