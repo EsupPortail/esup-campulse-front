@@ -8,7 +8,6 @@ import {useQuasar} from 'quasar'
 import useErrors from '@/composables/useError'
 import {useProjectStore} from '@/stores/useProjectStore'
 import {usePermission} from '@/composables/usePermission'
-import useProject from '@/composables/useProject.ts'
 
 
 const profileStore = useProfileStore()
@@ -17,7 +16,6 @@ const {hasPerm} = usePermission()
 const {isStaff, isInGroup} = useUserGroups()
 const {notify, loading} = useQuasar()
 const {catchHTTPError} = useErrors()
-const {isReviewOverdue} = useProject()
 const projectStore = useProjectStore()
 
 const associationCounter = ref<number>(0)
