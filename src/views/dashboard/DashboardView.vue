@@ -7,9 +7,7 @@ import axios from 'axios'
 import {useQuasar} from 'quasar'
 import useErrors from '@/composables/useError'
 import {useProjectStore} from '@/stores/useProjectStore'
-import ProjectStatusIndicator from '@/components/project/ProjectStatusIndicator.vue'
 import {usePermission} from '@/composables/usePermission'
-import OverdueReviewWarning from '@/components/project/projectList/OverdueReviewWarning.vue'
 import useProject from '@/composables/useProject.ts'
 
 
@@ -338,6 +336,7 @@ onMounted(async () => {
             :to="{ name: 'AssociationDashboard', params: { id: association.association.id } }"
             class="btn-lg"
             color="dashboard"
+            disable
           />
         </div>
       </div>
@@ -355,40 +354,13 @@ onMounted(async () => {
     </h2>
     <div class="dashboard-section-container">
       <div class="container">
-        <div class="document-input-group">
-          <div class="flex-row-space-between padding-top padding-bottom">
-            <h3>{{ t('dashboard.association-user.project-status-processing') }}</h3>
-            <QBtn
-              :label="t('project.manage')"
-              :to="{ name: 'ManageProjects' }"
-              class="btn-lg"
-              color="dashboard"
-            />
-          </div>
-          <section v-if="projectStore.projects?.results.length">
-            <div
-              v-for="project in projectStore.projects.results"
-              :key="project.id"
-              class="document-input variant-space-1"
-            >
-              <div class="document-input-header">
-                <div class="flex-row-space-between">
-                  <h4>
-                    {{ project.name }}
-                  </h4>
-                  <div class="flex-row align-items-center">
-                    <ProjectStatusIndicator
-                      :project-status="project.projectStatus"
-                    />
-                    <OverdueReviewWarning v-if="isReviewOverdue(project)"/>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section v-else>
-            <p>{{ t('project.no-project-to-show') }}</p>
-          </section>
+        <div class="dashboard-btn-group">
+          <QBtn
+            :label="t('project.manage')"
+            :to="{ name: 'ManageProjects' }"
+            class="btn-lg"
+            color="dashboard"
+          />
         </div>
       </div>
     </div>
