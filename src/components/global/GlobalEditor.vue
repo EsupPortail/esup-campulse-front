@@ -18,6 +18,14 @@ withDefaults(defineProps<{
 
 const model = defineModel<string>({required: true})
 const editorId = useId()
+
+function onPaste(event: ClipboardEvent): void {
+  const clipboardData = event.clipboardData
+  if (clipboardData === null) return
+  event.preventDefault()
+  const text = clipboardData.getData('text/plain')
+  if (text !== '') document.execCommand('insertText', false, text)
+}
 </script>
 
 <template>
@@ -37,9 +45,10 @@ const editorId = useId()
       v-model="model"
       :aria-required="required || undefined"
       :disable="disable"
-      :toolbar="[['bold', 'italic'], ['unordered', 'ordered'], ['link'], ['undo', 'redo'], ['viewsource', 'fullscreen']]"
+      :toolbar="[['bold', 'italic'], ['unordered', 'ordered'], ['link'], ['undo', 'redo'], ['fullscreen']]"
       :toolbar-toggle-color="color"
       min-height="5rem"
+      @paste="onPaste"
     />
   </QField>
 </template>
