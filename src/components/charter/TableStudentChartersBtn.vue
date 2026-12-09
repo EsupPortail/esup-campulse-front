@@ -1,15 +1,22 @@
 <script lang="ts" setup>
 import {useI18n} from 'vue-i18n'
 import {onMounted, ref, toRefs, watch} from 'vue'
+import {useQuasar} from 'quasar'
 import router from '@/router'
 import type {AssociationCharterStatus, ManageCharter} from '#/charter'
-import FormSignCharters from '@/components/charter/FormSignCharters.vue'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
+import useCharters from '@/composables/useCharter'
+import useErrors from '@/composables/useError'
 import useDocumentUploads from '@/composables/useDocumentUpload'
 import useDocuments from '@/composables/useDocument'
+import axios from 'axios'
 
 const {t} = useI18n()
-const {createUploadedFileLink} = useDocumentUploads()
-const {createFileLink} = useDocuments()
+const {loading, notify} = useQuasar()
+const {createUploadedFileLink, maxFileSize} = useDocumentUploads()
+const {acceptedFormats, createFileLink} = useDocuments()
+const {uploadCharter, initCharters} = useCharters()
+const {catchHTTPError} = useErrors()
 
 const props = defineProps<{
   charter: ManageCharter,
@@ -84,6 +91,47 @@ const initOptions = () => {
 onMounted(initOptions)
 
 const openSign = ref<boolean>(false)
+const signedCharter = ref<File>()
+
+async function onSignCharter() {
+  loading.show()
+  try {
+    if (signedCharter.value) {
+      await uploadCharter(props.charter.documentUploadId, props.associationId, props.charter.documentId, signedCharter.value)
+      openSign.value = false
+      await initCharters(props.associationId, props.isSite, props.associationCharterStatus)
+      notify({
+        type: 'positive',
+        message: t('notifications.positive.charter-signed')
+      })
+    }
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      notify({
+        type: 'negative',
+        message: await catchHTTPError(error.response)
+      })
+    }
+  }
+  loading.hide()
+}
+
+async function onDocumentRejected(rejectedEntries: { failedPropValidation: string, file: File }[]) {
+  rejectedEntries.forEach(entry => {
+    if (entry.failedPropValidation === 'accept') {
+      notify({
+        type: 'negative',
+        message: t('notifications.negative.error-mimetype')
+      })
+    }
+    if (entry.failedPropValidation === 'max-file-size') {
+      notify({
+        type: 'negative',
+        message: t('notifications.negative.error-413')
+      })
+    }
+  })
+}
 
 async function onOptionClick(option: Option) {
   if (option.to) await router.push(option.to)
@@ -133,13 +181,55 @@ async function onOptionClick(option: Option) {
       </QList>
     </QBtnDropdown>
   </div>
-  <FormSignCharters
-    :association-charter-status="associationCharterStatus"
-    :association-id="associationId"
-    :charter="charter"
-    :is-site="isSite"
-    :open-sign="openSign"
-    @close-dialog="openSign = false"
-  />
+  <GlobalDialog v-model="openSign">
+    <h3>{{ charter.documentName }}</h3>
+    <p>{{ t('charter.sign-hint') }}</p>
+    <QForm @submit="onSignCharter">
+      <QFile
+        v-model="signedCharter"
+        :accept="charter.mimeTypes?.join(', ')"
+        :label="t('charter.signed-charter') + ' *'"
+        :max-file-size="maxFileSize"
+        aria-required="true"
+        bottom-slots
+        clearable
+        color="charter"
+        counter
+        filled
+        for="pathFile"
+        use-chips
+        @rejected="onDocumentRejected"
+      >
+        <template v-slot:hint>
+          <p aria-describedby="pathFile">
+            {{
+              t('forms.accepted-formats') + acceptedFormats(charter.mimeTypes) + '.'
+            }}
+          </p>
+        </template>
+        <template v-slot:prepend>
+          <QIcon name="bi-paperclip"/>
+        </template>
+      </QFile>
+      <div class="flex-row padding-top">
+        <QBtn
+          v-close-popup
+          :label="t('cancel')"
+          class="btn-lg"
+          color="charter"
+          icon="bi-chevron-left"
+          text-color="charter"
+        />
+        <QBtn
+          :label="t('charter.sign')"
+          class="btn-lg"
+          color="charter"
+          icon="bi-check-lg"
+          text-color="charter"
+          type="submit"
+        />
+      </div>
+    </QForm>
+  </GlobalDialog>
 </template>
 

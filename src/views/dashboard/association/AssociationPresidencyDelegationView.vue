@@ -1,10 +1,11 @@
 <script lang="ts" setup>
-import {computed, onMounted} from 'vue'
+import {computed, onMounted, reactive, ref, watch} from 'vue'
 import type {QTableProps} from 'quasar'
 import {useQuasar} from 'quasar'
 import {useI18n} from 'vue-i18n'
 import {useRoute} from 'vue-router'
-import FormAssociationPresidencyDelegation from '@/components/association/FormAssociationPresidencyDelegation.vue'
+import type {AssociationMember} from '#/user'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import useUserAssociations from '@/composables/useUserAssociation'
 import axios from 'axios'
 import useErrors from '@/composables/useError'
@@ -17,10 +18,58 @@ import useUtil from '@/composables/useUtil'
 const {t} = useI18n()
 const {notify, loading} = useQuasar()
 const route = useRoute()
-const {initAssociationMembers, associationMembers} = useUserAssociations()
+const {initAssociationMembers, associationMembers, patchUserAssociations} = useUserAssociations()
 const {catchHTTPError} = useErrors()
-const {kebabize, reverseDate} = useUtil()
+const {kebabize, reverseDate, fromDateIsAnterior} = useUtil()
 const profileStore = useProfileStore()
+
+const delegationOpen = ref<boolean>(false)
+const delegationMember = ref<AssociationMember | null>(null)
+const delegation = reactive({
+  from: '',
+  to: ''
+})
+const dateIsLegal = ref<boolean>(false)
+
+const initDateIsLegal = () => {
+  dateIsLegal.value = fromDateIsAnterior(delegation.from, delegation.to, false)
+}
+watch(() => delegation.from, initDateIsLegal)
+watch(() => delegation.to, initDateIsLegal)
+
+function openDelegation(member: AssociationMember) {
+  delegationMember.value = member
+  delegation.from = member.canBePresidentFrom ?? new Date().toJSON().slice(0, 10)
+  delegation.to = member.canBePresidentTo ?? ''
+  delegationOpen.value = true
+}
+
+async function onDelegatePresidency(activate: boolean) {
+  try {
+    if (delegationMember.value?.id) {
+      const dataToPatch: { canBePresidentFrom: string | null, canBePresidentTo: string | null } = {
+        canBePresidentFrom: activate ? delegation.from : null,
+        canBePresidentTo: activate && delegation.to !== '' ? delegation.to : null
+      }
+      const associationId = Number.parseInt(route.params.id as string)
+      await patchUserAssociations(delegationMember.value.id, associationId, dataToPatch)
+
+      await initAssociationMembers(associationId, false)
+
+      notify({
+        type: 'positive',
+        message: t('notifications.positive.delegation-success')
+      })
+    }
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      notify({
+        type: 'negative',
+        message: await catchHTTPError(error.response)
+      })
+    }
+  }
+}
 
 
 const associationName = computed<string>(() => {
@@ -209,7 +258,13 @@ const columns: QTableProps['columns'] = [
                   v-if="props.row.isValidatedByAdmin"
                   class="button-container"
                 >
-                  <FormAssociationPresidencyDelegation :member="props.row"/>
+                  <QBtn
+                    :label="t('delegate')"
+                    color="dashboard"
+                    icon="bi-pencil"
+                    outline
+                    @click="openDelegation(props.row)"
+                  />
                 </div>
               </QTd>
             </QTr>
@@ -226,6 +281,75 @@ const columns: QTableProps['columns'] = [
         </div>
       </div>
     </div>
+    <GlobalDialog
+      v-model="delegationOpen"
+      persistent
+    >
+      <QForm
+        class="q-gutter-md"
+        @submit.prevent="onDelegatePresidency(true)"
+      >
+        <h3>
+          {{ t('dashboard.association-user.delegate-presidency') }}
+        </h3>
+
+        <p>
+          {{ t('dashboard.association-user.i-delegate-presidency') }} <strong>{{
+            (delegationMember?.firstName ?? '') + ' ' + (delegationMember?.lastName ?? '')
+          }}</strong>
+        </p>
+
+        <QInput
+          v-model="delegation.from"
+          :label="t('from')"
+          color="dashboard"
+          filled
+          max="2120-01-01"
+          min="1970-01-01"
+          type="date"
+        />
+        <QInput
+          v-model="delegation.to"
+          :label="t('to')"
+          bottom-slots
+          color="dashboard"
+          filled
+          for="delegation"
+          max="2120-01-01"
+          min="1970-01-01"
+          type="date"
+        >
+          <template v-slot:hint>
+            <p aria-describedby="delegation">{{ t('forms.hint-delegation-to') }}</p>
+          </template>
+        </QInput>
+        <QBtn
+          v-close-popup
+          :label="t('cancel')"
+          class="btn-lg"
+          color="dashboard"
+          icon="bi-chevron-left"
+        />
+        <QBtn
+          v-close-popup
+          :disable="!dateIsLegal"
+          :label="t('activate')"
+          class="btn-lg"
+          color="dashboard"
+          icon="bi-check-lg"
+          type="submit"
+        />
+        <QBtn
+          v-if="delegationMember?.canBePresidentFrom || delegationMember?.canBePresidentTo"
+          v-close-popup
+          :label="t('deactivate')"
+          class="btn-lg"
+          color="custom-red"
+          icon="bi-x-lg"
+          @click="onDelegatePresidency(false)"
+        />
+      </QForm>
+    </GlobalDialog>
   </section>
 </template>
 

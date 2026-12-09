@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import {nextTick, onMounted, watch} from 'vue'
+import {nextTick, onMounted, onUnmounted, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {onBeforeRouteLeave, useRoute} from 'vue-router'
 import useSubmitProject from '@/composables/useSubmitProject'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import InfoProcessDocuments from '@/components/documents/InfoProcessDocuments.vue'
 import ProjectComments from '@/components/project/projectDetail/ProjectComments.vue'
 import ProjectRecap from '@/components/project/ProjectRecap.vue'
@@ -75,7 +76,47 @@ onMounted(async () => {
 
 watch(step, loadStepData)
 
-onBeforeRouteLeave(resetForm)
+const leaveAlertOpen = ref(false)
+let leaveConfirmation: ((confirmed: boolean) => void) | null = null
+
+onBeforeRouteLeave(async (to) => {
+  if (to.name === 'SubmitProjectSuccessful' || to.name === '404') {
+    resetForm()
+    return true
+  }
+  leaveAlertOpen.value = true
+  const confirmed = await new Promise<boolean>(resolve => {
+    leaveConfirmation = resolve
+  })
+  leaveAlertOpen.value = false
+  leaveConfirmation = null
+  if (!confirmed) return false
+  resetForm()
+  return true
+})
+
+function onCancelLeave(): void {
+  leaveAlertOpen.value = false
+  leaveConfirmation?.(false)
+}
+
+function onConfirmLeave(): void {
+  leaveAlertOpen.value = false
+  leaveConfirmation?.(true)
+}
+
+function preventUnload(event: BeforeUnloadEvent): void {
+  event.preventDefault()
+  event.returnValue = ''
+}
+
+onMounted(() => {
+  window.addEventListener('beforeunload', preventUnload)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('beforeunload', preventUnload)
+})
 </script>
 
 <template>
@@ -229,6 +270,28 @@ onBeforeRouteLeave(resetForm)
         </div>
       </div>
     </div>
+    <GlobalDialog
+      v-model="leaveAlertOpen"
+      persistent
+    >
+      <p>{{ t('alerts.leave-submit-project') }}</p>
+      <template #actions>
+        <QBtn
+          :label="t('cancel')"
+          class="btn-lg"
+          color="dashboard"
+          icon="bi-x-lg"
+          @click="onCancelLeave"
+        />
+        <QBtn
+          :label="t('leave')"
+          class="btn-lg"
+          color="custom-red"
+          icon="bi-box-arrow-left"
+          @click="onConfirmLeave"
+        />
+      </template>
+    </GlobalDialog>
   </div>
 </template>
 

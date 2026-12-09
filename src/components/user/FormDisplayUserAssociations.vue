@@ -1,24 +1,59 @@
 <script lang="ts" setup>
 import {useI18n} from 'vue-i18n'
 import {useQuasar} from 'quasar'
-import {onMounted} from 'vue'
+import {computed, onMounted, ref} from 'vue'
 import {useProfileStore} from '@/stores/useProfileStore'
+import {useAssociationStore} from '@/stores/useAssociationStore'
 import useUserAssociations from '@/composables/useUserAssociation'
-import AlertConfirmUserQuitAssociation from '@/components/alert/AlertConfirmUserQuitAssociation.vue'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import useErrors from '@/composables/useError'
 import axios from 'axios'
 
 const {t} = useI18n()
 const {notify, loading} = useQuasar()
 const profileStore = useProfileStore()
+const associationStore = useAssociationStore()
 const today = new Date()
 today.setHours(0, 0, 0, 0)
 const {
   userAssociations,
   associationRoleOptions,
-  initUserAssociations
+  initUserAssociations,
+  deleteUserAssociation
 } = useUserAssociations()
 const {catchHTTPError} = useErrors()
+
+const quitAssociationId = ref<number | null>(null)
+const quitAlertOpen = computed<boolean>({
+  get: () => quitAssociationId.value !== null,
+  set: (open) => {
+    if (!open) quitAssociationId.value = null
+  }
+})
+
+async function onDeleteUserAssociation(associationId: number | null) {
+  loading.show()
+  try {
+    await deleteUserAssociation(profileStore.user?.id ?? null, associationId)
+    await onGetUserAssociations()
+    const filters = {
+      allowNewUsers: true,
+    }
+    await associationStore.getAssociationNames(filters)
+    notify({
+      type: 'positive',
+      message: t('notifications.positive.validate-delete-user-association')
+    })
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      notify({
+        type: 'negative',
+        message: await catchHTTPError(error.response)
+      })
+    }
+  }
+  loading.hide()
+}
 
 onMounted(async () => {
   loading.show()
@@ -78,11 +113,13 @@ async function onGetUserAssociations() {
           </li>
         </ul>
         <div class="flex-row padding-top padding-bottom">
-          <AlertConfirmUserQuitAssociation
-            :association-id="association.id ?? null"
-            :edited-by-manager="false"
-            :user-id="profileStore.user?.id ?? null"
-            @user-association-deleted="onGetUserAssociations"
+          <QBtn
+            :aria-label="t('dashboard.association-user.delete-association-self')"
+            class="btn-lg"
+            color="custom-red"
+            icon="bi-trash"
+            outline
+            @click="quitAssociationId = association.id ?? null"
           />
           <QBtn
             v-if="!!association.id && association.isValidatedByAdmin && profileStore.hasPresidentStatus(association.id)"
@@ -97,6 +134,32 @@ async function onGetUserAssociations() {
       </div>
     </QCardSection>
   </QCard>
+
+  <GlobalDialog
+    v-model="quitAlertOpen"
+    persistent
+  >
+    <p class="q-ml-sm">
+      {{ t('dashboard.association-user.confirm-delete-self') }}
+    </p>
+    <template #actions>
+      <QBtn
+        v-close-popup
+        :label="t('cancel')"
+        class="btn-lg"
+        color="dashboard"
+        icon="bi-x-lg"
+      />
+      <QBtn
+        v-close-popup
+        :label="t('dashboard.association-user.delete-association-self')"
+        class="btn-lg"
+        color="custom-red"
+        icon="bi-trash"
+        @click="onDeleteUserAssociation(quitAssociationId)"
+      />
+    </template>
+  </GlobalDialog>
 </template>
 
 <style scoped>

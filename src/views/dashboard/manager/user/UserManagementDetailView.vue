@@ -4,12 +4,15 @@ import {onMounted, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuasar} from 'quasar'
 import {onBeforeRouteLeave, useRoute} from 'vue-router'
-import AlertConfirmUserDelete from '@/components/alert/AlertConfirmUserDelete.vue'
 import FormUserGroups from '@/components/user/FormUserGroups.vue'
 import useUserGroups from '@/composables/useUserGroup'
-// import router from '@/router'
+import useUsers from '@/composables/useUser'
+import useUserAssociations from '@/composables/useUserAssociation'
+import useSecurity from '@/composables/useAuthentication'
+import useDocumentUploads from '@/composables/useDocumentUpload'
+import router from '@/router'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 // import AlertLeaveEdition from '@/components/alert/AlertLeaveEdition.vue'
-import AlertConfirmUserUpdate from '@/components/alert/AlertConfirmUserUpdate.vue'
 import FormUserInfosEdition from '@/components/user/FormUserInfosEdition.vue'
 import FormUpdateUserAssociations from '@/components/user/FormUpdateUserAssociations.vue'
 import FormRegisterUserAssociations from '@/components/user/FormRegisterUserAssociations.vue'
@@ -21,8 +24,12 @@ import FormDocumentUpload from '@/components/documents/FormDocumentUpload.vue'
 
 const {t} = useI18n()
 const {notify, loading} = useQuasar()
-const {groupChoiceIsValid, canJoinAssociation, studentGroupIsSelected, newGroups} = useUserGroups()
+const {groupChoiceIsValid, canJoinAssociation, studentGroupIsSelected, newGroups, updateUserGroups} = useUserGroups()
 const {catchHTTPError} = useErrors()
+const {updateUserInfos, initInfosToPatch, infosToPatch} = useUsers()
+const {updateUserAssociations} = useUserAssociations()
+const {userAssociationsRegister} = useSecurity()
+const {uploadDocuments, initManagedUserDocumentUploads, initProcessDocuments} = useDocumentUploads()
 
 
 const userStore = useUserStore()
@@ -55,6 +62,7 @@ const openAlert = ref<boolean>(false)
 const leaveEdition = ref<boolean>(true)
 const hasValidated = ref<boolean>(false)
 const confirmation = ref<boolean>(false)
+const confirmDelete = ref<boolean>(false)
 
 /*function onLeaveEdition() {
     leaveEdition.value = true
@@ -64,6 +72,56 @@ const confirmation = ref<boolean>(false)
 const onSubmit = () => {
   openAlert.value = true
   confirmation.value = true
+}
+
+async function onValidateChanges() {
+  loading.show()
+  try {
+    initInfosToPatch(userStore.user)
+    if (Object.entries(infosToPatch).length) {
+      await updateUserInfos(userStore.user, true)
+    }
+    updateUserAssociations(true)
+    await userAssociationsRegister(userStore.user?.id)
+    await updateUserGroups()
+    await uploadDocuments(null, userStore.user?.id)
+    initProcessDocuments()
+    await userStore.getUserDocuments()
+    initManagedUserDocumentUploads()
+
+    hasValidated.value = true
+    notify({
+      type: 'positive',
+      message: t('notifications.positive.update-user-infos')
+    })
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      notify({
+        type: 'negative',
+        message: await catchHTTPError(error.response)
+      })
+    }
+  }
+  loading.hide()
+}
+
+async function onDeleteUser() {
+  try {
+    await userStore.deleteUser()
+    hasValidated.value = true
+    await router.push({name: 'ManageUsers'})
+    notify({
+      type: 'positive',
+      message: t('notifications.positive.validate-delete-user')
+    })
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      notify({
+        type: 'negative',
+        message: await catchHTTPError(error.response)
+      })
+    }
+  }
 }
 
 // Check is there are any changes before leaving the page
@@ -174,13 +232,68 @@ onBeforeRouteLeave((to, from, next) => {
                     @closeAlert="openAlert = !openAlert"
                     @leaveEdition="onLeaveEdition"
                 />-->
-        <AlertConfirmUserUpdate
-          v-if="groupChoiceIsValid"
-          :confirmation="confirmation"
-          @has-validated="hasValidated = true"
-          @close-dialog="confirmation = false"
+        <template v-if="groupChoiceIsValid">
+          <QBtn
+            :label="t('dashboard.validate-changes')"
+            class="btn-lg"
+            color="dashboard"
+            icon="bi-check-lg"
+            type="submit"
+          />
+          <GlobalDialog
+            v-model="confirmation"
+            persistent
+          >
+            <p>{{ t('user-manager.alert-confirm-update') }}</p>
+            <template #actions>
+              <QBtn
+                v-close-popup
+                :label="t('cancel')"
+                class="btn-lg"
+                color="dashboard"
+                icon="bi-x-lg"
+              />
+              <QBtn
+                v-close-popup
+                :label="t('dashboard.validate-changes')"
+                class="btn-lg"
+                color="dashboard"
+                icon="bi-check-lg"
+                @click="onValidateChanges"
+              />
+            </template>
+          </GlobalDialog>
+        </template>
+        <QBtn
+          :label="t('user-manager.delete-user')"
+          class="btn-lg"
+          color="custom-red"
+          icon="bi-trash"
+          @click="confirmDelete = true"
         />
-        <AlertConfirmUserDelete @has-validated="hasValidated = true"/>
+        <GlobalDialog
+          v-model="confirmDelete"
+          persistent
+        >
+          <p>{{ t('user-manager.confirm-delete') }}</p>
+          <template #actions>
+            <QBtn
+              v-close-popup
+              :label="t('cancel')"
+              class="btn-lg"
+              color="dashboard"
+              icon="bi-x-lg"
+            />
+            <QBtn
+              v-close-popup
+              :label="t('user-manager.delete-user')"
+              class="btn-lg"
+              color="custom-red"
+              icon="bi-trash"
+              @click="onDeleteUser"
+            />
+          </template>
+        </GlobalDialog>
       </div>
     </section>
   </QForm>

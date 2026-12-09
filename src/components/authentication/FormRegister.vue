@@ -10,7 +10,7 @@ import axios from 'axios'
 import FormUserGroups from '@/components/user/FormUserGroups.vue'
 import FormRegisterUserAssociations from '@/components/user/FormRegisterUserAssociations.vue'
 import useUserGroups from '@/composables/useUserGroup'
-import FormAddUserFromLDAP from '@/components/user/FormAddUserFromLDAP.vue'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import useErrors from '@/composables/useError'
 import InfoFormRequiredFields from '@/components/global/InfoFormRequiredFields.vue'
 import useDocumentUploads from '@/composables/useDocumentUpload'
@@ -34,7 +34,7 @@ const {phoneRegex} = useUtil()
 const {catchHTTPError} = useErrors()
 const {processDocuments, uploadRegistrationDocuments} = useDocumentUploads()
 const route = useRoute()
-const {createUser} = useUser()
+const {createUser, getUsersFromLDAP, LDAPUsers, LDAPUserOptions} = useUser()
 
 const props = defineProps<{
   isCas?: boolean,
@@ -42,6 +42,69 @@ const props = defineProps<{
 
 const isLDAPEnabled: boolean = import.meta.env.VITE_APP_OPEN_LDAP === 'true'
 const hasConsent = ref<boolean>(false)
+
+const ldapOpen = ref<boolean>(false)
+const lastName = ref<string>('')
+const displayResetButton = ref<boolean>(false)
+const selectedUser = ref<string>('')
+const matches = ref<boolean>(true)
+
+async function onGetUsersFromCAS() {
+  if (lastName.value) {
+    try {
+      loading.show()
+      await getUsersFromLDAP(lastName.value)
+      matches.value = !!LDAPUsers.value.length
+      loading.hide()
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response) {
+        notify({
+          type: 'negative',
+          message: await catchHTTPError(error.response)
+        })
+      }
+    }
+  }
+}
+
+function onImportUser() {
+  const extendedCASUser = LDAPUsers.value.find(obj => obj.username === selectedUser.value)
+  if (selectedUser.value && extendedCASUser) {
+    loading.show()
+    newUser.isCas = true
+    newUser.username = extendedCASUser.username
+    newUser.firstName = extendedCASUser.firstName
+    newUser.lastName = extendedCASUser.lastName
+    newUser.email = extendedCASUser.mail
+    emailVerification.value = extendedCASUser.mail
+    ldapOpen.value = false
+    LDAPUsers.value = []
+    displayResetButton.value = true
+    lastName.value = ''
+    loading.hide()
+    notify({
+      type: 'positive',
+      message: t('notifications.positive.get-ldap-user-success')
+    })
+  }
+}
+
+function onReset() {
+  loading.show()
+  ldapOpen.value = false
+  selectedUser.value = ''
+  newUser.isCas = false
+  newUser.username = ''
+  newUser.firstName = ''
+  newUser.lastName = ''
+  newUser.email = ''
+  emailVerification.value = ''
+  LDAPUsers.value = []
+  displayResetButton.value = false
+  lastName.value = ''
+  matches.value = true
+  loading.hide()
+}
 
 onMounted(async () => {
   loading.show()
@@ -137,7 +200,95 @@ async function onRegister() {
       </h2>
       <div class="dashboard-section-container">
         <div class="container">
-          <FormAddUserFromLDAP v-if="isStaff && isLDAPEnabled"/>
+          <template v-if="isStaff && isLDAPEnabled">
+            <div class="flex-row-center">
+              <QBtn
+                :label="t('dashboard.search-user-via-ldap')"
+                class="btn-lg"
+                color="dashboard"
+                icon="bi-person-plus"
+                @click="ldapOpen = true"
+              />
+              <QBtn
+                v-if="displayResetButton"
+                :label="t('cancel')"
+                class="btn-lg"
+                color="dashboard"
+                icon="bi-x-lg"
+                @click="onReset"
+              />
+            </div>
+            <GlobalDialog
+              v-model="ldapOpen"
+              class="variant-space-4"
+            >
+              <QForm
+                v-if="!LDAPUsers.length"
+                class="q-gutter-md"
+                @submit.prevent="onGetUsersFromCAS"
+              >
+                <h3>{{ t('dashboard.search-user-via-ldap') }}</h3>
+                <QInput
+                  v-model="lastName"
+                  :label="t('forms.last-name')"
+                  :rules="[val => val && val.length > 0 || t('forms.required-last-name')]"
+                  color="dashboard"
+                  filled
+                  lazy-rules
+                />
+                <p v-if="!matches">{{ t('user-manager.no-users-found') }}</p>
+                <div class="flex-row">
+                  <QBtn
+                    :label="t('cancel')"
+                    class="btn-lg"
+                    color="dashboard"
+                    icon="bi-x-lg"
+                    @click="onReset"
+                  />
+                  <QBtn
+                    :label="t('search')"
+                    class="btn-lg"
+                    color="dashboard"
+                    icon="bi-search"
+                    type="submit"
+                  />
+                </div>
+              </QForm>
+              <QForm
+                v-else
+                class="q-gutter-md"
+                @submit.prevent="onImportUser"
+              >
+                <h3>{{ t('user-manager.users-found') }}</h3>
+                <p>{{ t('user-manager.choose-user-to-add') }}</p>
+                <QOptionGroup
+                  v-model="selectedUser"
+                  :aria-label="t('forms.user-to-add')"
+                  :options="LDAPUserOptions"
+                  color="dashboard"
+                  emit-value
+                  map-options
+                />
+                <div class="flex-row padding-top">
+                  <QBtn
+                    :label="t('cancel')"
+                    class="btn-lg"
+                    color="dashboard"
+                    icon="bi-x-lg"
+                    @click="onReset"
+                  />
+                  <QBtn
+                    :disable="!selectedUser"
+                    :label="t('add')"
+                    class="btn-lg"
+                    color="dashboard"
+                    icon="bi-person-plus"
+                    type="submit"
+                  />
+                </div>
+              </QForm>
+            </GlobalDialog>
+          </template>
           <InfoFormRequiredFields/>
           <QInput
             v-model="newUser.firstName"

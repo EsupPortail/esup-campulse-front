@@ -8,6 +8,7 @@ import useErrors from '@/composables/useError'
 import useUtil from '@/composables/useUtil'
 import {useProjectStore} from '@/stores/useProjectStore'
 import ProjectCommentForm from '@/components/project/projectDetail/ProjectCommentForm.vue'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import {usePermission} from '@/composables/usePermission'
 
 
@@ -168,16 +169,16 @@ async function onUpdateProjectCommentVisibility(projectId: number, commentId: nu
     </div>
   </div>
 
-  <QDialog v-model="open">
-    <QCard class="variant-space-3">
-      <QCardSection class="q-pt-none">
-        <ProjectCommentForm
-          @submit="onPostNewComment"
-          @close-dialog="open = false"
-        />
-      </QCardSection>
-    </QCard>
-  </QDialog>
+  <GlobalDialog
+    v-model="open"
+    card-class="variant-space-3"
+    section-class="q-pt-none"
+  >
+    <ProjectCommentForm
+      @submit="onPostNewComment"
+      @close-dialog="open = false"
+    />
+  </GlobalDialog>
 </template>
 
 <style scoped>

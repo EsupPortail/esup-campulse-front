@@ -93,27 +93,28 @@ describe('CommissionDate', () => {
           QInput: true,
           QSelect: true,
           QToggle: true,
-          QBtn: true,
-          QDialog: true,
-          QCard: true,
-          QCardSection: true,
-          AlertConfirmCommissionDateUpdateOrDelete: {
-            name: 'AlertConfirmCommissionDateUpdateOrDelete',
-            props: ['canUpdate', 'commissionId'],
-            template: '<div class="update-action" :data-can-update="canUpdate" />'
+          QBtn: {
+            props: ['disable', 'label'],
+            template: '<button :disabled="disable" :data-label="label"/>'
+          },
+          GlobalDialog: {
+            props: ['modelValue'],
+            template: '<div v-if="modelValue" class="global-dialog-stub"><slot/><slot name="actions"/></div>'
           }
         }
       }
     })
 
-    expect(wrapper.find('.update-action').attributes('data-can-update')).toBe('false')
+    const updateButton = () => wrapper.find('button[data-label="update"]')
+
+    expect(updateButton().attributes('disabled')).toBeDefined()
     expect(wrapper.find('h4').text()).toBe(original.name)
 
     wrapper.vm.commission.building = 'Esplanade'
     wrapper.vm.commission.name = 'Nom modifié'
     await nextTick()
 
-    expect(wrapper.find('.update-action').attributes('data-can-update')).toBe('true')
+    expect(updateButton().attributes('disabled')).toBeUndefined()
     expect(wrapper.find('h4').text()).toBe(original.name)
   })
 })

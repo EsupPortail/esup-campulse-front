@@ -11,10 +11,8 @@ import {useProfileStore} from '@/stores/useProfileStore'
 import router from '@/router'
 import useUserGroups from '@/composables/useUserGroup'
 import {useInstitutionStore} from '@/stores/useInstitutionStore'
-import AlertConfirmAssociationDeletion from '@/components/association/AlertConfirmAssociationDeletion.vue'
-import AlertLeaveEdition from '@/components/alert/AlertLeaveEdition.vue'
 import {useI18n} from 'vue-i18n'
-import ConfirmModal from '@/components/global/ConfirmModal.vue'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import {useAssociation} from '@/composables/useAssociation'
 import type {AssociationEditionAction} from '#/association'
 
@@ -85,6 +83,33 @@ onMounted(async () => {
 const openAlert = ref<boolean>(false)
 const leaveEdition = ref<boolean>(false)
 const hasValidated = ref<boolean>(false)
+const deleteAssociationOpen = ref<boolean>(false)
+const deletionWord = ref<string>('')
+
+async function onDeleteAssociation() {
+  try {
+    if (deletionWord.value === t('association.before-deletion-word')) {
+      await associationStore.deleteAssociation()
+      await router.push({name: 'ManageAssociations'})
+      notify({
+        type: 'positive',
+        message: t('notifications.positive.delete-association')
+      })
+    } else {
+      notify({
+        type: 'negative',
+        message: t('notifications.negative.association-before-deletion-word-error')
+      })
+    }
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      notify({
+        type: 'negative',
+        message: await catchHTTPError(error.response)
+      })
+    }
+  }
+}
 
 const hasChanges = computed(() => {
   return !!Object.keys(checkChanges()).length
@@ -297,23 +322,93 @@ onBeforeRouteLeave((_to, _from, next) => {
         color="association"
         @click="action.modal.open = true"
       />
-      <ConfirmModal
-        :message="t('association.alert-confirm-changes')"
-        :open-modal="action.modal.open"
-        :validateButtonColor="action.modal.validateButtonColor"
-        :validateButtonIcon="action.modal.validateButtonIcon"
-        :validateButtonLabel="action.modal.validateButtonLabel"
-        button-color="association"
-        @confirm-action="action.modal.callback"
-      />
+      <GlobalDialog
+        v-model="action.modal.open"
+        persistent
+      >
+        <p>{{ action.modal.message }}</p>
+        <template #actions>
+          <QBtn
+            v-close-popup
+            :label="t('cancel')"
+            class="btn-lg"
+            color="association"
+            icon="bi-x-lg"
+          />
+          <QBtn
+            v-close-popup
+            :color="action.modal.validateButtonColor ?? 'association'"
+            :icon="action.modal.validateButtonIcon ?? 'bi-check-lg'"
+            :label="action.modal.validateButtonLabel ?? t('validate')"
+            class="btn-lg"
+            @click="action.modal.callback"
+          />
+        </template>
+      </GlobalDialog>
     </div>
-    <AlertConfirmAssociationDeletion v-if="isStaff && !isEnabled"/>
+    <template v-if="isStaff && !isEnabled">
+      <QBtn
+        :label="t('association.delete-association')"
+        class="btn-lg"
+        color="custom-red"
+        icon="bi-trash"
+        @click="deleteAssociationOpen = true"
+      />
+      <GlobalDialog
+        v-model="deleteAssociationOpen"
+        persistent
+      >
+        <p class="q-ml-sm">{{ t('association.confirm-delete') }}</p>
+        <QInput
+          v-model="deletionWord"
+          :label="t('association.before-deletion-word-instruction')"
+          class="padding-bottom"
+          color="association"
+          @paste.prevent
+        />
+        <template #actions>
+          <QBtn
+            v-close-popup
+            :label="t('cancel')"
+            class="btn-lg"
+            color="association"
+            icon="bi-x-lg"
+          />
+          <QBtn
+            v-close-popup
+            :label="t('association.delete-association')"
+            class="btn-lg"
+            color="custom-red"
+            icon="bi-trash"
+            @click="onDeleteAssociation"
+          />
+        </template>
+      </GlobalDialog>
+    </template>
   </div>
 
-  <AlertLeaveEdition
-    :open-alert="openAlert"
-    :text="t('alerts.leave-association-edition')"
-    @closeAlert="openAlert = !openAlert"
-    @leaveEdition="onLeaveEdition"
-  />
+  <GlobalDialog
+    v-model="openAlert"
+    persistent
+    card-class="variant-space-4 dialog-card-padded"
+  >
+    <p>{{ t('alerts.leave-association-edition') }}</p>
+    <template #actions>
+      <QBtn
+        v-close-popup
+        :label="t('cancel')"
+        class="btn-lg"
+        color="dashboard"
+        icon="bi-x-lg"
+      />
+      <QBtn
+        v-close-popup
+        :label="t('discard-changes')"
+        class="btn-lg"
+        color="custom-red"
+        icon="bi-box-arrow-left"
+        @click="onLeaveEdition"
+      />
+    </template>
+  </GlobalDialog>
 </template>

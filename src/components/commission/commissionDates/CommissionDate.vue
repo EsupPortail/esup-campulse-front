@@ -1,15 +1,22 @@
 <script lang="ts" setup>
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
+import {useQuasar} from 'quasar'
+import axios from 'axios'
 import type {ManagedCommission, UpdateCommission} from '#/commission'
-import AlertConfirmCommissionDateUpdateOrDelete from '@/components/alert/AlertConfirmCommissionDateUpdateOrDelete.vue'
 import useCommissionDate, {editionDateIsValid} from '@/composables/useCommissionDate'
 import useUtil from '@/composables/useUtil'
+import useErrors from '@/composables/useError'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import {useFundStore} from '@/stores/useFundStore'
+import {useProjectStore} from '@/stores/useProjectStore'
 
 const {t} = useI18n()
+const {notify, loading} = useQuasar()
 const {fromDateIsAnterior} = useUtil()
+const {catchHTTPError} = useErrors()
 const fundStore = useFundStore()
+const projectStore = useProjectStore()
 const {
   canUpdateCommission,
   checkCommissionDates,
@@ -24,10 +31,29 @@ const props = defineProps<{
 
 const commission = defineModel<UpdateCommission>({required: true})
 
+const confirmUpdate = ref<boolean>(false)
+const confirmDelete = ref<boolean>(false)
+
 const canUpdate = computed<boolean>(() => props.originalCommission
   ? canUpdateCommission(commission.value, props.originalCommission)
   : false)
 const openInfos = ref<boolean>(hasCommissionInfos(commission.value))
+
+async function onOpenDeleteAlert() {
+  loading.show()
+  try {
+    await projectStore.getProjects({commissionId: commission.value.id})
+    confirmDelete.value = true
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      notify({
+        type: 'negative',
+        message: await catchHTTPError(error.response)
+      })
+    }
+  }
+  loading.hide()
+}
 </script>
 
 <template>
@@ -196,12 +222,82 @@ const openInfos = ref<boolean>(hasCommissionInfos(commission.value))
             type="textarea"
           />
         </div>
-        <AlertConfirmCommissionDateUpdateOrDelete
-          :can-update="canUpdate"
-          :commission-id="commission.id"
-          @update-commission-date="onUpdateCommission(commission)"
-          @delete-commission-date="onDeleteCommission(commission.id)"
+        <QBtn
+          :disable="!canUpdate"
+          :label="t('update')"
+          class="btn-lg"
+          color="commission"
+          icon="bi-arrow-repeat"
+          @click="confirmUpdate = true"
         />
+        <GlobalDialog
+          v-model="confirmUpdate"
+          persistent
+          card-class="variant-space-3 dialog-card-padded"
+        >
+          <p>{{ t('commission.alerts.confirm-update') }}</p>
+          <template #actions>
+            <QBtn
+              v-close-popup
+              :label="t('cancel')"
+              class="btn-lg"
+              color="dashboard"
+              icon="bi-x-lg"
+            />
+            <QBtn
+              v-close-popup
+              :label="t('update')"
+              class="btn-lg"
+              color="commission"
+              icon="bi-arrow-repeat"
+              @click="onUpdateCommission(commission)"
+            />
+          </template>
+        </GlobalDialog>
+        <QBtn
+          :label="t('delete')"
+          class="btn-lg"
+          color="custom-red"
+          icon="bi-trash"
+          @click="onOpenDeleteAlert"
+        />
+        <GlobalDialog
+          v-model="confirmDelete"
+          persistent
+          card-class="variant-space-3 dialog-card-padded"
+        >
+          <p v-if="!projectStore.projects?.results.length">
+            {{ t('commission.alerts.confirm-delete') }}
+          </p>
+          <div
+            v-else
+            class="info-panel info-panel-error"
+          >
+            <i
+              aria-hidden="true"
+              class="bi bi-exclamation-lg"
+            ></i>
+            <p>{{ t('commission.alerts.delete-warning-projects-submitted') }}</p>
+          </div>
+          <template #actions>
+            <QBtn
+              v-close-popup
+              :label="t('cancel')"
+              class="btn-lg"
+              color="commission"
+              icon="bi-x-lg"
+            />
+            <QBtn
+              v-if="!projectStore.projects?.results.length"
+              v-close-popup
+              :label="t('delete')"
+              class="btn-lg"
+              color="custom-red"
+              icon="bi-trash"
+              @click="onDeleteCommission(commission.id)"
+            />
+          </template>
+        </GlobalDialog>
       </QForm>
     </div>
   </div>

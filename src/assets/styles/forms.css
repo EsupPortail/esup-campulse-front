@@ -373,13 +373,17 @@
   .dialog-card-actions {
     padding: 0 1.5625rem 1.5625rem;
     display: flex;
-    gap: .9375rem;
+    justify-content: center;
+    gap: 1rem;
+  }
 
-    .q-btn {
-      padding: .625rem 1.25rem;
-      font-size: 1rem;
-      margin: 0;
-    }
+  .dialog-card-padded {
+    padding: 1rem;
+  }
+
+  .dialog-card-wide {
+    max-width: 91rem;
+    width: 100%;
   }
 }
 

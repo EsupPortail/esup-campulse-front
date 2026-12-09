@@ -8,6 +8,7 @@ import useErrors from '@/composables/useError'
 import {useRoute} from 'vue-router'
 import CharterRecapAssociationInfos from '@/components/charter/CharterRecapAssociationInfos.vue'
 import FormDocumentUpload from '@/components/documents/FormDocumentUpload.vue'
+import GlobalDialog from '@/components/global/GlobalDialog.vue'
 import useCharters from '@/composables/useCharter'
 import useDocumentUploads from '@/composables/useDocumentUpload'
 import router from '@/router'
@@ -212,60 +213,60 @@ async function onValidateCharter() {
       </div>
     </section>
   </QForm>
-  <QDialog v-model="open">
-    <QCard class="variant-space-2">
-      <QCardSection class="q-pt-none flex-column">
-        <div
-          v-if="selectedAction === 'reject'"
-          class="info-panel info-panel-error"
-        >
-          <i
-            aria-hidden="true"
-            class="bi bi-exclamation-lg"
-          ></i>
-          <p>{{ t('charter.reject-info') }}</p>
-        </div>
-        <QForm
-          class="flex-column"
-          @submit="onValidateCharter"
-        >
-          <QInput
-            v-model="comment"
-            :aria-required="selectedAction !== 'validate'"
-            :label="t('forms.comment') + (selectedAction !== 'validate' ? ` (${t('required')})` : ` (${t('optional')})`)"
-            :rules="selectedAction !== 'validate' ? [val => val && val.length > 0 || t('forms.required-comment')] : []"
-            color="charter"
-            filled
-            lazy-rules
-            type="textarea"
-          >
-            <template v-slot:hint>
-              <p :aria-describedby="t('forms.charter-validation-comment')">
-                {{ t('forms.charter-validation-comment') }}
-              </p>
-            </template>
-          </QInput>
-          <div class="flex-row-center padding-top">
-            <QBtn
-              :label="t('back')"
-              class="btn-lg"
-              color="charter"
-              icon="bi-box-arrow-left"
-              text-color="charter"
-              @click="open = false"
-            />
-            <QBtn
-              :color="selectedAction === 'reject' || selectedAction === 'return' ? 'custom-red' : 'charter'"
-              :icon="selectedIcon"
-              :label="selectedLabel"
-              :text-color="selectedAction === 'reject' || selectedAction === 'return' ? '' : 'charter'"
-              class="btn-lg"
-              type="submit"
-            />
-          </div>
-        </QForm>
-      </QCardSection>
-    </QCard>
-  </QDialog>
+  <GlobalDialog
+    v-model="open"
+    card-class="variant-space-2"
+    section-class="q-pt-none flex-column"
+  >
+    <div
+      v-if="selectedAction === 'reject'"
+      class="info-panel info-panel-error"
+    >
+      <i
+        aria-hidden="true"
+        class="bi bi-exclamation-lg"
+      ></i>
+      <p>{{ t('charter.reject-info') }}</p>
+    </div>
+    <QForm
+      class="flex-column"
+      @submit="onValidateCharter"
+    >
+      <QInput
+        v-model="comment"
+        :aria-required="selectedAction !== 'validate'"
+        :label="t('forms.comment') + (selectedAction !== 'validate' ? ` (${t('required')})` : ` (${t('optional')})`)"
+        :rules="selectedAction !== 'validate' ? [val => val && val.length > 0 || t('forms.required-comment')] : []"
+        color="charter"
+        filled
+        lazy-rules
+        type="textarea"
+      >
+        <template v-slot:hint>
+          <p :aria-describedby="t('forms.charter-validation-comment')">
+            {{ t('forms.charter-validation-comment') }}
+          </p>
+        </template>
+      </QInput>
+      <div class="flex-row-center padding-top">
+        <QBtn
+          :label="t('back')"
+          class="btn-lg"
+          color="charter"
+          icon="bi-box-arrow-left"
+          text-color="charter"
+          @click="open = false"
+        />
+        <QBtn
+          :color="selectedAction === 'reject' || selectedAction === 'return' ? 'custom-red' : 'charter'"
+          :icon="selectedIcon"
+          :label="selectedLabel"
+          :text-color="selectedAction === 'reject' || selectedAction === 'return' ? '' : 'charter'"
+          class="btn-lg"
+          type="submit"
+        />
+      </div>
+    </QForm>
+  </GlobalDialog>
 </template>
 
