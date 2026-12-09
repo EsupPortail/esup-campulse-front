@@ -135,11 +135,6 @@ onUnmounted(() => {
           v-if="step === 1"
           :processes="['DOCUMENT_PROJECT']"
         />
-        <SubmitProjectCommissionDeadlines
-          v-if="selectedCommission"
-          :edition-date="selectedCommission.editionDate"
-          :submission-date="selectedCommission.submissionDate"
-        />
         <QStepper
           id="stepper"
           ref="stepper"
@@ -152,6 +147,11 @@ onUnmounted(() => {
             :title="t('project.applicant')"
             icon="bi-person-check"
           >
+            <SubmitProjectCommissionDeadlines
+              v-if="selectedCommission"
+              :edition-date="selectedCommission.editionDate"
+              :submission-date="selectedCommission.submissionDate"
+            />
             <SubmitProjectApplicantStep
               v-model:applicant="applicant"
               v-model:association-id="associationId"
@@ -169,6 +169,11 @@ onUnmounted(() => {
             :title="t('project.commission-choice')"
             icon="bi-calendar"
           >
+            <SubmitProjectCommissionDeadlines
+              v-if="selectedCommission"
+              :edition-date="selectedCommission.editionDate"
+              :submission-date="selectedCommission.submissionDate"
+            />
             <SubmitProjectCommissionStep
               v-model:project-commission="projectCommission"
               v-model:project-commission-funds="projectCommissionFunds"
@@ -185,6 +190,11 @@ onUnmounted(() => {
             :title="t('project.general-infos')"
             icon="bi-card-text"
           >
+            <SubmitProjectCommissionDeadlines
+              v-if="selectedCommission"
+              :edition-date="selectedCommission.editionDate"
+              :submission-date="selectedCommission.submissionDate"
+            />
             <SubmitProjectInfosStep
               v-model:project-category="projectCategory"
               v-model:project-infos="projectInfos"
@@ -202,6 +212,11 @@ onUnmounted(() => {
             :title="t('project.budget')"
             icon="bi-piggy-bank"
           >
+            <SubmitProjectCommissionDeadlines
+              v-if="selectedCommission"
+              :edition-date="selectedCommission.editionDate"
+              :submission-date="selectedCommission.submissionDate"
+            />
             <SubmitProjectBudgetStep
               v-model:project-budget="projectBudget"
               v-model:project-commission-funds-detail="projectCommissionFundsDetail"
@@ -220,6 +235,11 @@ onUnmounted(() => {
             :title="t('project.goals-title')"
             icon="bi-flag"
           >
+            <SubmitProjectCommissionDeadlines
+              v-if="selectedCommission"
+              :edition-date="selectedCommission.editionDate"
+              :submission-date="selectedCommission.submissionDate"
+            />
             <SubmitProjectGoalsStep
               v-model:project-goals="projectGoals"
               @back="submitGoals(4)"
@@ -232,6 +252,11 @@ onUnmounted(() => {
             :title="t('document', 2)"
             icon="bi-file-earmark"
           >
+            <SubmitProjectCommissionDeadlines
+              v-if="selectedCommission"
+              :edition-date="selectedCommission.editionDate"
+              :submission-date="selectedCommission.submissionDate"
+            />
             <SubmitProjectDocumentsStep
               :association-id="associationId"
               @back="submitDocuments(5)"
@@ -244,6 +269,11 @@ onUnmounted(() => {
             :title="t('recap')"
             icon="bi-check-lg"
           >
+            <SubmitProjectCommissionDeadlines
+              v-if="selectedCommission"
+              :edition-date="selectedCommission.editionDate"
+              :submission-date="selectedCommission.submissionDate"
+            />
             <ProjectRecap
               @submit-project="submitProjectForValidation"
               @change-step="goToStep($event)"
