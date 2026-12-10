@@ -3,17 +3,21 @@ import GlobalInputDatePicker from '@/components/global/GlobalInputDatePicker.vue
 import useProject from '@/composables/useProject'
 import {computed, onMounted, ref, watch} from 'vue'
 import {useFundStore} from '@/stores/useFundStore'
+import {useProfileStore} from '@/stores/useProfileStore'
 import {useProjectStore} from '@/stores/useProjectStore'
 import {useQuasar} from 'quasar'
 import type {SelectLabel} from '#/global'
 import type {ProjectStatus} from '#/project'
 import {useI18n} from 'vue-i18n'
+import useUserGroup from '@/composables/useUserGroup'
 
 const {searchProjectFilters, openProjectSearch} = useProject()
 const fundStore = useFundStore()
+const profileStore = useProfileStore()
 const projectStore = useProjectStore()
 const {loading} = useQuasar()
 const {t} = useI18n()
+const {isStaff} = useUserGroup()
 
 defineProps<{
   showCommissionField: boolean,
@@ -55,13 +59,22 @@ onMounted(async () => {
 })
 
 const projectStatusOptions = computed<SelectLabel[]>(() => {
-  const statuses: ProjectStatus[] = ['PROJECT_DRAFT_PROCESSED', 'PROJECT_REJECTED', 'PROJECT_PROCESSING',
+  const staffStatuses: ProjectStatus[] = ['PROJECT_DRAFT_PROCESSED', 'PROJECT_REJECTED', 'PROJECT_PROCESSING',
     'PROJECT_VALIDATED', 'PROJECT_REVIEW_DRAFT', 'PROJECT_REVIEW_PROCESSING', 'PROJECT_CANCELED', 'PROJECT_REVIEW_VALIDATED']
+  const studentStatuses: ProjectStatus[] = ['PROJECT_DRAFT', ...staffStatuses]
+  const statuses: ProjectStatus[] = isStaff.value ? staffStatuses : studentStatuses
   return statuses.map(item => ({
     value: item,
     label: item === 'PROJECT_REVIEW_VALIDATED' ? t('project.status.archived') :
       t(`project.status.${item.replace('PROJECT_', '').replace('_', '-').toLowerCase()}`),
   }))
+})
+
+const userAssociationOptions = computed<SelectLabel[]>(() => {
+  return profileStore.user?.associations.map(association => ({
+    value: association.id,
+    label: association.name
+  })) ?? []
 })
 </script>
 
@@ -106,13 +119,26 @@ const projectStatusOptions = computed<SelectLabel[]>(() => {
           filled
         />
         <QInput
+          v-if="isStaff"
           v-model="searchProjectFilters.associationName"
           :label="t('association')"
           clearable
           color="commission"
           filled
         />
+        <QSelect
+          v-else
+          v-model="searchProjectFilters.associationId"
+          :label="t('association')"
+          :options="userAssociationOptions"
+          clearable
+          color="commission"
+          emit-value
+          filled
+          map-options
+        />
         <QInput
+          v-if="isStaff"
           v-model="searchProjectFilters.userName"
           :label="t('individual-bearer')"
           clearable

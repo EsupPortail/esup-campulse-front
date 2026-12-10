@@ -208,6 +208,7 @@ export interface SearchProjectFilters {
   manualIdentifier: string | null;
   name: string | null;
   associationName: string | null;
+  associationId: number | null;
   userName: string | null;
   editionDate: DateRange;
   commissionDate: DateRange;

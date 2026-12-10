@@ -4,13 +4,14 @@ import {useI18n} from 'vue-i18n'
 import useErrors from '@/composables/useError'
 import ProjectStatusIndicator from '@/components/project/ProjectStatusIndicator.vue'
 import {useProjectStore} from '@/stores/useProjectStore'
-import {computed, onMounted, ref} from 'vue'
+import {computed, onMounted, ref, watch} from 'vue'
 import axios from 'axios'
 import useUtil from '@/composables/useUtil'
 import useProject from '@/composables/useProject'
 import router from '@/router'
 import {usePagination} from '@/composables/usePagination'
 import useUserGroup from '@/composables/useUserGroup.ts'
+import {useProfileStore} from '@/stores/useProfileStore'
 import type {TargetPage} from '#/global'
 import type {ProjectListFilters, ProjectStatus} from '#/project'
 import ProjectSearchForm from '@/components/project/projectList/ProjectSearchForm.vue'
@@ -25,12 +26,14 @@ const {formatDate, reverseDate} = useUtil()
 const {listRange, changePage, pagination, updateRowsPerPage} = usePagination()
 const {projectStatuses, searchProjectFilters, clearProjectSearch, isReviewOverdue} = useProject()
 const {isStaff} = useUserGroup()
+const profileStore = useProfileStore()
 const projectStore = useProjectStore()
 
 const props = defineProps<{
   commissionId?: number,
   archived?: boolean,
   showOverdueReviewsFilter?: boolean,
+  showOnlyMyIndividualProjects?: boolean,
 }>()
 
 const selected = ref<QTableProps['selected']>([])
@@ -61,7 +64,9 @@ async function onGetProjects() {
     const filters: Partial<ProjectListFilters> = {
       commissionId: props.commissionId,
       association: search.associationName,
+      associationId: search.associationId,
       user: search.userName,
+      userId: props.showOnlyMyIndividualProjects ? profileStore.user?.id : undefined,
       editionDateAfter: cleanDate(search.editionDate.from),
       editionDateBefore: cleanDate(search.editionDate.to),
       commissionDateAfter: cleanDate(search.commissionDate.from),
@@ -96,6 +101,10 @@ const totalPages = computed<number>(() => {
 async function onChangePage(page: TargetPage) {
   await changePage(page, totalPages.value, onGetProjects)
 }
+
+watch(() => props.showOnlyMyIndividualProjects, () => {
+  onChangePage('first')
+})
 
 // Object not typed by Quasar
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -175,6 +184,7 @@ async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
       @clear="clearProjectSearch"
       @search="onChangePage('first')"
     />
+    <slot name="filters"/>
     <div v-if="showOverdueReviewsFilter">
       <QToggle
         v-model="showOnlyOverdueReviews"

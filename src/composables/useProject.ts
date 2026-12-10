@@ -103,6 +103,7 @@ const searchProjectFilters = ref<SearchProjectFilters>({
   manualIdentifier: null,
   name: null,
   associationName: null,
+  associationId: null,
   userName: null,
   editionDate: {from: null, to: null},
   commissionDate: {from: null, to: null},
@@ -125,6 +126,7 @@ export default function useProject() {
     searchProjectFilters.value.manualIdentifier = null
     searchProjectFilters.value.name = null
     searchProjectFilters.value.associationName = null
+    searchProjectFilters.value.associationId = null
     searchProjectFilters.value.userName = null
     searchProjectFilters.value.editionDate = {from: null, to: null}
     searchProjectFilters.value.commissionDate = {from: null, to: null}
