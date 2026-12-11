@@ -302,7 +302,7 @@ onMounted(async () => {
       <div class="container">
         <div class="dashboard-btn-group">
           <QBtn
-            :label="t('dashboard.template-document-library')"
+            :label="t('dashboard.consult-documents')"
             :to="{ name: 'DocumentsLibrary' }"
             class="btn-lg"
             color="dashboard"
