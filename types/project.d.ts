@@ -236,4 +236,5 @@ export interface ProjectListFilters {
   projectStatuses: ProjectStatus[];
   category: number;
   withOnlyOverdueReviews: boolean;
+  withOtherMembersProjects: boolean;
 }

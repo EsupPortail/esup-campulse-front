@@ -34,6 +34,7 @@ const props = defineProps<{
   archived?: boolean,
   showOverdueReviewsFilter?: boolean,
   showOnlyMyIndividualProjects?: boolean,
+  showViewableProjects?: boolean,
 }>()
 
 const selected = ref<QTableProps['selected']>([])
@@ -67,6 +68,7 @@ async function onGetProjects() {
       associationId: search.associationId,
       user: search.userName,
       userId: props.showOnlyMyIndividualProjects ? profileStore.user?.id : undefined,
+      withOtherMembersProjects: props.showViewableProjects,
       editionDateAfter: cleanDate(search.editionDate.from),
       editionDateBefore: cleanDate(search.editionDate.to),
       commissionDateAfter: cleanDate(search.commissionDate.from),
@@ -102,7 +104,7 @@ async function onChangePage(page: TargetPage) {
   await changePage(page, totalPages.value, onGetProjects)
 }
 
-watch(() => props.showOnlyMyIndividualProjects, () => {
+watch([() => props.showOnlyMyIndividualProjects, () => props.showViewableProjects], () => {
   onChangePage('first')
 })
 

@@ -47,6 +47,7 @@ export async function getProjects(
   if (params?.projectStatuses?.length) factory.push(`project_statuses=${params.projectStatuses.join(',')}`)
   if (params?.category) factory.push(`category=${params.category}`)
   if (params?.withOnlyOverdueReviews) factory.push('with_only_overdue_reviews=true')
+  if (params?.withOtherMembersProjects !== undefined) factory.push(`with_other_members_projects=${params.withOtherMembersProjects}`)
   if (factory.length) url += '?' + factory.join('&')
   return (await axiosAuthenticated.get<PaginatedList<ProjectListItem>>(url)).data
 }

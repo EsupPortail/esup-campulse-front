@@ -23,7 +23,10 @@ function onToggleShowViewableProjects(value: boolean) {
   <div class="section">
     <div class="container-lg">
       <section>
-        <ProjectListTable :show-only-my-individual-projects="showOnlyMyIndividualProjects">
+        <ProjectListTable
+          :show-only-my-individual-projects="showOnlyMyIndividualProjects"
+          :show-viewable-projects="showViewableProjects"
+        >
           <template #filters>
             <div class="flex-column">
               <QToggle
