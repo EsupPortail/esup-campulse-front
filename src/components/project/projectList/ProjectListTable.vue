@@ -210,7 +210,10 @@ async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
     >
       <template v-slot:header="props">
         <QTr :props="props">
-          <QTh v-if="commissionId">
+          <QTh
+            v-if="commissionId"
+            auto-width
+          >
             <QCheckbox
               v-model="props.selected"
               :aria-label="t('table.select-all')"
@@ -234,7 +237,10 @@ async function onRowClick(projectId: number, projectStatus: ProjectStatus) {
           :props="props"
           @click="onRowClick(props.row.id, props.row.projectStatus)"
         >
-          <QTd v-if="commissionId">
+          <QTd
+            v-if="commissionId"
+            auto-width
+          >
             <QCheckbox
               v-model="props.selected"
               :aria-label="props.row.name"
