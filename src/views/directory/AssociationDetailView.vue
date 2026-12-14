@@ -10,6 +10,10 @@ import axios from 'axios'
 import useErrors from '@/composables/useErrors'
 import {useUserStore} from '@/stores/useUserStore'
 
+defineProps<{
+    embedded?: boolean
+}>()
+
 const {t} = useI18n()
 const {notify} = useQuasar()
 const {loading} = useQuasar()
@@ -303,13 +307,13 @@ const initAssociationCharter = () => {
         <div class="flex-row-center padding-top padding-bottom padding-left padding-right align-items-stretch">
             <QBtn
                 :label="t('association.back-directory')"
-                :to="{ name: 'Associations' }"
+                :to="{ name: embedded ? 'EmbeddedAssociations' : 'Associations' }"
                 class="btn-lg"
                 color="association"
                 icon="bi-box-arrow-left"
             />
             <QBtn
-                v-if="userStore.user?.associations.find(x => x.id === association?.id)"
+                v-if="!embedded && userStore.user?.associations.find(x => x.id === association?.id)"
                 :label="t('dashboard.association-user.manage-association')"
                 :to="{ name: 'AssociationDashboard', params: { id: association?.id } }"
                 class="btn-lg"

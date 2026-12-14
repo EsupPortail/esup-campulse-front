@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type {AssociationSearch} from '#/association'
-import {onMounted, ref, watch} from 'vue'
+import {computed, onMounted, ref, watch} from 'vue'
 import useDirectory from '@/composables/useDirectory'
 import {useAssociationStore} from '@/stores/useAssociationStore'
 import {useI18n} from 'vue-i18n'
@@ -18,6 +18,10 @@ const {associations} = useAssociation()
 const {loading, notify} = useQuasar()
 const {catchHTTPError} = useErrors()
 const route = useRoute()
+
+const isPublicDirectory = computed<boolean>(() =>
+    route.name === 'Associations' || route.name === 'EmbeddedAssociations'
+)
 
 const emit = defineEmits(['updatePage'])
 
@@ -98,7 +102,7 @@ async function onSearch() {
     try {
         const isPublic = route.name !== 'ManageAssociations'
         associations.value = await simpleAssociationSearch(settings.value.search, isPublic)
-        if (route.name === 'Associations') {
+        if (isPublicDirectory.value) {
             emit('updatePage')
         }
     } catch (error) {
@@ -131,7 +135,7 @@ async function clearSearch() {
     }
     updateQueries()
     try {
-        if (route.name === 'Associations') {
+        if (isPublicDirectory.value) {
             await associationStore.getAssociations(true)
             emit('updatePage')
         } else if (route.name === 'ManageAssociations') {

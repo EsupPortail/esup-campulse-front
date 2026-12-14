@@ -722,6 +722,30 @@ const routes: RouteRecordRaw[] = [
         ]
     },
     {
+        path: '/embed/associations',
+        component: () => import('@/layouts/LayoutVanilla.vue'),
+        children: [
+            {
+                path: '',
+                name: 'EmbeddedAssociations',
+                component: () => import('@/views/directory/AssociationsView.vue'),
+                props: {embedded: true},
+                meta: {
+                    title: i18n.global.t('breadcrumbs.directory')
+                }
+            },
+            {
+                path: ':id',
+                name: 'EmbeddedAssociationDetail',
+                component: () => import('@/views/directory/AssociationDetailView.vue'),
+                props: {embedded: true},
+                meta: {
+                    breadcrumb: i18n.global.t('breadcrumbs.association-detail')
+                }
+            }
+        ]
+    },
+    {
         path: '/login',
         component: () => import('@/layouts/LayoutMinimalHeader.vue'),
         meta: {

@@ -13,6 +13,10 @@ import LayoutImageText from '@/components/layout/LayoutImageText.vue'
 import DirectoryImage from '@/assets/img/directory-image.jpg'
 import type {Content} from '#/index'
 
+const props = defineProps<{
+    embedded?: boolean
+}>()
+
 const associationStore = useAssociationStore()
 const contentStore = useContentStore()
 const {loading, notify} = useQuasar()
@@ -26,7 +30,7 @@ onMounted(async function () {
     loading.show()
     await associationStore.getAssociations(true)
     associations.value = associationStore.associations
-    await getContents()
+    if (!props.embedded) await getContents()
     isLoaded.value = true
     loading.hide()
 })
@@ -99,7 +103,10 @@ const contentFirstBlock = computed<Content | undefined>(() => {
 
 <template>
     <section class="dashboard-section">
-        <div class="introduction-section">
+        <div
+            v-if="!embedded"
+            class="introduction-section"
+        >
             <div class="content">
                 <LayoutImageText
                     :img="DirectoryImage"
@@ -164,7 +171,12 @@ const contentFirstBlock = computed<Content | undefined>(() => {
                             </div>
                             <div class="list-details">
                                 <h3>
-                                    <RouterLink :to="{ name: 'AssociationDetail', params: { id: association.id } }">
+                                    <RouterLink
+                                        :to="{
+                                            name: embedded ? 'EmbeddedAssociationDetail' : 'AssociationDetail',
+                                            params: {id: association.id}
+                                        }"
+                                    >
                                         {{ association.name }}
                                     </RouterLink>
                                 </h3>
