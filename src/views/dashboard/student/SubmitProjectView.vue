@@ -30,6 +30,7 @@ const {
   projectId,
   projectReEdition,
   isLoaded,
+  isSubmitting,
   applicant,
   associationId,
   projectInfos,
@@ -318,6 +319,7 @@ onUnmounted(() => {
               :submission-date="selectedCommission.submissionDate"
             />
             <ProjectRecap
+              :is-submitting="isSubmitting"
               @submit-project="submitProjectForValidation"
               @change-step="goToStep($event)"
             />

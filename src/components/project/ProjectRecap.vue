@@ -20,6 +20,10 @@ const {commissionFundLabel} = useCommissionFund()
 const {projectCommissionFundsDetail} = useProject()
 const projectStore = useProjectStore()
 
+defineProps<{
+  isSubmitting?: boolean
+}>()
+
 const emit = defineEmits<{
   submitProject: [],
   changeStep: [step: number]
@@ -182,6 +186,7 @@ const commissionFundRows = computed<CommissionFundRow[]>(() =>
       />
       <QBtn
         :label="t('project.submit')"
+        :disable="isSubmitting"
         class="btn-lg"
         color="commission"
         icon="bi-check2"

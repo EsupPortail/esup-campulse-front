@@ -61,6 +61,7 @@ export default function useSubmitProject() {
   const newProjectPosted = ref<boolean>(false)
   const projectReEdition = ref<boolean>(false)
   const isLoaded = ref<boolean>(false)
+  const isSubmitting = ref<boolean>(false)
   const applicant = ref<'association' | 'user' | null>(null)
   const associationId = ref<number | null>(null)
 
@@ -264,47 +265,67 @@ export default function useSubmitProject() {
 
   async function submitBasicInfos(nextStep: number): Promise<void> {
     if (!projectStore.project) return
-    await withErrorNotification(async () => {
-      await updateProjectInfos()
-      await updateProjectCategory()
-      await updateUserAddress()
-      await loadProjectDetail()
-      await loadAssociationUsers()
-      step.value = nextStep
-    })
+    loading.show()
+    try {
+      await withErrorNotification(async () => {
+        await updateProjectInfos()
+        await updateProjectCategory()
+        await updateUserAddress()
+        await loadProjectDetail()
+        await loadAssociationUsers()
+        step.value = nextStep
+      })
+    } finally {
+      loading.hide()
+    }
   }
 
   async function submitCommission(nextStep: number): Promise<void> {
     if (projectCommission.value === null || !projectCommissionFunds.value.length) return
-    await withErrorNotification(async () => {
-      if (newProject.value && !newProjectPosted.value) {
-        await createProject(associationId.value ?? undefined)
-        newProject.value = false
-        newProjectPosted.value = true
-        projectId.value = projectStore.project?.id
-        await router.replace({name: 'SubmitProject', params: {projectId: projectId.value}})
-        await loadProjectDetail()
-      }
-      await updateProjectCommission()
-      step.value = nextStep
-    })
+    loading.show()
+    try {
+      await withErrorNotification(async () => {
+        if (newProject.value && !newProjectPosted.value) {
+          await createProject(associationId.value ?? undefined)
+          newProject.value = false
+          newProjectPosted.value = true
+          projectId.value = projectStore.project?.id
+          await router.replace({name: 'SubmitProject', params: {projectId: projectId.value}})
+          await loadProjectDetail()
+        }
+        await updateProjectCommission()
+        step.value = nextStep
+      })
+    } finally {
+      loading.hide()
+    }
   }
 
   async function submitBudget(nextStep: number): Promise<void> {
     if (!projectStore.project) return
-    await withErrorNotification(async () => {
-      await updateProjectBudget(!projectReEdition.value)
-      await updateProjectCommissionFunds(!projectReEdition.value)
-      step.value = nextStep
-    })
+    loading.show()
+    try {
+      await withErrorNotification(async () => {
+        await updateProjectBudget(!projectReEdition.value)
+        await updateProjectCommissionFunds(!projectReEdition.value)
+        step.value = nextStep
+      })
+    } finally {
+      loading.hide()
+    }
   }
 
   async function submitGoals(nextStep: number): Promise<void> {
     if (!projectStore.project) return
-    await withErrorNotification(async () => {
-      await updateProjectGoals()
-      step.value = nextStep
-    })
+    loading.show()
+    try {
+      await withErrorNotification(async () => {
+        await updateProjectGoals()
+        step.value = nextStep
+      })
+    } finally {
+      loading.hide()
+    }
   }
 
   async function submitDocuments(nextStep: number): Promise<void> {
@@ -325,13 +346,20 @@ export default function useSubmitProject() {
 
   async function submitProjectForValidation(): Promise<void> {
     if (!projectStore.project) return
-    await withErrorNotification(async () => {
-      await submitProject()
-      await router.push({
-        name: 'SubmitProjectSuccessful',
-        params: {projectId: projectStore.project?.id}
+    isSubmitting.value = true
+    loading.show()
+    try {
+      await withErrorNotification(async () => {
+        await submitProject()
+        await router.push({
+          name: 'SubmitProjectSuccessful',
+          params: {projectId: projectStore.project?.id}
+        })
       })
-    })
+    } finally {
+      loading.hide()
+      isSubmitting.value = false
+    }
   }
 
   async function ensureCanUpdateProject(): Promise<void> {
@@ -346,24 +374,27 @@ export default function useSubmitProject() {
 
   async function init(routeProjectId?: number): Promise<void> {
     loading.show()
-    projectId.value = routeProjectId
-    newProject.value = !projectId.value
-    if (newProject.value) resetSubmitProject()
-    await loadProjectDetail()
-    const loadedProject = projectStore.project
-    if (loadedProject && loadedProject.id === projectId.value
-      && !acceptedProjectStatuses.includes(loadedProject.projectStatus)) {
-      await router.push({name: '404'})
+    try {
+      projectId.value = routeProjectId
+      newProject.value = !projectId.value
+      if (newProject.value) resetSubmitProject()
+      await loadProjectDetail()
+      const loadedProject = projectStore.project
+      if (loadedProject && loadedProject.id === projectId.value
+        && !acceptedProjectStatuses.includes(loadedProject.projectStatus)) {
+        await router.push({name: '404'})
+      }
+      if (profileStore.user?.associations.length && !profileStore.userAssociations.length) {
+        await withErrorNotification(() => profileStore.getUserAssociations())
+      }
+      await projectStore.getProjectCategoryNames(true)
+      await loadAssociationUsers()
+      projectStore.projectCommissionFunds = []
+      isLoaded.value = true
+      await ensureCanUpdateProject()
+    } finally {
+      loading.hide()
     }
-    if (profileStore.user?.associations.length && !profileStore.userAssociations.length) {
-      await withErrorNotification(() => profileStore.getUserAssociations())
-    }
-    await projectStore.getProjectCategoryNames(true)
-    await loadAssociationUsers()
-    projectStore.projectCommissionFunds = []
-    isLoaded.value = true
-    await ensureCanUpdateProject()
-    loading.hide()
   }
 
   function goToStep(nextStep: number): void {
@@ -381,6 +412,7 @@ export default function useSubmitProject() {
     newProjectPosted,
     projectReEdition,
     isLoaded,
+    isSubmitting,
     applicant,
     associationId,
     associationUser,
