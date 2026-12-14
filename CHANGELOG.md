@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.9 (décembre 2026)
+
+- Ajout de vues embed pour l'annuaire
+
 ## 1.6.8 (novembre 2026)
 
 - Ajout de sécurités sur le tableau de bord étudiant de gestion de projet en cas de données manquantes
