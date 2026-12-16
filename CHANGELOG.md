@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.0.2 (décembre 2026)
+
+- Ajout d'un bandeau des échéances de commission dans la soumission de projet, avec les échéances affichées dans
+  chaque étape du formulaire
+- Amélioration de l'affichage du récapitulatif de soumission (objectifs en texte enrichi, tableau de fonds partagé)
+- Ouverture des projets brouillons dans la vue de soumission, avec possibilité de les supprimer
+- Liste de tous les fonds de commission affichée, les fonds non disponibles étant désactivés
+- Accès à toutes les commissions et validation d'adresse en différé
+- Ajout d'un retour visuel de chargement dans toutes les étapes de la soumission de projet
+- Refonte de la section projets du tableau de bord avec un avertissement sur les bilans en retard
+- Ajout de filtres et bascules d'affichage des projets côté étudiant (dont le filtre sur les bilans en retard),
+  connectés à l'API
+- Ajout d'un champ « informations complémentaires » sur les commissions
+- Tableau du statut de la charte ajouté au détail de projet
+- Éditeur de texte enrichi
+- Consolidation de l'ensemble des QDialog en un composant GlobalDialog unique
+
+## 2.0.1 (novembre 2026)
+
+- Refonte UI/UX du tableau de bord manager : gestion de projets
+
+## 2.0.0 (novembre 2026)
+
+- Refactorisation, montées de version
+
 ## 1.6.6 (septembre 2026)
 
 - Correction au niveau de la soumission de projet : une association "site" peut postuler à tous les fonds
