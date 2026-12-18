@@ -27,6 +27,7 @@ import {
 
 vi.mock('@/services/ProjectService', () => ({
   getProjects: vi.fn(),
+  getManagedProjects: vi.fn(),
   getProjectDetail: vi.fn(),
   getProjectCategoryNames: vi.fn(),
   getProjectCommissionFunds: vi.fn(),
@@ -193,6 +194,31 @@ describe('useProjectStore', () => {
       vi.mocked(projectService.getProjects).mockRejectedValueOnce(new Error('SERVICE_ERROR'))
 
       await expect(store.getProjects()).rejects.toThrow('SERVICE_ERROR')
+    })
+  })
+
+  describe('getManagedProjects', () => {
+    it('doit appeler le service managé avec les filtres fournis et stocker la liste paginée', async () => {
+      vi.mocked(projectService.getManagedProjects).mockResolvedValueOnce(paginatedProjects)
+
+      await store.getManagedProjects(projectFilters)
+
+      expect(projectService.getManagedProjects).toHaveBeenCalledWith(projectFilters)
+      expect(store.projects).toEqual(paginatedProjects)
+    })
+
+    it('doit appeler le service managé avec undefined si aucun filtre n est fourni', async () => {
+      vi.mocked(projectService.getManagedProjects).mockResolvedValueOnce(emptyPaginatedProjects)
+
+      await store.getManagedProjects()
+
+      expect(projectService.getManagedProjects).toHaveBeenCalledWith(undefined)
+    })
+
+    it('doit propager une erreur du service', async () => {
+      vi.mocked(projectService.getManagedProjects).mockRejectedValueOnce(new Error('SERVICE_ERROR'))
+
+      await expect(store.getManagedProjects()).rejects.toThrow('SERVICE_ERROR')
     })
   })
 

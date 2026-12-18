@@ -19,12 +19,14 @@ import ProjectGoals from '@/components/project/projectDetail/ProjectGoals.vue'
 import ProcessDocumentList from '@/components/documents/ProcessDocumentList.vue'
 import ProjectComments from '@/components/project/projectDetail/ProjectComments.vue'
 import CommissionFundsTable from '@/components/project/CommissionFundsTable.vue'
+import useUserGroup from '@/composables/useUserGroup'
 import type {CommissionFundRow, ProjectCommissionFund, ProjectListFilters, ProjectListItem} from '#/project'
 
 const {notify, loading} = useQuasar()
 const {t} = useI18n()
 const {catchHTTPError} = useErrors()
 const {formatDate, reverseDate, dynamicTitle} = useUtil()
+const {isStaff} = useUserGroup()
 const projectStore = useProjectStore()
 const {
   isReviewOverdue,
@@ -109,7 +111,11 @@ async function onGetOtherProjects() {
     } else {
       filters.userId = userId
     }
-    await projectStore.getProjects(filters)
+    if (isStaff.value) {
+      await projectStore.getManagedProjects(filters)
+    } else {
+      await projectStore.getProjects(filters)
+    }
     const current = projectStore.projects?.results.find(item => item.id === projectId.value)
     const currentIndex = projectStore.projects?.results.indexOf(current)
     projectStore.projects?.results.splice(currentIndex, 1)

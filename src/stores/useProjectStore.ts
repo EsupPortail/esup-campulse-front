@@ -45,6 +45,10 @@ export const useProjectStore = defineStore('projectStore', {
       this.projects = await projectService.getProjects(params)
     },
 
+    async getManagedProjects(params?: Partial<ProjectListFilters>): Promise<void> {
+      this.projects = await projectService.getManagedProjects(params)
+    },
+
     async getProjectDetail(projectId: number): Promise<void> {
       this.project = await projectService.getProjectDetail(projectId)
     },

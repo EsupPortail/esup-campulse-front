@@ -86,6 +86,7 @@ onMounted(async () => {
         <ProjectListTable
           :archived
           :commission-id="commissionId"
+          managed
           show-overdue-reviews-filter
         />
       </div>

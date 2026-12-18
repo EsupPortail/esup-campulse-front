@@ -32,6 +32,7 @@ const projectStore = useProjectStore()
 const props = defineProps<{
   commissionId?: number,
   archived?: boolean,
+  managed?: boolean,
   showOverdueReviewsFilter?: boolean,
   showOnlyMyIndividualProjects?: boolean,
   showViewableProjects?: boolean,
@@ -82,7 +83,11 @@ async function onGetProjects() {
       category: search.category,
       withOnlyOverdueReviews: showOnlyOverdueReviews.value,
     }
-    await projectStore.getProjects(filters)
+    if (props.managed) {
+      await projectStore.getManagedProjects(filters)
+    } else {
+      await projectStore.getProjects(filters)
+    }
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
       notify({

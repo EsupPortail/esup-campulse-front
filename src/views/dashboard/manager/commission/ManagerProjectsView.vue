@@ -95,7 +95,10 @@ watch(() => dashboardTab.value, async () => {
       >
         <template #projects>
           <section>
-            <ProjectListTable show-overdue-reviews-filter/>
+            <ProjectListTable
+              managed
+              show-overdue-reviews-filter
+            />
           </section>
         </template>
 

@@ -42,7 +42,7 @@ const openInfos = ref<boolean>(hasCommissionInfos(commission.value))
 async function onOpenDeleteAlert() {
   loading.show()
   try {
-    await projectStore.getProjects({commissionId: commission.value.id})
+    await projectStore.getManagedProjects({commissionId: commission.value.id})
     confirmDelete.value = true
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {

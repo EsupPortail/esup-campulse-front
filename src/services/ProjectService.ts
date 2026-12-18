@@ -22,12 +22,10 @@ import type {PaginatedList} from '#/global'
 import type {AxiosResponse} from 'axios'
 
 const modelBaseUrl = '/projects'
+const modelManageBaseUrl = '/projects/manage'
 
-export async function getProjects(
-  params?: Partial<ProjectListFilters>
-): Promise<PaginatedList<ProjectListItem>> {
-  const {axiosAuthenticated} = useAxios()
-  let url = `${modelBaseUrl}/`
+function buildProjectsListUrl(baseUrl: string, params?: Partial<ProjectListFilters>): string {
+  let url = `${baseUrl}/`
   const factory = []
   if (params?.activeProjects !== undefined) factory.push(`active_projects=${params.activeProjects}`)
   if (params?.association) factory.push(`association=${params.association}`)
@@ -49,7 +47,21 @@ export async function getProjects(
   if (params?.withOnlyOverdueReviews) factory.push('with_only_overdue_reviews=true')
   if (params?.withOtherMembersProjects !== undefined) factory.push(`with_other_members_projects=${params.withOtherMembersProjects}`)
   if (factory.length) url += '?' + factory.join('&')
-  return (await axiosAuthenticated.get<PaginatedList<ProjectListItem>>(url)).data
+  return url
+}
+
+export async function getProjects(
+  params?: Partial<ProjectListFilters>
+): Promise<PaginatedList<ProjectListItem>> {
+  const {axiosAuthenticated} = useAxios()
+  return (await axiosAuthenticated.get<PaginatedList<ProjectListItem>>(buildProjectsListUrl(modelBaseUrl, params))).data
+}
+
+export async function getManagedProjects(
+  params?: Partial<ProjectListFilters>
+): Promise<PaginatedList<ProjectListItem>> {
+  const {axiosAuthenticated} = useAxios()
+  return (await axiosAuthenticated.get<PaginatedList<ProjectListItem>>(buildProjectsListUrl(modelManageBaseUrl, params))).data
 }
 
 export async function getProjectDetail(projectId: number): Promise<Project> {
