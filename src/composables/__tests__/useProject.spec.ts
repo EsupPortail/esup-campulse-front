@@ -50,6 +50,7 @@ vi.mock('@/services/ProjectService', () => ({
   createProject: vi.fn(),
   updateProject: vi.fn(),
   updateProjectStatus: vi.fn(),
+  submitProject: vi.fn(),
   createProjectCommissionFund: vi.fn(),
   deleteProjectCommissionFund: vi.fn(),
   updateProjectCommissionFund: vi.fn(),
@@ -743,10 +744,10 @@ describe('useProject', () => {
   })
 
   describe('submitProject', () => {
-    it('doit passer le statut du projet à PROJECT_PROCESSING', async () => {
+    it('doit appeler la route de soumission du projet', async () => {
       await submitProject()
 
-      expect(projectService.updateProjectStatus).toHaveBeenCalledWith(1, 'PROJECT_PROCESSING')
+      expect(projectService.submitProject).toHaveBeenCalledWith(1)
     })
   })
 

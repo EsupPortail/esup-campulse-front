@@ -147,6 +147,11 @@ export async function updateProjectStatus(projectId: number, projectStatus: Proj
   return (await axiosAuthenticated.patch(`${modelBaseUrl}/${projectId}/status`, {projectStatus})).data
 }
 
+export async function submitProject(projectId: number): Promise<void> {
+  const {axiosAuthenticated} = useAxios()
+  await axiosAuthenticated.post(`${modelBaseUrl}/${projectId}/submit`)
+}
+
 export async function deleteProject(projectId: number) {
   const {axiosAuthenticated} = useAxios()
   await axiosAuthenticated.delete(`${modelBaseUrl}/${projectId}`)

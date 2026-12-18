@@ -16,7 +16,6 @@ import useDocumentUploads from '@/composables/useDocumentUpload'
 import useCommissions from '@/composables/useCommissionFund'
 import {useCommissionStore} from '@/stores/useCommissionStore'
 import * as projectService from '@/services/ProjectService'
-import {updateProjectStatus} from '@/services/ProjectService'
 import {useFundStore} from '@/stores/useFundStore'
 import useUtil from '@/composables/useUtil'
 
@@ -345,7 +344,7 @@ export default function useProject() {
   }
 
   async function submitProject() {
-    await updateProjectStatus(projectStore.project!.id, 'PROJECT_PROCESSING')
+    await projectService.submitProject(projectStore.project!.id)
   }
 
   function initProjectCommissionFunds(): void {
